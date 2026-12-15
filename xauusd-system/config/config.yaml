@@ -1,0 +1,14 @@
+# All tunables live here (versioned). Values are PROPOSED, not validated.
+risk:
+  per_trade_pct: "0.5"
+  daily_pct: "1.0"
+ai:
+  consensus_min: 3
+  providers:
+    openai:   {model: "CONFIGURE_ME"}
+    anthropic: {model: "CONFIGURE_ME"}
+    deepseek: {model: "CONFIGURE_ME"}
+    gemini:   {model: "CONFIGURE_ME"}
+schedule:
+  hourly_report: true
+  setup_watcher_minutes: 5

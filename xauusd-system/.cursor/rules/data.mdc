@@ -1,0 +1,8 @@
+---
+description: Data collectors
+globs: src/xauusd/data/**,tests/data/**
+alwaysApply: false
+---
+- httpx + tenacity retries, timeouts on every call. Store raw + normalized, with `known_at` (point-in-time).
+- Stale beyond freshness window => mark DATA UNAVAILABLE. Never forward-fill silently.
+- MT5 uses investor (read-only) password only.

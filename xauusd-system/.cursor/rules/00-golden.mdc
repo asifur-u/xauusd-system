@@ -1,0 +1,10 @@
+---
+description: Non-negotiable project rules
+alwaysApply: true
+---
+- MANUAL TRADING ONLY: never write code that sends/modifies/closes broker orders.
+- AI = opinion/veto only. Scoring, lots, SL/TP are deterministic code.
+- Use Decimal for money/risk. UTC aware datetimes only. No guessing: use DATA UNAVAILABLE.
+- No secrets in code/prompts/logs. No equity or broker creds in AI prompts.
+- Failing test first. Show test output. If spec unclear, stop and ask.
+- Read AGENTS.md and the relevant FR in docs/requirements.md before coding.

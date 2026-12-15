@@ -1,0 +1,7 @@
+---
+description: DB and migrations
+globs: src/xauusd/db/**,migrations/**,tests/db/**
+alwaysApply: false
+---
+- Alembic only; every migration reversible and tested up/down. Timestamps timestamptz UTC.
+- Audit tables append-only (revoke UPDATE/DELETE). Follow docs/database.md conventions.

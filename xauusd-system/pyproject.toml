@@ -1,0 +1,30 @@
+[project]
+name = "xauusd"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2", "pyyaml", "httpx", "tenacity", "structlog"]
+
+[dependency-groups]
+dev = ["pytest", "hypothesis", "ruff", "mypy", "types-PyYAML"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xauusd"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "tools"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DTZ", "S"]
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
