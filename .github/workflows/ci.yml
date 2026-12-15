@@ -31,6 +31,6 @@ jobs:
       - run: uv sync
       - run: uv run bandit -r src -q
       - run: uv run pip-audit
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
