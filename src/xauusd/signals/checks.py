@@ -73,6 +73,17 @@ def _decimal(value: Decimal | None, name: str) -> Decimal | None:
     return value
 
 
+def atr_multiples(min_text: str | None, max_text: str | None) -> tuple[Decimal, Decimal] | None:
+    """Config strings. Blank stays unset. Numbers are proposed, not validated."""
+    if min_text is None or max_text is None or min_text == "" or max_text == "":
+        return None
+    low = Decimal(min_text)
+    high = Decimal(max_text)
+    if low <= 0 or high <= 0 or low > high:
+        raise ValueError("atr multiples must be positive and ordered")
+    return low, high
+
+
 def stop_loss_check(gate: GateInput) -> CheckStatus:
     distance = _decimal(gate.stop_distance, "stop_distance")
     atr = _decimal(gate.atr, "atr")

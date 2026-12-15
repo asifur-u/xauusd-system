@@ -5,6 +5,8 @@ ops:
 risk:
   per_trade_pct: "0.5"
   daily_pct: "1.0"
+  sl_atr_min: "1.0"
+  sl_atr_max: "3.0"
 ai:
   consensus_min: 3
   providers:

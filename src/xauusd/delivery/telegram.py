@@ -1,8 +1,10 @@
-"""Telegram gate. Unknown chats are ignored. This module does not open a network send."""
+"""Telegram gate. The network send is optional and never logs the token."""
 
 from __future__ import annotations
 
 from collections.abc import Callable
+
+import httpx
 
 _sent: set[str] = set()
 
@@ -38,3 +40,53 @@ def publish_once(
     if not token:
         return False
     return _take(key, body, send)
+
+
+def post_telegram(
+    token: str,
+    chat_id: int,
+    text: str,
+    client: httpx.Client | None = None,
+) -> None:
+    """POST sendMessage. Failure text never includes the token."""
+    if not token:
+        raise ValueError("telegram token is missing")
+    owns_client = client is None
+    http = client or httpx.Client(timeout=10.0)
+    try:
+        response = http.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat_id, "text": text},
+        )
+        try:
+            response.raise_for_status()
+        except httpx.HTTPError:
+            raise RuntimeError("telegram send failed") from None
+    finally:
+        if owns_client:
+            http.close()
+
+
+def send_telegram(
+    *,
+    token: str | None,
+    chat_id: int,
+    whitelist: frozenset[int],
+    text: str,
+    key: str,
+    post: Callable[[str, int, str], None],
+    attempts: int = 3,
+) -> bool:
+    """Whitelist, then up to three tries. A failed try does not consume the key."""
+    if not token or not key or not chat_allowed(chat_id, whitelist) or key in _sent:
+        return False
+    if attempts < 1:
+        raise ValueError("attempts must be positive")
+    for _ in range(attempts):
+        try:
+            post(token, chat_id, text)
+        except RuntimeError:
+            continue
+        _sent.add(key)
+        return True
+    return False
