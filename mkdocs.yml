@@ -1,0 +1,15 @@
+site_name: XAUUSD AI Trading Intelligence
+docs_dir: docs
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: amber
+nav:
+  - Home: README.md
+  - Requirements: requirements.md
+  - Plan: plan.md
+  - Database: database.md
+  - ADRs:
+      - Template: adr/0000-template.md
+      - Tech stack: adr/0001-tech-stack.md
