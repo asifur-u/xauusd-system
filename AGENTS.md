@@ -20,6 +20,16 @@ FR ID in `docs/requirements.md` -> task file in `tasks/` -> planner -> failing t
 - Small PRs (< 400 lines). Include test output in the PR.
 - Unclear spec => STOP and ask. Never invent a trading rule.
 
+## Token discipline
+- Read only the files named in your task file plus the exact doc sections it links (use `docs/INDEX.md` to find line ranges). Never scan the whole repo or re-read a file you already read.
+- Use targeted search (`rg`) before opening any file. Do not paste whole files in replies.
+- Replies: max 15 lines. Show only the last 20 lines of test/lint output, and the full output only on failure.
+- One task = one fresh chat. Do not carry old context. Handoff notes max 15 lines.
+- If a required input is missing, stop and ask in one message. Do not guess or explore.
+- Task files must reference FR/AC ids and section anchors, never copy spec text.
+- Model tiers: T1 = strongest reasoning (planner, pm, risk-dev, db-dev, ai-dev, reviewers). T2 = strong (signal-dev, data-dev, test-dev, devops-dev). T3 = fast/cheap (docs-dev, delivery-dev, simple edits). test-dev must use a different model than the dev agent it tests; reviewers a different model than the author.
+- Run at most 2 agents in parallel, and only on separate git worktrees/branches. Never two agents on `main`.
+
 ## Layout
 `src/xauusd/{data,ops,analysis,signals,risk,validation,ai,delivery,db}` — agents only touch their own package (see `.cursor/agents/`).
 `docs/` specs & ADRs. `tasks/` task files. `docs/handoffs/` agent handoff notes.
