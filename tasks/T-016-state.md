@@ -19,4 +19,4 @@ src/xauusd/signals/, tests/signals/
 ## Out of scope
 Telegram send, new swing rules, order send
 ## Stop-and-ask triggers
-Swing parameters are in ADR-0003. Stop if the stop-loss ATR multiple is not in config. Do not invent it.
+Swing parameters are in ADR-0003. Missing ATR multiples stay DATA UNAVAILABLE (ADR-0005). Do not invent them.
