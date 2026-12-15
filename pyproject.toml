@@ -5,7 +5,19 @@ requires-python = ">=3.12"
 dependencies = ["pydantic>=2", "pyyaml", "httpx", "tenacity", "structlog"]
 
 [dependency-groups]
-dev = ["pytest", "hypothesis", "ruff", "mypy", "types-PyYAML"]
+dev = [
+  "pytest",
+  "hypothesis",
+  "ruff",
+  "mypy",
+  "types-PyYAML",
+  "pytest-cov",
+  "pre-commit",
+  "pip-audit",
+  "bandit",
+  "sqlfluff",
+]
+docs = ["mkdocs-material"]
 
 [build-system]
 requires = ["hatchling"]
@@ -28,3 +40,10 @@ files = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.bandit]
+exclude_dirs = ["tests"]
+
+[tool.coverage.report]
+# Raise fail_under to 90 for src/xauusd/risk once that package has tests.
+fail_under = 0
