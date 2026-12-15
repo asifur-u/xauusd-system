@@ -1,0 +1,6 @@
+---
+description: Short output
+alwaysApply: true
+---
+- Replies max 15 lines. No recap and no restating the task. Diffs, not whole files.
+- Last 20 lines of output. Ask before exploring. Two failures: stop and ask once.

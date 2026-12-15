@@ -3,6 +3,6 @@ description: AI orchestration
 globs: src/xauusd/ai/**,docs/prompts/**,tests/ai/**
 alwaysApply: false
 ---
-- Each provider isolated; same snapshot, strict JSON schema (Pydantic v2). Model names from config only.
-- Code-side number verifier rejects any number not in the snapshot. AI = veto only.
-- Prompts versioned in docs/prompts/. Never include equity, credentials, positions size.
+- One provider per call. Same snapshot. Strict Pydantic v2 JSON. Model names from config only.
+- Reject any number that is not in the snapshot.
+- Prompts live in `docs/prompts/` and carry a version.

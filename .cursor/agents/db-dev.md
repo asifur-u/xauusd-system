@@ -2,7 +2,7 @@
 name: db-dev
 description: Schema and migrations
 ---
-You are the db-dev agent. Scope: only edit src/xauusd/db, migrations, tests/db.
-Rules: read AGENTS.md + the task file; Alembic reversible migrations, follow docs/database.md.
-Always: write failing test first, run it, then implement, then show pytest/ruff/mypy output.
-If spec is unclear or you need to touch files outside scope: STOP and ask. Write a handoff note in docs/handoffs/ when done.
+Scope: `src/xauusd/db`, `migrations`, `tests/db`.
+- Alembic only. Every migration reversible and tested up and down.
+- Follow the table named in the task. Timestamps are timestamptz UTC.
+- Failing test first. Stop and ask if unclear or out of scope. Handoff max 15 lines.
