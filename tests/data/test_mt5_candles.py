@@ -1,0 +1,172 @@
+"""MT5 read-only candle collector: retries, freshness, known_at."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+
+import pytest
+
+from xauusd.data.mt5_candles import (
+    DATA_UNAVAILABLE,
+    CandleWriter,
+    Mt5Rates,
+    collect_candles,
+)
+
+NOW = datetime(2026, 12, 15, 7, 19, tzinfo=UTC)
+BAR = datetime(2026, 12, 15, 7, 18, tzinfo=UTC)
+
+
+def _rate(when: datetime = BAR) -> dict[str, object]:
+    return {
+        "time": int(when.timestamp()),
+        "open": 2640.1,
+        "high": 2641.5,
+        "low": 2639.2,
+        "close": 2640.8,
+        "tick_volume": 120,
+        "spread": 18,
+        "real_volume": 0,
+    }
+
+
+class FlakyGateway:
+    def __init__(self, rates: list[dict[str, object]], fails: int = 0) -> None:
+        self.rates = rates
+        self.fails = fails
+        self.calls: list[tuple[str, str, int, float]] = []
+
+    def copy_rates(
+        self, symbol: str, timeframe: str, count: int, *, timeout_s: float
+    ) -> list[dict[str, object]]:
+        self.calls.append((symbol, timeframe, count, timeout_s))
+        if self.fails:
+            self.fails -= 1
+            raise TimeoutError("terminal busy")
+        return self.rates
+
+
+class MemoryWriter:
+    def __init__(self) -> None:
+        self.rows: list[dict[str, object]] = []
+        self.sql: str | None = None
+
+    def insert_candles(self, sql: str, rows: list[dict[str, object]]) -> None:
+        self.sql = sql
+        self.rows.extend(rows)
+
+
+def test_writes_normalized_candle_with_known_at() -> None:
+    gateway = FlakyGateway([_rate()])
+    writer = MemoryWriter()
+    result = collect_candles(
+        gateway,
+        writer,
+        symbol="XAUUSD",
+        timeframe="M1",
+        count=1,
+        freshness=timedelta(minutes=2),
+        timeout_s=5.0,
+        now=NOW,
+    )
+    assert result == "OK"
+    assert writer.sql is not None
+    assert "market.candles" in writer.sql
+    assert "known_at" in writer.sql
+    assert "UPDATE" not in writer.sql.upper()
+    row = writer.rows[0]
+    assert row["symbol"] == "XAUUSD"
+    assert row["open"] == Decimal("2640.1")
+    assert row["high"] == Decimal("2641.5")
+    assert row["low"] == Decimal("2639.2")
+    assert row["close"] == Decimal("2640.8")
+    assert row["bar_open"] == BAR
+    assert row["known_at"] == NOW
+    assert row["raw"]["open"] == 2640.1
+    assert gateway.calls == [("XAUUSD", "M1", 1, 5.0)]
+
+
+def test_retries_timeout_then_writes() -> None:
+    gateway = FlakyGateway([_rate()], fails=2)
+    writer = MemoryWriter()
+    result = collect_candles(
+        gateway,
+        writer,
+        symbol="XAUUSD",
+        timeframe="M1",
+        count=1,
+        freshness=timedelta(minutes=2),
+        timeout_s=1.0,
+        now=NOW,
+    )
+    assert result == "OK"
+    assert len(gateway.calls) == 3
+    assert len(writer.rows) == 1
+
+
+def test_stale_bar_is_data_unavailable_and_not_written() -> None:
+    old = NOW - timedelta(hours=2)
+    gateway = FlakyGateway([_rate(old)])
+    writer = MemoryWriter()
+    result = collect_candles(
+        gateway,
+        writer,
+        symbol="XAUUSD",
+        timeframe="M1",
+        count=1,
+        freshness=timedelta(minutes=2),
+        timeout_s=5.0,
+        now=NOW,
+    )
+    assert result == DATA_UNAVAILABLE
+    assert writer.rows == []
+
+
+def test_empty_rates_are_data_unavailable() -> None:
+    writer = MemoryWriter()
+    result = collect_candles(
+        FlakyGateway([]),
+        writer,
+        symbol="XAUUSD",
+        timeframe="M1",
+        count=10,
+        freshness=timedelta(minutes=2),
+        timeout_s=5.0,
+        now=NOW,
+    )
+    assert result == DATA_UNAVAILABLE
+    assert writer.rows == []
+
+
+def test_exhausted_retries_raise() -> None:
+    gateway = FlakyGateway([_rate()], fails=5)
+    with pytest.raises(TimeoutError):
+        collect_candles(
+            gateway,
+            MemoryWriter(),
+            symbol="XAUUSD",
+            timeframe="M1",
+            count=1,
+            freshness=timedelta(minutes=2),
+            timeout_s=5.0,
+            now=NOW,
+        )
+
+
+def test_protocols_cover_gateway_and_writer() -> None:
+    gateway: Mt5Rates = FlakyGateway([_rate()])
+    writer: CandleWriter = MemoryWriter()
+    assert (
+        collect_candles(
+            gateway,
+            writer,
+            symbol="XAUUSD",
+            timeframe="M1",
+            count=1,
+            freshness=timedelta(minutes=2),
+            timeout_s=5.0,
+            now=NOW,
+        )
+        == "OK"
+    )
