@@ -3,6 +3,6 @@ description: Risk and validation code
 globs: src/xauusd/risk/**,src/xauusd/validation/**,tests/risk/**
 alwaysApply: false
 ---
-- Decimal only. Round lot size DOWN to broker step. Risk 0.5%/trade, 1%/day caps are hard stops.
-- Every formula needs property tests (hypothesis) and edge cases (zero SL distance, min lot).
-- High-risk tier: reviewer + human approval required.
+- Round lot size DOWN to the broker step. Hard caps: 0.5% per trade, 1% per day.
+- Property tests (hypothesis). Required edges: zero SL distance, size below min lot.
+- High-risk tier: reviewer and human approval required.

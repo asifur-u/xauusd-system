@@ -1,47 +1,31 @@
-# AGENTS.md — XAUUSD AI Trading Intelligence (MANUAL TRADING ONLY)
+# AGENTS.md — XAUUSD (MANUAL TRADING ONLY)
 
-Read this first. Every agent (Cursor, CI reviewer, human) follows it.
+Read this first. Path constraints are in `.cursor/rules/`. This file is the workflow.
 
-## Golden rules (never break)
-1. **MANUAL TRADING ONLY.** No code may place, modify or close broker orders. No `order_send`, no trade endpoints.
-2. **Code decides, AI only opines.** Scores, lot size, SL/TP are deterministic code. AI may only veto / comment.
-3. **Money & risk = `Decimal`.** Never `float` in `src/xauusd/risk`, `signals`, `validation`.
-4. **UTC only.** No naive datetimes. Use `datetime.now(UTC)`.
-5. **No guessing.** Missing/stale data => `DATA UNAVAILABLE`, never a fabricated number.
-6. **Secrets** only from env / secret manager. Never in code, prompts, Telegram, logs.
-7. **No account equity / broker credentials in any AI prompt.**
-8. **Signal Quality Score is NOT a win probability.** Historical Win Probability = `NOT VALIDATED` until proven.
-9. **Every signal is reproducible:** signal -> snapshot -> model_runs -> config/strategy/prompt versions.
-10. **Append-only audit tables.** No UPDATE/DELETE on audit data.
+## Golden rules
+1. MANUAL TRADING ONLY. No code may place, modify, or close broker orders. No `order_send`, no trade endpoints.
+2. Code decides, AI only opines. Scores, lot, SL/TP are deterministic. AI may only veto or comment.
+3. Money and risk use `Decimal`. Never `float` in `src/xauusd/risk`, `signals`, `validation`.
+4. UTC only. No naive datetimes. Use `datetime.now(UTC)`.
+5. No guessing. Missing or stale data => `DATA UNAVAILABLE`, never a fabricated number.
+6. Secrets only from env or a secret manager. Never in code, prompts, Telegram, or logs.
+7. No account equity or broker credentials in any AI prompt.
+8. Signal Quality Score is not a win probability. Historical Win Probability = `NOT VALIDATED` until proven.
+9. Every signal is reproducible: signal -> snapshot -> model_runs -> config/strategy/prompt versions.
+10. Append-only audit tables. No UPDATE/DELETE on audit data.
 
-## Workflow (spec-first)
-FR ID in `docs/requirements.md` -> task file in `tasks/` -> planner -> failing test (test-dev) -> implementation (dev agent) -> reviewer (different model) -> CI green -> human merge.
-- One task = one branch = one PR. Branch: `feat/<FR-id>-short-name`.
-- Small PRs (< 400 lines). Include test output in the PR.
-- Unclear spec => STOP and ask. Never invent a trading rule.
+## Workflow
+FR -> task file -> failing test (test-dev) -> implement -> reviewer (different model) -> CI -> human merge.
+One task, one branch, one PR: `feat/<FR-id>-short-name`, under 400 lines. Unclear spec: stop. Never invent a trading rule.
+Packages: `src/xauusd/{data,ops,analysis,signals,risk,validation,ai,delivery,db}`. Handoffs: `docs/handoffs/`.
+Done when tests, ruff, mypy strict, and policy_check are clean, plus a handoff and the PR template.
+Use `just lint` and `just test`.
 
 ## Token discipline
-- Read only the files named in your task file plus the exact doc sections it links (use `docs/INDEX.md` to find line ranges). Never scan the whole repo or re-read a file you already read.
-- Use targeted search (`rg`) before opening any file. Do not paste whole files in replies.
-- Replies: max 15 lines. Show only the last 20 lines of test/lint output, and the full output only on failure.
-- One task = one fresh chat. Do not carry old context. Handoff notes max 15 lines.
-- If a required input is missing, stop and ask in one message. Do not guess or explore.
-- Task files must reference FR/AC ids and section anchors, never copy spec text.
-- Model tiers: T1 = strongest reasoning (planner, pm, risk-dev, db-dev, ai-dev, reviewers). T2 = strong (signal-dev, data-dev, test-dev, devops-dev). T3 = fast/cheap (docs-dev, delivery-dev, simple edits). test-dev must use a different model than the dev agent it tests; reviewers a different model than the author.
-- Run at most 2 agents in parallel, and only on separate git worktrees/branches. Never two agents on `main`.
-
-## Layout
-`src/xauusd/{data,ops,analysis,signals,risk,validation,ai,delivery,db}` — agents only touch their own package (see `.cursor/agents/`).
-`docs/` specs & ADRs. `tasks/` task files. `docs/handoffs/` agent handoff notes.
-
-## Commands
-```
-uv sync
-uv run ruff check . && uv run ruff format --check .
-uv run mypy src
-uv run python tools/policy_check.py
-uv run pytest
-```
-
-## Definition of Done
-Tests pass, ruff + mypy strict clean, policy_check clean, docs/ADR updated if a decision changed, handoff note written, PR template completed.
+- Read only files named in the task plus doc sections linked from `docs/INDEX.md`. No repo scans. Do not re-read a file.
+- `rg` before opening a file. Never paste whole files.
+- Replies max 15 lines. Test/lint output: last 20 lines (`pytest -q -x`, `ruff --output-format=concise`).
+- One task = one fresh chat. Handoff note max 15 lines.
+- Missing input or 2 failed attempts: stop and ask in one message.
+- Max 2 agents in parallel, each on its own branch/worktree. Never two agents on `main`.
+- Tiers: T1 planner, pm, risk-dev, db-dev, ai-dev, reviewers. T2 signal-dev, data-dev, test-dev, devops-dev. T3 docs-dev, delivery-dev, simple edits. test-dev and reviewers use a different model than the author.

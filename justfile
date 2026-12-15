@@ -12,7 +12,7 @@ sync:
 check: lint types policy test
 
 lint:
-    uv run ruff check .
+    uv run ruff check . --output-format=concise
     uv run ruff format --check .
 
 fmt:
@@ -26,7 +26,7 @@ policy:
     uv run python tools/policy_check.py
 
 test:
-    uv run pytest --cov=src/xauusd --cov-report=term-missing
+    uv run pytest -q -x
 
 security:
     uv run bandit -r src -q
