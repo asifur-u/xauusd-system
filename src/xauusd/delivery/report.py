@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta, timezone
 from decimal import Decimal
@@ -10,7 +9,6 @@ from decimal import Decimal
 _NOT_VALIDATED = "Historical Win Probability: NOT VALIDATED"
 _UNAVAILABLE = "DATA UNAVAILABLE"
 _UTC_PLUS_6 = timezone(timedelta(hours=6))
-_sent: set[str] = set()
 
 
 @dataclass(frozen=True)
@@ -107,18 +105,3 @@ def render_instant(signal: InstantSignal) -> str:
         _NOT_VALIDATED,
     )
     return "\n".join(lines)
-
-
-def publish_once(
-    token: str | None,
-    key: str,
-    body: str,
-    send: Callable[[str], None],
-) -> bool:
-    if not token or not key:
-        return False
-    if key in _sent:
-        return False
-    send(body)
-    _sent.add(key)
-    return True
