@@ -15,7 +15,7 @@ _DEFAULT_RR = Decimal("2.0")
 
 
 class CheckStatus(StrEnum):
-    PASS = "PASS"  # noqa: S105
+    PASS = "PASS"  # noqa: S105  # nosec B105
     FAIL = "FAIL"
     PENDING = "PENDING"
     DATA_UNAVAILABLE = "DATA UNAVAILABLE"
