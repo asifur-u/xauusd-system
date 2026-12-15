@@ -1,6 +1,6 @@
 # Board
 
-Updated 16 Dec 2026, 02:25 UTC+6. Target 30 Dec 2026.
+Updated 16 Dec 2026, 02:35 UTC+6. Target 30 Dec 2026.
 `done` only after you confirm a merged PR and green CI.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
@@ -14,7 +14,7 @@ Updated 16 Dec 2026, 02:25 UTC+6. Target 30 Dec 2026.
 | T-013 | Closed-candle structure | FR-M12-03 | signal-dev | T2 | High | ADR-0003 | main | review | — |
 | T-014 | Score and caps | AC-07 | signal-dev | T2 | High | none | main | review | — |
 | T-016 | 11 checks and state | AC-09 | signal-dev | T2 | High | T-013, T-014 | main | review | — |
-| T-017 | Hourly report | FR-M21-02 | delivery-dev | T3 | Medium | T-012, T-014, T-016 | feat/T-017-report | todo | D |
+| T-017 | Hourly report | FR-M21-02 | delivery-dev | T3 | Medium | T-012, T-014, T-016 | feat/T-017-report | review | — |
 | T-018 | Failure tests | AC-02 | test-dev | T2 | Medium | T-010, T-011, T-012 | main | review | — |
 | T-020 | Data-status table | FR-M27-02 | db-dev | T1 | High | ADR-0004 | main | review | — |
 
@@ -29,4 +29,4 @@ Updated 16 Dec 2026, 02:25 UTC+6. Target 30 Dec 2026.
 
 ## Dispatch
 
-T-018 and T-016 are on main, still review until CI is green. Next prompt is T-017. A green signal still needs ATR multiples in config (ADR-0005).
+T-017 is in review on feat/T-017-report. Nothing else is ready to dispatch. A green signal still needs ATR multiples in config (ADR-0005).
