@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e0c">
+  <title>XAUUSD Desk</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,520&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="spine" aria-hidden="true"><span>Manual only</span></aside>
+    <header class="top">
+      <div class="brand">
+        <span class="au">Au</span>
+        <div>
+          <p class="name">XAUUSD Desk</p>
+          <p class="sub">You place the trade. This desk never sends an order.</p>
+        </div>
+      </div>
+      <nav class="views" aria-label="Desk">
+        <button type="button" data-view="overview" class="on">Overview</button>
+        <button type="button" data-view="signal">Signal</button>
+        <button type="button" data-view="score">Score</button>
+        <button type="button" data-view="risk">Risk</button>
+        <button type="button" data-view="health">Health</button>
+      </nav>
+      <div class="clocks">
+        <time id="dhaka"></time>
+        <time id="utc"></time>
+      </div>
+    </header>
+    <main id="stage"></main>
+    <aside class="rail">
+      <p class="rail-kicker">State</p>
+      <div class="states" role="group" aria-label="Illustration state">
+        <button type="button" data-state="example" class="on">Example</button>
+        <button type="button" data-state="none">No trade</button>
+        <button type="button" data-state="blocked">Blocked</button>
+        <button type="button" data-state="paused">Paused</button>
+      </div>
+      <p class="rail-kicker">Brief</p>
+      <ol class="toc" id="toc"></ol>
+      <p class="prob">Historical win probability<br><strong>NOT VALIDATED</strong></p>
+    </aside>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
