@@ -1,4 +1,9 @@
 # All tunables live here (versioned). Values are PROPOSED, not validated.
+ops:
+  # Store and compare all timestamps in UTC (see AGENTS.md).
+  timezone: UTC
+  # When true, jobs and delivery stay idle until cleared (Telegram /pause maps here later).
+  pause: false
 risk:
   per_trade_pct: "0.5"
   daily_pct: "1.0"
