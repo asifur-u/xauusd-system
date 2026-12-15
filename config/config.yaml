@@ -1,4 +1,7 @@
 # All tunables live here (versioned). Values are PROPOSED, not validated.
+ops:
+  timezone: UTC
+  pause: false
 risk:
   per_trade_pct: "0.5"
   daily_pct: "1.0"
