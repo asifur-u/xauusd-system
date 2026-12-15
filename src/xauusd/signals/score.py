@@ -98,10 +98,13 @@ def quality_score(
             raise TypeError("component status must be ComponentStatus")
         item.points()
 
-    raw = sum(
-        (WEIGHTS[name] * components[name].points() for name in WEIGHTS),
-        Decimal(0),
-    ) / _HUNDRED
+    raw = (
+        sum(
+            (WEIGHTS[name] * components[name].points() for name in WEIGHTS),
+            Decimal(0),
+        )
+        / _HUNDRED
+    )
     display = int(raw.quantize(_ONE, rounding=ROUND_HALF_UP))
 
     gap = any(
@@ -131,8 +134,6 @@ def quality_score(
     if display >= 90 and (any(point < 75 for point in points) or not live):
         display = 89
 
-    blocked = any(
-        components[name].status is ComponentStatus.UNAVAILABLE for name in _BLOCK_KEYS
-    )
+    blocked = any(components[name].status is ComponentStatus.UNAVAILABLE for name in _BLOCK_KEYS)
     band = ScoreBand.BLOCKED if blocked else _band(display)
     return QualityScore(raw=raw, display=display, band=band, blocked=blocked)
