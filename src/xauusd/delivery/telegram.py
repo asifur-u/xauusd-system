@@ -17,9 +17,24 @@ def dedupe_key(signal_id: str, state: str, message_type: str) -> str:
     return f"{signal_id}|{state}|{message_type}"
 
 
-def deliver_once(key: str, send: Callable[[str], None]) -> bool:
-    if key in _sent:
+def _take(key: str, payload: str, send: Callable[[str], None]) -> bool:
+    if not key or key in _sent:
         return False
-    send(key)
+    send(payload)
     _sent.add(key)
     return True
+
+
+def deliver_once(key: str, send: Callable[[str], None]) -> bool:
+    return _take(key, key, send)
+
+
+def publish_once(
+    token: str | None,
+    key: str,
+    body: str,
+    send: Callable[[str], None],
+) -> bool:
+    if not token:
+        return False
+    return _take(key, body, send)

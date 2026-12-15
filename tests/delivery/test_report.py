@@ -3,13 +3,8 @@
 from datetime import UTC, datetime, timedelta, timezone
 from decimal import Decimal
 
-from xauusd.delivery.report import (
-    InstantSignal,
-    ReportDraft,
-    publish_once,
-    render_hourly,
-    render_instant,
-)
+from xauusd.delivery.report import InstantSignal, ReportDraft, render_hourly, render_instant
+from xauusd.delivery.telegram import deliver_once, publish_once
 
 UTC_PLUS_6 = timezone(timedelta(hours=6))
 
@@ -127,3 +122,11 @@ def test_publish_requires_token_and_sends_once() -> None:
     assert publish_once("token", "sig-2|ACTIVE|instant", body, sent.append) is True
     assert publish_once("token", "sig-2|ACTIVE|instant", body, sent.append) is False
     assert sent == [body]
+
+
+def test_publish_and_deliver_share_one_key() -> None:
+    sent: list[str] = []
+    key = "sig-shared|ACTIVE|instant"
+    assert publish_once("token", key, "hourly", sent.append) is True
+    assert deliver_once(key, sent.append) is False
+    assert sent == ["hourly"]
