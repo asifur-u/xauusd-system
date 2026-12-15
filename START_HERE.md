@@ -42,3 +42,10 @@ Then continue per docs/plan.md sprint by sprint.
 ## Daily loop
 Pick task -> branch -> failing test -> implement -> checks -> PR -> reviewer agent -> CI -> you merge.
 Unclear spec = agent must stop and ask. You own all High-tier merges.
+
+## Extra tools
+- `just hooks` — install the pre-commit hooks
+- `just check` — ruff, format check, mypy, policy_check, pytest with coverage
+- `just security` — bandit and pip-audit
+- `just docs` — serve the docs site
+- Install once: `winget install Casey.Just` and `winget install gitleaks.gitleaks`
