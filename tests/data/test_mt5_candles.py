@@ -18,6 +18,7 @@ from xauusd.data.mt5_candles import (
     Mt5Rates,
     collect_candles,
     investor_credentials_from_env,
+    terminal_price_status,
 )
 
 NOW = datetime(2026, 12, 15, 7, 19, tzinfo=UTC)
@@ -179,6 +180,71 @@ def test_investor_password_comes_from_env() -> None:
         }
     )
     assert (login, password, server) == (1001, "read-only", "Broker-Demo")
+
+
+class _Tick:
+    def __init__(self, stamp: int | None) -> None:
+        self.time = stamp
+
+
+class _PriceModule:
+    def __init__(self, tick: _Tick | None) -> None:
+        self._tick = tick
+
+    def initialize(self) -> bool:
+        return True
+
+    def shutdown(self) -> None:
+        return None
+
+    def symbol_select(self, symbol: str, enable: bool) -> bool:
+        return True
+
+    def symbol_info_tick(self, symbol: str) -> object:
+        return self._tick
+
+
+def test_fresh_tick_is_live() -> None:
+    stamp = int(NOW.timestamp())
+    status = terminal_price_status(NOW, module=_PriceModule(_Tick(stamp)))
+    assert status == "LIVE"
+
+
+def test_old_tick_is_stale() -> None:
+    stamp = int((NOW - timedelta(minutes=20)).timestamp())
+    status = terminal_price_status(NOW, module=_PriceModule(_Tick(stamp)))
+    assert status == "STALE"
+    assert allows_green(status) is False
+
+
+def test_symbol_select_runs_before_the_tick() -> None:
+    order: list[str] = []
+
+    class _Ordered(_PriceModule):
+        def symbol_select(self, symbol: str, enable: bool) -> bool:
+            order.append("select")
+            return True
+
+        def symbol_info_tick(self, symbol: str) -> object:
+            order.append("tick")
+            return self._tick
+
+    stamp = int(NOW.timestamp())
+    assert terminal_price_status(NOW, module=_Ordered(_Tick(stamp))) == "LIVE"
+    assert order == ["select", "tick"]
+
+
+def test_missing_tick_is_none() -> None:
+    assert terminal_price_status(NOW, module=_PriceModule(None)) is None
+
+
+def test_unselected_symbol_is_none() -> None:
+    class _Closed(_PriceModule):
+        def symbol_select(self, symbol: str, enable: bool) -> bool:
+            return False
+
+    stamp = int(NOW.timestamp())
+    assert terminal_price_status(NOW, module=_Closed(_Tick(stamp))) is None
 
 
 def test_empty_rates_are_data_unavailable() -> None:
