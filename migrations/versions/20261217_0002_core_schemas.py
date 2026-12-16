@@ -336,8 +336,7 @@ CREATE TABLE signals.signals (
         )),
     CONSTRAINT signals_category_check
         CHECK (category IS NULL OR category IN (
-            'NO TRADE', 'NORMAL', 'GOOD', 'GREAT', 'STRONG',
-            'SUPER STRONG', 'PERFECT', 'BLOCKED'
+            'NORMAL', 'GOOD', 'GREAT', 'STRONG', 'SUPER STRONG', 'PERFECT'
         )),
     CONSTRAINT signals_source_check
         CHECK (source IN ('HOURLY', 'WATCHER', 'MANUAL_RERUN')),

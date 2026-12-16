@@ -24,6 +24,17 @@ def test_migration_uses_text_checks_not_enum_types() -> None:
     assert "NOT VALIDATED" in sql
 
 
+def test_category_is_only_the_six_score_labels() -> None:
+    sql = _upgrade_sql()
+    start = sql.index("CONSTRAINT signals_category_check")
+    block = sql[start : sql.index("CONSTRAINT signals_source_check")]
+    assert "NO TRADE" not in block
+    assert "BLOCKED" not in block
+    assert "category IS NULL OR" in block
+    for label in ("NORMAL", "GOOD", "GREAT", "STRONG", "SUPER STRONG", "PERFECT"):
+        assert f"'{label}'" in block
+
+
 def test_signal_keeps_snapshot_and_versions() -> None:
     sql = _upgrade_sql()
     assert "snapshot_id uuid NOT NULL" in sql
