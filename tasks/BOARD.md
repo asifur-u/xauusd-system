@@ -1,6 +1,6 @@
 # Board
 
-Updated 16 Dec 2026, 13:05 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
+Updated 16 Dec 2026, 13:13 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
 `done` only after you confirm a merged PR and green CI.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
@@ -20,8 +20,10 @@ Updated 16 Dec 2026, 13:05 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-023 | One live report | FR-M21-02 | delivery-dev | T3 | Medium | T-017 | main | review | — |
 | T-018 | Failure tests | AC-02 | test-dev | T2 | Medium | T-010, T-011, T-012 | main | review | — |
 | T-020 | Data-status table | FR-M27-02 | db-dev | T1 | High | ADR-0004 | main | review | — |
-| T-025 | Local hourly report | FR-M21-02 | delivery-dev | T3 | Medium | T-023 | feat/T-025-hourly-local | todo | A |
-| T-026 | CI green | FR-M28-08 | devops-dev | T2 | Medium | none | feat/T-026-ci | todo | B |
+| T-025 | Local hourly report | FR-M21-02 | delivery-dev | T3 | Medium | T-023 | feat/T-026-ci | review | — |
+| T-026 | CI green | FR-M28-08 | devops-dev | T2 | Medium | none | feat/T-026-ci | review | — |
+| T-027 | Ignore hourly seen file | FR-M28-08 | devops-dev | T2 | Medium | T-025 | feat/T-027-seen-file | todo | A |
+| T-028 | One real report attempt | FR-M21-02 | delivery-dev | T3 | Medium | T-025 | feat/T-028-real-report | todo | B |
 
 ## Decisions
 
@@ -42,8 +44,8 @@ T-021 (MT5 read) is 18 Dec. Before that date, the MT5 terminal stays logged in o
 
 ## Dispatch
 
-Today is the 16 Dec row, not 40% of the full project. Two agents, two branches. You do the MT5 login yourself. No agent starts a live read until that login is ready.
+T-025 and T-026 are review on `feat/T-026-ci` (79afcdf). Not done: no merged PR, and CI is not confirmed green. `var/hourly-sent.txt` was committed. MT5 live read still waits on your terminal login.
 
-`@delivery-dev Do tasks/T-025-hourly-local.md. Branch feat/T-025-hourly-local. Model: T3.`
+`@devops-dev Do tasks/T-027-seen-file.md. Branch feat/T-027-seen-file. Model: T2.`
 
-`@devops-dev Do tasks/T-026-ci-green.md. Branch feat/T-026-ci. Model: T2.`
+`@delivery-dev Do tasks/T-028-real-report.md. Branch feat/T-028-real-report. Model: T3.`
