@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta, timezone
 from decimal import Decimal
@@ -101,6 +101,104 @@ def send_hourly_report(
         post=post,
     )
     return text, sent
+
+
+def telegram_from_env(env: Mapping[str, str]) -> tuple[str | None, int | None, frozenset[int]]:
+    token = env.get("TELEGRAM_BOT_TOKEN") or None
+    raw = (env.get("TELEGRAM_CHAT_ID") or "").strip()
+    if not raw:
+        return token, None, frozenset()
+    chat_id = int(raw)
+    return token, chat_id, frozenset({chat_id})
+
+
+def build_draft(*, paused: bool, price_status: str | None, now: datetime) -> ReportDraft:
+    """Every section stays. A gap is DATA UNAVAILABLE. Decision stays NO TRADE."""
+    if now.tzinfo is None:
+        raise ValueError("now must be timezone-aware")
+    live = price_status in {"LIVE", "VERIFIED"}
+    blocked = paused or not live
+    start = now.astimezone(UTC).replace(minute=0, second=0, microsecond=0)
+    nxt = start + timedelta(hours=1)
+    return ReportDraft(
+        decision="NO TRADE",
+        status="BLOCKED" if blocked else "WATCH",
+        score=None,
+        data_health=price_status or _UNAVAILABLE,
+        macro=None,
+        fundamental=None,
+        news=None,
+        institutional=None,
+        technical=None,
+        scores=None,
+        position_and_risk=None,
+        model_views=None,
+        philosophy_checks=None,
+        next_update=nxt.strftime("%Y-%m-%d %H:%M UTC"),
+        model_key=None,
+    )
+
+
+def run_once(
+    now: datetime,
+    seen: set[str],
+    *,
+    paused: bool,
+    enabled: bool,
+    price_status: str | None,
+    token: str | None,
+    chat_id: int | None,
+    whitelist: frozenset[int],
+    post: Callable[[str, int, str], None],
+) -> tuple[str, bool]:
+    """One hour, one try. Pause or a repeated hour does not send."""
+    if not enabled or paused or now.tzinfo is None:
+        if now.tzinfo is None:
+            raise ValueError("now must be timezone-aware")
+        return "", False
+    key = now.astimezone(UTC).strftime("hour-%Y-%m-%dT%H")
+    if key in seen:
+        return "", False
+    draft = build_draft(paused=paused, price_status=price_status, now=now)
+    text, sent = send_hourly_report(
+        draft,
+        token=token,
+        chat_id=chat_id or 0,
+        whitelist=whitelist,
+        key=key,
+        post=post,
+    )
+    seen.add(key)
+    return text, sent
+
+
+def main() -> int:
+    """Print one report. A missing token does not send, and the token is not printed."""
+    import os
+    import sys
+
+    from .telegram import post_telegram
+
+    now = datetime.now(UTC)
+    token, chat_id, whitelist = telegram_from_env(os.environ)
+    text, sent = run_once(
+        now,
+        set(),
+        paused=False,
+        enabled=True,
+        price_status=None,
+        token=token,
+        chat_id=chat_id,
+        whitelist=whitelist,
+        post=post_telegram,
+    )
+    sys.stdout.write(text + ("\n" if text else ""))
+    sys.stdout.write(f"sent={sent}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
 
 
 def _expiry(expires_at: datetime | None) -> tuple[str, str]:
