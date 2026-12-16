@@ -170,6 +170,17 @@ def test_missing_login_is_data_unavailable() -> None:
         investor_credentials_from_env({})
 
 
+def test_investor_password_comes_from_env() -> None:
+    login, password, server = investor_credentials_from_env(
+        {
+            "MT5_LOGIN": "1001",
+            "MT5_INVESTOR_PASSWORD": "read-only",
+            "MT5_SERVER": "Broker-Demo",
+        }
+    )
+    assert (login, password, server) == (1001, "read-only", "Broker-Demo")
+
+
 def test_empty_rates_are_data_unavailable() -> None:
     writer = MemoryWriter()
     result = collect_candles(

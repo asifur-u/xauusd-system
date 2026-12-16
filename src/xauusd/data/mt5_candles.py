@@ -122,9 +122,9 @@ class TerminalApi(Protocol):
 
 
 def investor_credentials_from_env(env: Mapping[str, str]) -> tuple[int, str, str]:
-    """Read MT5_LOGIN, MT5_PASSWORD, MT5_SERVER. Password is never included in errors."""
+    """Read MT5_LOGIN, MT5_INVESTOR_PASSWORD, MT5_SERVER. Password is never included in errors."""
     login = env.get("MT5_LOGIN", "").strip()
-    password = env.get("MT5_PASSWORD", "")
+    password = env.get("MT5_INVESTOR_PASSWORD", "")
     server = env.get("MT5_SERVER", "").strip()
     if not login or not password or not server:
         raise LookupError(DATA_UNAVAILABLE)
