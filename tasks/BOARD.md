@@ -1,6 +1,6 @@
 # Board
 
-Updated 16 Dec 2026, 23:21 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
+Updated 16 Dec 2026, 23:48 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
 `done` only after you confirm a merged PR and green CI.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
@@ -45,12 +45,10 @@ Updated 16 Dec 2026, 23:21 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 
 PR #18 and [PR #19](https://github.com/asifur-u/xauusd-system/pull/19) are merged. The owner says the review part is complete. T-025 through T-029 stay review, not done, until CI on main is confirmed green.
 
-`MT5_LOGIN` and the Telegram keys are in `.env`. `MT5_INVESTOR_PASSWORD` and `MT5_SERVER` are empty. MetaTrader 5 is not installed here. No VPS host name was given. Do not paste a password or token in chat.
+The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVESTOR_PASSWORD`, `MT5_SERVER`, and the Telegram keys are in `.env`. Do not paste a password or token in chat. No VPS host name was given. One admin report already returned `sent=True`.
 
 ## Dispatch
 
-Held. The review part is complete. The live read still needs the investor password, the server, and the terminal. The VPS task still needs a host name. Two branches, never `main`.
+`@data-dev Do tasks/T-021-mt5.md. Branch feat/T-030-mt5-read. Model: T2.` One read of M5, M15, M30, H1, H4, D1, and W1. Age over 15 minutes stays STALE and not green. Missing feed stays DATA UNAVAILABLE. Credentials stay in `.env`. Do not print them. No order call.
 
-`@data-dev Do tasks/T-021-mt5.md. Branch feat/T-030-mt5-read. Model: T2.`
-
-`@delivery-dev Do tasks/T-028-real-report.md. Branch feat/T-031-real-send. Model: T3.` The only command is `uv run --env-file .env python -m xauusd.delivery.report`. No token means stop at `sent=False`. Do not print the token.
+VPS stays held until a host name is given.

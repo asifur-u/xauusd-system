@@ -41,3 +41,7 @@ hooks:
 # Hourly report. Always pass --env-file. Do not run this module without it.
 report:
     uv run --env-file .env python -m xauusd.delivery.report
+
+# Admin request only. Sends again in the same UTC hour.
+report-force:
+    uv run --env-file .env python -m xauusd.delivery.report --force
