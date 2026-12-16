@@ -1,7 +1,8 @@
-"""Read-only MT5 candle spike. Investor password only. No order calls.
+"""Read-only MT5 candles. Investor password only. No order calls.
 
 Bars land in market.candles with known_at set to the observation time.
-A stale or empty terminal read is DATA UNAVAILABLE and is not written.
+An empty terminal read is DATA UNAVAILABLE and is not written.
+A bar older than 15 minutes is STALE, is not inserted, and cannot go green.
 """
 
 from __future__ import annotations
@@ -16,7 +17,11 @@ from typing import Protocol, TypedDict
 
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_none
 
+from xauusd.data.freshness import STALE
+
 DATA_UNAVAILABLE = "DATA UNAVAILABLE"
+STALE_AFTER = timedelta(minutes=15)
+TIMEFRAMES = ("M5", "M15", "M30", "H1", "H4", "D1", "W1")
 
 INSERT_CANDLES_SQL = """
 INSERT INTO market.candles (
@@ -56,6 +61,7 @@ _BAR = {
     "H1": timedelta(hours=1),
     "H4": timedelta(hours=4),
     "D1": timedelta(days=1),
+    "W1": timedelta(weeks=1),
 }
 
 # MetaTrader5 TIMEFRAME_* integers. Local terminal only; never sent to an order API.
@@ -67,6 +73,7 @@ _MT5_TIMEFRAME = {
     "H1": 16385,
     "H4": 16388,
     "D1": 16408,
+    "W1": 32769,
 }
 
 
@@ -216,7 +223,11 @@ def collect_candles(
     now: datetime,
     attempts: int = 3,
 ) -> str:
-    """Fetch up to `count` bars and insert them. Returns OK or DATA UNAVAILABLE."""
+    """Fetch up to `count` bars and insert them.
+
+    Returns OK, STALE, or DATA UNAVAILABLE. STALE (older than 15 minutes)
+    and an empty feed are not inserted.
+    """
     if now.tzinfo is None:
         raise ValueError("now must be timezone-aware UTC")
     if timeframe not in _BAR:
@@ -239,7 +250,10 @@ def collect_candles(
 
     rows = [_normalize(rate, symbol=symbol, timeframe=timeframe, known_at=now) for rate in rates]
     newest = max(row["bar_open"] for row in rows)
-    if now - newest > freshness:
+    age = now - newest
+    if age > STALE_AFTER:
+        return STALE
+    if age > freshness:
         return DATA_UNAVAILABLE
 
     writer.insert_candles(INSERT_CANDLES_SQL, rows)
