@@ -1,6 +1,6 @@
 # Board
 
-Updated 16 Dec 2026, 23:48 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
+Updated 17 Dec 2026, 02:15 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
 `done` only after you confirm a merged PR and green CI.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
@@ -25,6 +25,15 @@ Updated 16 Dec 2026, 23:48 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-027 | Ignore hourly seen file | FR-M28-08 | devops-dev | T2 | Medium | T-025 | feat/T-027-seen-file | review | — |
 | T-028 | One real report attempt | FR-M21-02 | delivery-dev | T3 | Medium | T-025 | feat/T-027-seen-file | review | — |
 | T-029 | Review four gates | AC-02 | reviewer | T1 | Medium | T-018, T-021, T-025 | feat/T-027-seen-file | review | — |
+| T-030 | Core schema slice | DB-0002 | db-dev | T1 | High | T-020 | feat/T-030-core-schema | review | — |
+| T-032 | Signal category check | DB-0002 | db-dev | T1 | High | T-030 | feat/T-030-core-schema | review | — |
+| T-033 | Review schema PR | DB-0002 | reviewer | T1 | High | T-032 | feat/T-030-core-schema | review | — |
+| T-034 | Ops remainder | DB-0003 | db-dev | T1 | High | T-032 | feat/T-034-ops-tables | review | 1 |
+| T-035 | Market remainder | DB-0004 | db-dev | T1 | High | T-034 | feat/T-035-market | review | 2 |
+| T-036 | Signal children | DB-0005 | db-dev | T1 | High | T-035 | feat/T-036-signal-children | assigned | 3 |
+| T-037 | Analysis outputs | DB-0006 | db-dev | T1 | High | T-036 | feat/T-037-analysis | queued | 4 |
+| T-038 | News and macro extra | DB-0007 | db-dev | T1 | High | T-037 | feat/T-038-news-macro | queued | 5 |
+| T-039 | Eval, perf, screenshots | DB-0008 | db-dev | T1 | High | T-038 | feat/T-039-eval-perf | queued | 6 |
 
 ## Decisions
 
@@ -40,6 +49,7 @@ Updated 16 Dec 2026, 23:48 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | D-40 | Can 40% of the full project be finished on 16 Dec? | No. Board rows are review, not done. Paper is 12 weeks. Schema through backtest stay on the PLAN-FULL dates. Today closes the 16 Dec row only. | 2026-12-16 | Hour count, tasks/PLAN-FULL.md |
 | D-29 | What does 23–24 Dec fix? | The ruff format break. Merged as PR #19. No new module. | 2026-12-16 | Product owner, PR #19 |
 | D-REVIEW | Is the review part complete? | Yes. Owner confirmed. T-025 through T-029 stay review until CI on main is confirmed green. | 2026-12-16 | Product owner |
+| D-QUEUE | Can six schema slices run at once? | No. One Alembic chain. T-034 starts. T-035 through T-039 wait, each on the previous branch. | 2026-12-17 | AGENTS.md |
 
 ## Human gate
 
@@ -49,6 +59,6 @@ The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVE
 
 ## Dispatch
 
-`@data-dev Do tasks/T-021-mt5.md. Branch feat/T-030-mt5-read. Model: T2.` One read of M5, M15, M30, H1, H4, D1, and W1. Age over 15 minutes stays STALE and not green. Missing feed stays DATA UNAVAILABLE. Credentials stay in `.env`. Do not print them. No order call.
+T-035 is on `feat/T-035-market` and stays review until its PR is merged and CI on main is green. Do not migrate the VPS. T-036 starts. T-037 through T-039 wait.
 
-VPS stays held until a host name is given.
+`@db-dev Do tasks/T-036-signal-children.md. Branch feat/T-036-signal-children from feat/T-035-market. Model: T1.`
