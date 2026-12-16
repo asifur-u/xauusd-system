@@ -42,7 +42,7 @@ Updated 16 Dec 2026, 23:10 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 
 ## Human gate
 
-PR #18 is merged at b9cbc94. Its test job failed on `ruff format`. T-025 through T-029 stay review, not done, until the format fix is merged and CI is green. Security on that push passed. CodeQL analyze was already failing before this branch.
+PR #18 is merged at b9cbc94. Its test job failed on `ruff format`. The fix is [PR #19](https://github.com/asifur-u/xauusd-system/pull/19). T-025 through T-029 stay review, not done, until that PR is merged and the test and security jobs are green. CodeQL analyze was already failing before this branch.
 
 `.env` has `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. `MT5_LOGIN`, `MT5_SERVER`, and `MT5_INVESTOR_PASSWORD` are empty. No VPS host name was given. Do not paste a password or token in chat.
 
