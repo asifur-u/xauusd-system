@@ -6,8 +6,14 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta, timezone
 from decimal import Decimal
+from pathlib import Path
+
+import yaml
 
 from .telegram import send_telegram
+
+_SEEN_PATH = Path("var/hourly-sent.txt")
+_CONFIG_PATH = Path("config/config.yaml")
 
 _NOT_VALIDATED = "Historical Win Probability: NOT VALIDATED"
 _UNAVAILABLE = "DATA UNAVAILABLE"
@@ -172,6 +178,29 @@ def run_once(
     return text, sent
 
 
+def load_seen(path: Path = _SEEN_PATH) -> set[str]:
+    if not path.is_file():
+        return set()
+    return {line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()}
+
+
+def save_seen(seen: set[str], path: Path = _SEEN_PATH) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(sorted(seen)) + ("\n" if seen else ""), encoding="utf-8")
+
+
+def flags_from_config(path: Path = _CONFIG_PATH) -> tuple[bool, bool]:
+    """Return paused, hourly enabled. A missing file stays unpaused and enabled."""
+    if not path.is_file():
+        return False, True
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    ops = raw.get("ops") or {}
+    schedule = raw.get("schedule") or {}
+    paused = bool(ops.get("pause"))
+    enabled = bool(schedule.get("hourly_report", True))
+    return paused, enabled
+
+
 def main() -> int:
     """Print one report. A missing token does not send, and the token is not printed."""
     import os
@@ -181,17 +210,20 @@ def main() -> int:
 
     now = datetime.now(UTC)
     token, chat_id, whitelist = telegram_from_env(os.environ)
+    paused, enabled = flags_from_config()
+    seen = load_seen()
     text, sent = run_once(
         now,
-        set(),
-        paused=False,
-        enabled=True,
+        seen,
+        paused=paused,
+        enabled=enabled,
         price_status=None,
         token=token,
         chat_id=chat_id,
         whitelist=whitelist,
         post=post_telegram,
     )
+    save_seen(seen)
     sys.stdout.write(text + ("\n" if text else ""))
     sys.stdout.write(f"sent={sent}\n")
     return 0

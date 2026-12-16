@@ -44,6 +44,7 @@ Pick task -> branch -> failing test -> implement -> checks -> PR -> reviewer age
 Unclear spec = agent must stop and ask. You own all High-tier merges.
 
 ## Extra tools
+- `just report` — hourly report. The only command is `uv run --env-file .env python -m xauusd.delivery.report`. Do not run the module without `--env-file`.
 - `just hooks` — install the pre-commit hooks
 - `just check` — ruff, format check, mypy, policy_check, pytest with coverage
 - `just security` — bandit and pip-audit

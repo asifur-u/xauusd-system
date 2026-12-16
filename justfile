@@ -37,3 +37,7 @@ docs:
 
 hooks:
     uv run pre-commit install
+
+# Hourly report. Always pass --env-file. Do not run this module without it.
+report:
+    uv run --env-file .env python -m xauusd.delivery.report
