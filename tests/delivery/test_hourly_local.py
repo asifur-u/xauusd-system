@@ -13,6 +13,7 @@ from xauusd.delivery.report import flags_from_config, load_seen, main, run_once,
 @pytest.fixture(autouse=True)
 def _keep_telegram_dedupe() -> Iterator[None]:
     before = set(telegram._sent)
+    telegram._sent.clear()
     yield
     telegram._sent.clear()
     telegram._sent.update(before)

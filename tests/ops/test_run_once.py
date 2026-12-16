@@ -1,9 +1,22 @@
 """One local hourly pass. No network. Missing price stays NO TRADE."""
 
+from collections.abc import Iterator
 from datetime import UTC, datetime
 
+import pytest
+
 from xauusd.data.freshness import LIVE, STALE
+from xauusd.delivery import telegram
 from xauusd.delivery.report import build_draft, run_once, telegram_from_env
+
+
+@pytest.fixture(autouse=True)
+def _keep_telegram_dedupe() -> Iterator[None]:
+    before = set(telegram._sent)
+    telegram._sent.clear()
+    yield
+    telegram._sent.clear()
+    telegram._sent.update(before)
 
 _NOW = datetime(2026, 12, 16, 8, 10, tzinfo=UTC)
 _TOKEN = "t"  # noqa: S105

@@ -1,6 +1,6 @@
 # Board
 
-Updated 16 Dec 2026, 13:13 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
+Updated 16 Dec 2026, 13:50 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
 `done` only after you confirm a merged PR and green CI.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
@@ -22,8 +22,9 @@ Updated 16 Dec 2026, 13:13 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-020 | Data-status table | FR-M27-02 | db-dev | T1 | High | ADR-0004 | main | review | — |
 | T-025 | Local hourly report | FR-M21-02 | delivery-dev | T3 | Medium | T-023 | feat/T-026-ci | review | — |
 | T-026 | CI green | FR-M28-08 | devops-dev | T2 | Medium | none | feat/T-026-ci | review | — |
-| T-027 | Ignore hourly seen file | FR-M28-08 | devops-dev | T2 | Medium | T-025 | feat/T-027-seen-file | todo | A |
-| T-028 | One real report attempt | FR-M21-02 | delivery-dev | T3 | Medium | T-025 | feat/T-028-real-report | todo | B |
+| T-027 | Ignore hourly seen file | FR-M28-08 | devops-dev | T2 | Medium | T-025 | feat/T-027-seen-file | review | — |
+| T-028 | One real report attempt | FR-M21-02 | delivery-dev | T3 | Medium | T-025 | feat/T-027-seen-file | review | — |
+| T-029 | Review four gates | AC-02 | reviewer | T1 | Medium | T-018, T-021, T-025 | feat/T-027-seen-file | review | — |
 
 ## Decisions
 
@@ -37,6 +38,7 @@ Updated 16 Dec 2026, 13:13 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | D-SWING | Fractal or ATR swings? | 5-bar fractal, 2 bars each side. Wilder ATR(14) is separate. | 2026-12-16 | Product owner, ADR-0003 |
 | D-MT5 | Which login for the 18 Dec read? | Demo or investor, read-only. Terminal login is ready before T-021. No trading password. Do not paste it in chat or the repo. | 2026-12-16 | Product owner |
 | D-40 | Can 40% of the full project be finished on 16 Dec? | No. Board rows are review, not done. Paper is 12 weeks. Schema through backtest stay on the PLAN-FULL dates. Today closes the 16 Dec row only. | 2026-12-16 | Hour count, tasks/PLAN-FULL.md |
+| D-29 | What does 23–24 Dec fix? | Nothing yet. No handoff named a broken gate. No new module starts. | 2026-12-16 | tasks/PLAN-FULL.md |
 
 ## Human gate
 
@@ -44,8 +46,4 @@ T-021 (MT5 read) is 18 Dec. Before that date, the MT5 terminal stays logged in o
 
 ## Dispatch
 
-T-025 and T-026 are review on `feat/T-026-ci` (79afcdf). Not done: no merged PR, and CI is not confirmed green. `var/hourly-sent.txt` was committed. MT5 live read still waits on your terminal login.
-
-`@devops-dev Do tasks/T-027-seen-file.md. Branch feat/T-027-seen-file. Model: T2.`
-
-`@delivery-dev Do tasks/T-028-real-report.md. Branch feat/T-028-real-report. Model: T3.`
+T-029 is review. The four gates pass after the hourly tests clear the shared dedupe set. Not done until `feat/T-027-seen-file` is merged and CI is green. MT5 live read still waits on your terminal login. VPS still waits on a host name.
