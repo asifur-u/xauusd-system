@@ -156,25 +156,29 @@ def run_once(
     chat_id: int | None,
     whitelist: frozenset[int],
     post: Callable[[str, int, str], None],
+    force: bool = False,
 ) -> tuple[str, bool]:
-    """One hour, one try. Pause or a repeated hour does not send."""
+    """One hour, one try. An admin force send ignores that hour lock."""
     if not enabled or paused or now.tzinfo is None:
         if now.tzinfo is None:
             raise ValueError("now must be timezone-aware")
         return "", False
-    key = now.astimezone(UTC).strftime("hour-%Y-%m-%dT%H")
-    if key in seen:
+    utc = now.astimezone(UTC)
+    key = utc.strftime("hour-%Y-%m-%dT%H")
+    if key in seen and not force:
         return "", False
+    send_key = key if not force else f"{key}|manual|{utc.strftime('%H%M%S%f')}"
     draft = build_draft(paused=paused, price_status=price_status, now=now)
     text, sent = send_hourly_report(
         draft,
         token=token,
         chat_id=chat_id or 0,
         whitelist=whitelist,
-        key=key,
+        key=send_key,
         post=post,
     )
-    seen.add(key)
+    if not force:
+        seen.add(key)
     return text, sent
 
 
@@ -222,6 +226,7 @@ def main() -> int:
         chat_id=chat_id,
         whitelist=whitelist,
         post=post_telegram,
+        force="--force" in sys.argv,
     )
     save_seen(seen)
     sys.stdout.write(text + ("\n" if text else ""))

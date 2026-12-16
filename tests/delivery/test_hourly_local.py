@@ -56,6 +56,29 @@ def test_same_utc_hour_file_sends_once(tmp_path: Path, monkeypatch: object) -> N
     assert text.endswith("Historical Win Probability: NOT VALIDATED")
 
 
+def test_admin_force_sends_again_in_the_same_hour(tmp_path: Path, monkeypatch: object) -> None:
+    path = tmp_path / "hourly-sent.txt"
+    monkeypatch.setattr("xauusd.delivery.report._SEEN_PATH", path)  # type: ignore[attr-defined]
+    post = _Posts()
+    kwargs = {
+        "paused": False,
+        "enabled": True,
+        "price_status": "LIVE",
+        "token": _TOKEN,
+        "chat_id": 7,
+        "whitelist": frozenset({7}),
+        "post": post,
+    }
+    _, first = run_once(_NOW, load_seen(path), **kwargs)  # type: ignore[arg-type]
+    save_seen(load_seen(path) | {"hour-2026-12-16T08"}, path)
+    text, second = run_once(_NOW, load_seen(path), force=True, **kwargs)  # type: ignore[arg-type]
+    assert first is True
+    assert second is True
+    assert post.calls == 2
+    assert "Historical Win Probability: NOT VALIDATED" in text
+    assert "hour-2026-12-16T08|manual" not in load_seen(path)
+
+
 def test_pause_or_disabled_sends_nothing() -> None:
     post = _Posts()
     for paused, enabled in ((True, True), (False, False)):

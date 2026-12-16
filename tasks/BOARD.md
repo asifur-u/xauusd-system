@@ -1,6 +1,6 @@
 # Board
 
-Updated 16 Dec 2026, 23:10 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
+Updated 16 Dec 2026, 23:48 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
 `done` only after you confirm a merged PR and green CI.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
@@ -38,18 +38,17 @@ Updated 16 Dec 2026, 23:10 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | D-SWING | Fractal or ATR swings? | 5-bar fractal, 2 bars each side. Wilder ATR(14) is separate. | 2026-12-16 | Product owner, ADR-0003 |
 | D-MT5 | Which login for the 18 Dec read? | Demo or investor, read-only. Terminal login is ready before T-021. No trading password. Do not paste it in chat or the repo. | 2026-12-16 | Product owner |
 | D-40 | Can 40% of the full project be finished on 16 Dec? | No. Board rows are review, not done. Paper is 12 weeks. Schema through backtest stay on the PLAN-FULL dates. Today closes the 16 Dec row only. | 2026-12-16 | Hour count, tasks/PLAN-FULL.md |
-| D-29 | What does 23–24 Dec fix? | Nothing yet. No handoff named a broken gate. No new module starts. | 2026-12-16 | tasks/PLAN-FULL.md |
+| D-29 | What does 23–24 Dec fix? | The ruff format break. Merged as PR #19. No new module. | 2026-12-16 | Product owner, PR #19 |
+| D-REVIEW | Is the review part complete? | Yes. Owner confirmed. T-025 through T-029 stay review until CI on main is confirmed green. | 2026-12-16 | Product owner |
 
 ## Human gate
 
-PR #18 is merged at b9cbc94. Its test job failed on `ruff format`. The fix is [PR #19](https://github.com/asifur-u/xauusd-system/pull/19). T-025 through T-029 stay review, not done, until that PR is merged and the test and security jobs are green. CodeQL analyze was already failing before this branch.
+PR #18 and [PR #19](https://github.com/asifur-u/xauusd-system/pull/19) are merged. The owner says the review part is complete. T-025 through T-029 stay review, not done, until CI on main is confirmed green.
 
-`.env` has `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. `MT5_LOGIN`, `MT5_SERVER`, and `MT5_INVESTOR_PASSWORD` are empty. No VPS host name was given. Do not paste a password or token in chat.
+The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVESTOR_PASSWORD`, `MT5_SERVER`, and the Telegram keys are in `.env`. Do not paste a password or token in chat. No VPS host name was given. One admin report already returned `sent=True`.
 
 ## Dispatch
 
-Held until the MT5 login is in `.env` and the VPS host name is given. Two branches, never `main`.
+`@data-dev Do tasks/T-021-mt5.md. Branch feat/T-030-mt5-read. Model: T2.` One read of M5, M15, M30, H1, H4, D1, and W1. Age over 15 minutes stays STALE and not green. Missing feed stays DATA UNAVAILABLE. Credentials stay in `.env`. Do not print them. No order call.
 
-`@data-dev Do tasks/T-021-mt5.md. Branch feat/T-030-mt5-read. Model: T2.`
-
-`@delivery-dev Do tasks/T-028-real-report.md. Branch feat/T-031-real-send. Model: T3.` The only command is `uv run --env-file .env python -m xauusd.delivery.report`. No token means stop at `sent=False`. Do not print the token.
+VPS stays held until a host name is given.
