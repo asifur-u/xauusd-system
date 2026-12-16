@@ -1,6 +1,6 @@
 # Board
 
-Updated 16 Dec 2026, 11:25 UTC+6. Target 25 Dec 2026 for the live assistant.
+Updated 16 Dec 2026, 13:13 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
 `done` only after you confirm a merged PR and green CI.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
@@ -15,22 +15,37 @@ Updated 16 Dec 2026, 11:25 UTC+6. Target 25 Dec 2026 for the live assistant.
 | T-014 | Score and caps | AC-07 | signal-dev | T2 | High | none | main | review | — |
 | T-016 | 11 checks and state | AC-09 | signal-dev | T2 | High | T-013, T-014 | main | review | — |
 | T-017 | Hourly report | FR-M21-02 | delivery-dev | T3 | Medium | T-012, T-014, T-016 | main | review | — |
-| T-021 | MT5 read and stale block | AC-02 | data-dev | T2 | Medium | T-011 | feat/T-021-mt5 | todo | G |
-| T-022 | VPS compose | FR-M28-08 | devops-dev | T2 | High | T-010 | feat/T-022-vps | todo | G |
-| T-023 | One live report | FR-M21-02 | delivery-dev | T3 | Medium | T-017 | feat/T-023-live-report | todo | H |
+| T-021 | MT5 read and stale block | AC-02 | data-dev | T2 | Medium | T-011 | main | review | — |
+| T-022 | VPS compose | FR-M28-08 | devops-dev | T2 | High | T-010 | main | review | — |
+| T-023 | One live report | FR-M21-02 | delivery-dev | T3 | Medium | T-017 | main | review | — |
 | T-018 | Failure tests | AC-02 | test-dev | T2 | Medium | T-010, T-011, T-012 | main | review | — |
 | T-020 | Data-status table | FR-M27-02 | db-dev | T1 | High | ADR-0004 | main | review | — |
+| T-025 | Local hourly report | FR-M21-02 | delivery-dev | T3 | Medium | T-023 | feat/T-026-ci | review | — |
+| T-026 | CI green | FR-M28-08 | devops-dev | T2 | Medium | none | feat/T-026-ci | review | — |
+| T-027 | Ignore hourly seen file | FR-M28-08 | devops-dev | T2 | Medium | T-025 | feat/T-027-seen-file | todo | A |
+| T-028 | One real report attempt | FR-M21-02 | delivery-dev | T3 | Medium | T-025 | feat/T-028-real-report | todo | B |
 
 ## Decisions
 
 | ID | Question | Decision | Date | Source |
 | --- | --- | --- | --- | --- |
 | D-15D | 17 weeks or 15 days? | Live assistant 25 Dec 2026. Paper 12 weeks after that. | 2026-12-16 | Product owner |
-| D-25 | Bring 18, 19, and 20 Dec forward? | Do those three today. 17 Dec hourly slot is already on main. | 2026-12-16 | Product owner |
+| D-FULL | When is the whole requirement set finished? | Live 25 Dec 2026. Remaining code by 28 Feb 2027. Paper 1 Mar–23 May 2027. Gate 5 review 1 Jun 2027. | 2026-12-16 | Product owner, tasks/PLAN-FULL.md |
+| D-CODE | Write schema, macro, news, COT, four-model, and backtest by 25 Dec? | No. About 250–350 hours. Nine days hold about 110. Dates stay in PLAN-FULL. | 2026-12-16 | Hour count |
 | D-Q4 | Scheduler? | Celery Beat for this cut. | 2026-12-15 | Project plan |
 | D-ENUM | Enum storage? | text plus CHECK. No PostgreSQL ENUM type. | 2026-12-16 | Product owner, ADR-0004 |
 | D-SWING | Fractal or ATR swings? | 5-bar fractal, 2 bars each side. Wilder ATR(14) is separate. | 2026-12-16 | Product owner, ADR-0003 |
+| D-MT5 | Which login for the 18 Dec read? | Demo or investor, read-only. Terminal login is ready before T-021. No trading password. Do not paste it in chat or the repo. | 2026-12-16 | Product owner |
+| D-40 | Can 40% of the full project be finished on 16 Dec? | No. Board rows are review, not done. Paper is 12 weeks. Schema through backtest stay on the PLAN-FULL dates. Today closes the 16 Dec row only. | 2026-12-16 | Hour count, tasks/PLAN-FULL.md |
+
+## Human gate
+
+T-021 (MT5 read) is 18 Dec. Before that date, the MT5 terminal stays logged in on a demo or investor account. The password stays in the terminal and in `.env` on that machine. No agent starts a live read until that login is ready.
 
 ## Dispatch
 
-Today is 18, 19, and 20 Dec. Start group G only: T-021 and T-022. T-023 starts when one of those returns.
+T-025 and T-026 are review on `feat/T-026-ci` (79afcdf). Not done: no merged PR, and CI is not confirmed green. `var/hourly-sent.txt` was committed. MT5 live read still waits on your terminal login.
+
+`@devops-dev Do tasks/T-027-seen-file.md. Branch feat/T-027-seen-file. Model: T2.`
+
+`@delivery-dev Do tasks/T-028-real-report.md. Branch feat/T-028-real-report. Model: T3.`

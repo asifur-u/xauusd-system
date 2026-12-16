@@ -1,0 +1,98 @@
+"""Local hourly command. Same UTC hour is stored. No network."""
+
+from collections.abc import Iterator
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pytest
+
+from xauusd.delivery import telegram
+from xauusd.delivery.report import flags_from_config, load_seen, main, run_once, save_seen
+
+
+@pytest.fixture(autouse=True)
+def _keep_telegram_dedupe() -> Iterator[None]:
+    before = set(telegram._sent)
+    yield
+    telegram._sent.clear()
+    telegram._sent.update(before)
+
+
+_NOW = datetime(2026, 12, 16, 8, 10, tzinfo=UTC)
+_TOKEN = "local-token"  # noqa: S105
+
+
+class _Posts:
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def __call__(self, token: str, chat_id: int, text: str) -> None:
+        self.calls += 1
+
+
+def test_same_utc_hour_file_sends_once(tmp_path: Path, monkeypatch: object) -> None:
+    path = tmp_path / "hourly-sent.txt"
+    monkeypatch.setattr("xauusd.delivery.report._SEEN_PATH", path)  # type: ignore[attr-defined]
+    post = _Posts()
+    seen = load_seen(path)
+    kwargs = {
+        "paused": False,
+        "enabled": True,
+        "price_status": "LIVE",
+        "token": _TOKEN,
+        "chat_id": 7,
+        "whitelist": frozenset({7}),
+        "post": post,
+    }
+    text, first = run_once(_NOW, seen, **kwargs)  # type: ignore[arg-type]
+    save_seen(seen, path)
+    again, second = run_once(_NOW, load_seen(path), **kwargs)  # type: ignore[arg-type]
+    assert first is True
+    assert second is False
+    assert again == ""
+    assert post.calls == 1
+    assert "A. Macro" in text
+    assert text.endswith("Historical Win Probability: NOT VALIDATED")
+
+
+def test_pause_or_disabled_sends_nothing() -> None:
+    post = _Posts()
+    for paused, enabled in ((True, True), (False, False)):
+        text, sent = run_once(
+            _NOW,
+            set(),
+            paused=paused,
+            enabled=enabled,
+            price_status="LIVE",
+            token=_TOKEN,
+            chat_id=7,
+            whitelist=frozenset({7}),
+            post=post,
+        )
+        assert text == ""
+        assert sent is False
+    assert post.calls == 0
+
+
+def test_flags_follow_config(tmp_path: Path) -> None:
+    path = tmp_path / "config.yaml"
+    path.write_text("ops:\n  pause: true\nschedule:\n  hourly_report: false\n", encoding="utf-8")
+    assert flags_from_config(path) == (True, False)
+
+
+def test_main_without_token_prints_report(
+    monkeypatch: object,
+    tmp_path: Path,
+    capsys: object,
+) -> None:
+    monkeypatch.setattr("xauusd.delivery.report.load_seen", lambda path=None: set())  # type: ignore[attr-defined]
+    monkeypatch.setattr("xauusd.delivery.report.save_seen", lambda seen, path=None: None)  # type: ignore[attr-defined]
+    monkeypatch.setattr("xauusd.delivery.report.flags_from_config", lambda path=None: (False, True))  # type: ignore[attr-defined]
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)  # type: ignore[attr-defined]
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)  # type: ignore[attr-defined]
+    assert main() == 0
+    out = capsys.readouterr().out  # type: ignore[attr-defined]
+    assert "A. Macro: DATA UNAVAILABLE" in out
+    assert "J. Next update" in out
+    assert "Historical Win Probability: NOT VALIDATED" in out
+    assert out.endswith("sent=False\n")

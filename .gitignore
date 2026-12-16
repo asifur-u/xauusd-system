@@ -10,3 +10,4 @@ __pycache__/
 htmlcov/
 site/
 *.parquet
+var/hourly-sent.txt
