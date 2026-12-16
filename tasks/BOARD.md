@@ -1,6 +1,6 @@
 # Board
 
-Updated 17 Dec 2026, 02:15 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
+Updated 17 Dec 2026, 02:23 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
 `done` only after you confirm a merged PR and green CI.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
@@ -30,8 +30,8 @@ Updated 17 Dec 2026, 02:15 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-033 | Review schema PR | DB-0002 | reviewer | T1 | High | T-032 | feat/T-030-core-schema | review | — |
 | T-034 | Ops remainder | DB-0003 | db-dev | T1 | High | T-032 | feat/T-034-ops-tables | review | 1 |
 | T-035 | Market remainder | DB-0004 | db-dev | T1 | High | T-034 | feat/T-035-market | review | 2 |
-| T-036 | Signal children | DB-0005 | db-dev | T1 | High | T-035 | feat/T-036-signal-children | assigned | 3 |
-| T-037 | Analysis outputs | DB-0006 | db-dev | T1 | High | T-036 | feat/T-037-analysis | queued | 4 |
+| T-036 | Signal children | DB-0005 | db-dev | T1 | High | T-035 | feat/T-036-signal-children | review | 3 |
+| T-037 | Analysis outputs | DB-0006 | db-dev | T1 | High | T-036 | feat/T-037-analysis | assigned | 4 |
 | T-038 | News and macro extra | DB-0007 | db-dev | T1 | High | T-037 | feat/T-038-news-macro | queued | 5 |
 | T-039 | Eval, perf, screenshots | DB-0008 | db-dev | T1 | High | T-038 | feat/T-039-eval-perf | queued | 6 |
 
@@ -59,6 +59,6 @@ The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVE
 
 ## Dispatch
 
-T-035 is on `feat/T-035-market` and stays review until its PR is merged and CI on main is green. Do not migrate the VPS. T-036 starts. T-037 through T-039 wait.
+T-036 is on `feat/T-036-signal-children` and stays review until its PR is merged and CI on main is green. Do not migrate the VPS. T-037 starts. T-038 and T-039 wait.
 
-`@db-dev Do tasks/T-036-signal-children.md. Branch feat/T-036-signal-children from feat/T-035-market. Model: T1.`
+`@db-dev Do tasks/T-037-analysis-outputs.md. Branch feat/T-037-analysis from feat/T-036-signal-children. Model: T1.`
