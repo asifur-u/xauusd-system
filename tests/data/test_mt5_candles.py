@@ -4,14 +4,20 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
+import xauusd.data.mt5_candles as mt5_candles
+from xauusd.data.freshness import allows_green
 from xauusd.data.mt5_candles import (
     DATA_UNAVAILABLE,
+    STALE,
+    TIMEFRAMES,
     CandleWriter,
     Mt5Rates,
     collect_candles,
+    investor_credentials_from_env,
 )
 
 NOW = datetime(2026, 12, 15, 7, 19, tzinfo=UTC)
@@ -105,15 +111,33 @@ def test_retries_timeout_then_writes() -> None:
     assert len(writer.rows) == 1
 
 
-def test_stale_bar_is_data_unavailable_and_not_written() -> None:
-    old = NOW - timedelta(hours=2)
+def test_stale_bar_is_not_written_and_blocks_green() -> None:
+    old = NOW - timedelta(minutes=15, seconds=1)
     gateway = FlakyGateway([_rate(old)])
     writer = MemoryWriter()
     result = collect_candles(
         gateway,
         writer,
         symbol="XAUUSD",
-        timeframe="M1",
+        timeframe="M5",
+        count=1,
+        freshness=timedelta(minutes=15),
+        timeout_s=5.0,
+        now=NOW,
+    )
+    assert result == STALE
+    assert allows_green(result) is False
+    assert writer.rows == []
+
+
+def test_past_freshness_under_15_min_is_unavailable() -> None:
+    old = NOW - timedelta(minutes=10)
+    writer = MemoryWriter()
+    result = collect_candles(
+        FlakyGateway([_rate(old)]),
+        writer,
+        symbol="XAUUSD",
+        timeframe="M5",
         count=1,
         freshness=timedelta(minutes=2),
         timeout_s=5.0,
@@ -121,6 +145,29 @@ def test_stale_bar_is_data_unavailable_and_not_written() -> None:
     )
     assert result == DATA_UNAVAILABLE
     assert writer.rows == []
+
+
+def test_seven_timeframes_include_weekly() -> None:
+    assert TIMEFRAMES == ("M5", "M15", "M30", "H1", "H4", "D1", "W1")
+    writer = MemoryWriter()
+    for timeframe in TIMEFRAMES:
+        result = collect_candles(
+            FlakyGateway([_rate()]),
+            writer,
+            symbol="XAUUSD",
+            timeframe=timeframe,
+            count=1,
+            freshness=timedelta(minutes=15),
+            timeout_s=5.0,
+            now=NOW,
+        )
+        assert result == "OK"
+    assert [row["timeframe"] for row in writer.rows] == list(TIMEFRAMES)
+
+
+def test_missing_login_is_data_unavailable() -> None:
+    with pytest.raises(LookupError, match=DATA_UNAVAILABLE):
+        investor_credentials_from_env({})
 
 
 def test_empty_rates_are_data_unavailable() -> None:
@@ -152,6 +199,11 @@ def test_exhausted_retries_raise() -> None:
             timeout_s=5.0,
             now=NOW,
         )
+
+
+def test_module_has_no_order_call() -> None:
+    source = Path(mt5_candles.__file__).read_text(encoding="utf-8")
+    assert "order_send" not in source
 
 
 def test_protocols_cover_gateway_and_writer() -> None:

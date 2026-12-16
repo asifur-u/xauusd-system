@@ -1,10 +1,13 @@
-"""Hourly report and instant-signal text. No network send."""
+"""Hourly report text and one whitelist send. Tests pass a fake post."""
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta, timezone
 from decimal import Decimal
+
+from .telegram import send_telegram
 
 _NOT_VALIDATED = "Historical Win Probability: NOT VALIDATED"
 _UNAVAILABLE = "DATA UNAVAILABLE"
@@ -76,6 +79,28 @@ def render_hourly(draft: ReportDraft) -> str:
         _NOT_VALIDATED,
     )
     return "\n".join(lines)
+
+
+def send_hourly_report(
+    draft: ReportDraft,
+    *,
+    token: str | None,
+    chat_id: int,
+    whitelist: frozenset[int],
+    key: str,
+    post: Callable[[str, int, str], None],
+) -> tuple[str, bool]:
+    """Render the hourly text, then send it once to a whitelisted chat."""
+    text = render_hourly(draft)
+    sent = send_telegram(
+        token=token,
+        chat_id=chat_id,
+        whitelist=whitelist,
+        text=text,
+        key=key,
+        post=post,
+    )
+    return text, sent
 
 
 def _expiry(expires_at: datetime | None) -> tuple[str, str]:
