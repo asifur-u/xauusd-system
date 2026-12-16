@@ -17,7 +17,7 @@ from typing import Protocol, TypedDict
 
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_none
 
-from xauusd.data.freshness import STALE
+from .freshness import STALE
 
 DATA_UNAVAILABLE = "DATA UNAVAILABLE"
 STALE_AFTER = timedelta(minutes=15)
