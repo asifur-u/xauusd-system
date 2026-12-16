@@ -18,6 +18,7 @@ def _keep_telegram_dedupe() -> Iterator[None]:
     telegram._sent.clear()
     telegram._sent.update(before)
 
+
 _NOW = datetime(2026, 12, 16, 8, 10, tzinfo=UTC)
 _TOKEN = "t"  # noqa: S105
 

@@ -1,6 +1,6 @@
 # Board
 
-Updated 16 Dec 2026, 13:50 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
+Updated 16 Dec 2026, 23:10 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
 `done` only after you confirm a merged PR and green CI.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
@@ -42,8 +42,14 @@ Updated 16 Dec 2026, 13:50 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 
 ## Human gate
 
-T-021 (MT5 read) is 18 Dec. Before that date, the MT5 terminal stays logged in on a demo or investor account. The password stays in the terminal and in `.env` on that machine. No agent starts a live read until that login is ready.
+PR #18 is merged at b9cbc94. Its test job failed on `ruff format`. The fix is [PR #19](https://github.com/asifur-u/xauusd-system/pull/19). T-025 through T-029 stay review, not done, until that PR is merged and the test and security jobs are green. CodeQL analyze was already failing before this branch.
+
+`.env` has `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. `MT5_LOGIN`, `MT5_SERVER`, and `MT5_INVESTOR_PASSWORD` are empty. No VPS host name was given. Do not paste a password or token in chat.
 
 ## Dispatch
 
-T-029 is review. The four gates pass after the hourly tests clear the shared dedupe set. Not done until `feat/T-027-seen-file` is merged and CI is green. MT5 live read still waits on your terminal login. VPS still waits on a host name.
+Held until the MT5 login is in `.env` and the VPS host name is given. Two branches, never `main`.
+
+`@data-dev Do tasks/T-021-mt5.md. Branch feat/T-030-mt5-read. Model: T2.`
+
+`@delivery-dev Do tasks/T-028-real-report.md. Branch feat/T-031-real-send. Model: T3.` The only command is `uv run --env-file .env python -m xauusd.delivery.report`. No token means stop at `sent=False`. Do not print the token.
