@@ -13,11 +13,11 @@ from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FuturesTimeout
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
-from typing import Protocol, TypedDict
+from typing import Protocol, TypedDict, cast
 
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_none
 
-from .freshness import STALE
+from .freshness import STALE, xauusd_price_status
 
 DATA_UNAVAILABLE = "DATA UNAVAILABLE"
 STALE_AFTER = timedelta(minutes=15)
@@ -129,6 +129,59 @@ def investor_credentials_from_env(env: Mapping[str, str]) -> tuple[int, str, str
     if not login or not password or not server:
         raise LookupError(DATA_UNAVAILABLE)
     return int(login), password, server
+
+
+class _PriceTerminal(Protocol):
+    def initialize(self) -> bool: ...
+
+    def shutdown(self) -> None: ...
+
+    def symbol_select(self, symbol: str, enable: bool) -> bool: ...
+
+    def symbol_info_tick(self, symbol: str) -> object: ...
+
+
+def terminal_price_status(
+    now: datetime, *, symbol: str = "XAUUSD", module: _PriceTerminal | None = None
+) -> str | None:
+    """LIVE, DELAYED, or STALE from the terminal tick. A gap is None.
+
+    The password and the tick price are not included in the result.
+    """
+    if now.tzinfo is None:
+        raise ValueError("now must be timezone-aware")
+    mt5 = module
+    opened = False
+    if mt5 is None:
+        try:
+            import importlib
+
+            mt5 = cast(_PriceTerminal, importlib.import_module("MetaTrader5"))
+        except ImportError:
+            return None
+        if not mt5.initialize():
+            return None
+        opened = True
+    try:
+        if not mt5.symbol_select(symbol, True):
+            return None
+        tick_time = _tick_time(mt5.symbol_info_tick(symbol))
+        if tick_time is None:
+            return None
+        tick_at = datetime.fromtimestamp(tick_time, tz=UTC)
+        return xauusd_price_status(now.astimezone(UTC) - tick_at)
+    except (OSError, TypeError, ValueError):
+        return None
+    finally:
+        if opened:
+            mt5.shutdown()
+
+
+def _tick_time(tick: object) -> int | None:
+    time_value = cast(object, getattr(tick, "time", None))
+    if isinstance(time_value, bool) or not isinstance(time_value, (int, float)):
+        return None
+    return int(time_value)
 
 
 def connect_investor(
