@@ -25,6 +25,10 @@ Updated 16 Dec 2026, 23:48 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-027 | Ignore hourly seen file | FR-M28-08 | devops-dev | T2 | Medium | T-025 | feat/T-027-seen-file | review | — |
 | T-028 | One real report attempt | FR-M21-02 | delivery-dev | T3 | Medium | T-025 | feat/T-027-seen-file | review | — |
 | T-029 | Review four gates | AC-02 | reviewer | T1 | Medium | T-018, T-021, T-025 | feat/T-027-seen-file | review | — |
+| T-050 | CME futures | 4D | data-dev | T2 | High | none | none | skipped | — |
+| T-051 | Claim tables | ADR-0009 | db-dev | T1 | High | none | feat/T-051-ai-claims | blocked | — |
+| T-052 | Claim verifier tests | ADR-0009 | test-dev | T2 | High | T-051 | feat/T-052-claim-tests | todo | — |
+| T-053 | Claim verifier | ADR-0009 | ai-dev | T1 | High | T-052 | feat/T-053-claim-verifier | todo | — |
 
 ## Decisions
 
@@ -40,6 +44,7 @@ Updated 16 Dec 2026, 23:48 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | D-40 | Can 40% of the full project be finished on 16 Dec? | No. Board rows are review, not done. Paper is 12 weeks. Schema through backtest stay on the PLAN-FULL dates. Today closes the 16 Dec row only. | 2026-12-16 | Hour count, tasks/PLAN-FULL.md |
 | D-29 | What does 23–24 Dec fix? | The ruff format break. Merged as PR #19. No new module. | 2026-12-16 | Product owner, PR #19 |
 | D-REVIEW | Is the review part complete? | Yes. Owner confirmed. T-025 through T-029 stay review until CI on main is confirmed green. | 2026-12-16 | Product owner |
+| D-051 | Can T-051 chain off 20261216_0001? | No. analysis.snapshots is not on this main. 0011 stays uncommitted and blocked until its down_revision is the migration that creates that table. | 2026-12-18 | db-dev report |
 
 ## Human gate
 
@@ -49,6 +54,8 @@ The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVE
 
 ## Dispatch
 
-`@data-dev Do tasks/T-021-mt5.md. Branch feat/T-030-mt5-read. Model: T2.` One read of M5, M15, M30, H1, H4, D1, and W1. Age over 15 minutes stays STALE and not green. Missing feed stays DATA UNAVAILABLE. Credentials stay in `.env`. Do not print them. No order call.
+No agent. T-051 is blocked. `20261218_0011` revises `20261216_0001`, and `analysis.snapshots` is not on this main. Do not start T-052. Do not migrate the VPS.
 
-VPS stays held until a host name is given.
+You decide which merged schema revision creates `analysis.snapshots`. Then:
+
+`@db-dev Do tasks/T-051-ai-claims.md. Branch feat/T-051-ai-claims from main. Model: T1.` Set `down_revision` to that revision. Do not edit earlier migrations. Do not merge.
