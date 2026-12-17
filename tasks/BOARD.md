@@ -31,7 +31,9 @@ Updated 17 Dec 2026, 01:14 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-047 | BLS releases | 4B | data-dev | T2 | Medium | T-045, T-046 | feat/T-047-bls-releases | review | — |
 | T-048 | BEA releases | 4C | data-dev | T2 | Medium | T-047 | main | review | — |
 | T-049 | CFTC gold COT | 4E | data-dev | T2 | Medium | T-048 | feat/T-049-cftc-cot | review | B |
-| T-050 | CME futures | 4D | data-dev | T2 | High | terms | none | blocked | — |
+| T-050 | CME futures | 4D | data-dev | T2 | High | none | none | skipped | — |
+| T-051 | Claim tables | ADR-0009 | db-dev | T1 | High | none | feat/T-051-ai-claims | review | — |
+| T-052 | Claim verifier tests | ADR-0009 | test-dev | T2 | High | T-051 | feat/T-052-claim-tests | review | — |
 
 ## Decisions
 
@@ -57,6 +59,4 @@ The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVE
 
 ## Dispatch
 
-`@data-dev Do tasks/T-047-bls-releases.md. Branch feat/T-047-bls-releases from main. Model: T2.` Rebase onto current main. No key stores no number. Do not merge. Do not migrate the VPS.
-
-T-049 is review on `feat/T-049-cftc-cot`. T-050 stays blocked until the owner writes the CME terms.
+`@test-dev Do tasks/T-052-claim-tests.md. Branch feat/T-052-claim-tests from feat/T-051-ai-claims. Model: T2.` Failing tests only. Do not implement the verifier. No vote. No BUY or SELL. No order. Do not merge.
