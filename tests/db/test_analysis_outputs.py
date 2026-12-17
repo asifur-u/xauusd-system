@@ -30,9 +30,7 @@ BIAS = "('STRONG_BULLISH', 'BULLISH', 'NEUTRAL', 'BEARISH', 'STRONG_BEARISH')"
 STATUS = "('LIVE', 'DELAYED', 'STALE', 'MISSING', 'VERIFIED')"
 SESSIONS = "('ASIA', 'LONDON', 'NEW_YORK', 'OVERLAP')"
 VERDICTS = "('SUPPORTS_BUY', 'SUPPORTS_SELL', 'NEUTRAL', 'INSUFFICIENT_DATA')"
-SNAPSHOT_FK = (
-    "snapshot_id uuid NOT NULL REFERENCES analysis.snapshots (id) ON DELETE RESTRICT"
-)
+SNAPSHOT_FK = "snapshot_id uuid NOT NULL REFERENCES analysis.snapshots (id) ON DELETE RESTRICT"
 
 
 def _source() -> str:
@@ -104,9 +102,12 @@ def test_checks_types_and_double_precision_only_where_named() -> None:
 def test_keys_indexes_and_nullability() -> None:
     sql = _upgrade_sql()
     assert sql.count(SNAPSHOT_FK) == 7
-    assert "snapshot_id" not in sql.split("CREATE TABLE analysis.quant_models", 1)[1].split(
-        "CREATE TABLE analysis.quant_results", 1
-    )[0]
+    assert (
+        "snapshot_id"
+        not in sql.split("CREATE TABLE analysis.quant_models", 1)[1].split(
+            "CREATE TABLE analysis.quant_results", 1
+        )[0]
+    )
     assert "symbol_id bigint NOT NULL REFERENCES market.symbols (id) ON DELETE RESTRICT" in sql
     assert "timeframe text NOT NULL" in sql
     assert "bias text NOT NULL" in sql
@@ -128,8 +129,7 @@ def test_keys_indexes_and_nullability() -> None:
     assert "UNIQUE (snapshot_id, session_name)" in sql
     assert "UNIQUE (snapshot_id, lens)" in sql
     assert (
-        "previous_regime_id bigint NULL REFERENCES analysis.regimes (id) ON DELETE RESTRICT"
-        in sql
+        "previous_regime_id bigint NULL REFERENCES analysis.regimes (id) ON DELETE RESTRICT" in sql
     )
     assert "previous_regime_id bigint NOT NULL" not in sql
     assert "model_run_id uuid NULL REFERENCES ai.model_runs (id) ON DELETE RESTRICT" in sql
@@ -147,9 +147,7 @@ def test_keys_indexes_and_nullability() -> None:
     assert "limitations text NOT NULL" not in sql
     assert "swing_points jsonb" in sql
     assert "swing_points jsonb NOT NULL" not in sql
-    quant_models = sql.split("CREATE TABLE analysis.quant_models", 1)[1].split(
-        "CREATE TABLE", 1
-    )[0]
+    quant_models = sql.split("CREATE TABLE analysis.quant_models", 1)[1].split("CREATE TABLE", 1)[0]
     quant_results = sql.split("CREATE TABLE analysis.quant_results", 1)[1]
     assert sql.index("CREATE TABLE analysis.quant_models") < sql.index(
         "CREATE TABLE analysis.quant_results"
