@@ -1,6 +1,8 @@
 # T-050 CME gold futures
+## Status
+SKIPPED
 ## Goal
-Do not fetch. Data terms are not written in this repo.
+Do not fetch. No licensed CME source. The report shows DATA UNAVAILABLE.
 ## FR/AC ids
 Mission section 4D
 ## Doc anchors
@@ -14,8 +16,8 @@ none until the owner fills the terms line
 ## Table
 `macro.gold_futures`: `contract`, `expiry_date`, `snapshot_time`, `price numeric(18, 5)`, `volume numeric(18, 2)`, `open_interest numeric(18, 2)`, `"precision"` CHECK EXACT or APPROXIMATE, `source`, `data_status` CHECK LIVE, DELAYED, STALE, MISSING, VERIFIED.
 ## Acceptance criteria
-- Status stays blocked. No HTTP. No sample price. A missing term is `DATA UNAVAILABLE`, not a row.
-- Owner writes the terms here before any agent starts: ________
+- Status is SKIPPED. No HTTP. No sample price. No licensed CME source. The report shows `DATA UNAVAILABLE`, not a row.
+- Owner terms, 17 Dec 2026: no licensed CME source. Do not start a collector.
 ## Out of scope
 Volume profile, a public webpage scrape, order send
 ## Stop-and-ask triggers
