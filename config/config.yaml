@@ -17,3 +17,5 @@ ai:
 schedule:
   hourly_report: true
   setup_watcher_minutes: 5
+market:
+  dxy_symbol: DXY
