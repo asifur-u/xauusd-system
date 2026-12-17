@@ -1,6 +1,6 @@
 # Board
 
-Updated 16 Dec 2026, 23:48 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
+Updated 17 Dec 2026, 01:14 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/PLAN-FULL.md`.
 `done` only after you confirm a merged PR and green CI.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
@@ -25,10 +25,13 @@ Updated 16 Dec 2026, 23:48 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-027 | Ignore hourly seen file | FR-M28-08 | devops-dev | T2 | Medium | T-025 | feat/T-027-seen-file | review | — |
 | T-028 | One real report attempt | FR-M21-02 | delivery-dev | T3 | Medium | T-025 | feat/T-027-seen-file | review | — |
 | T-029 | Review four gates | AC-02 | reviewer | T1 | Medium | T-018, T-021, T-025 | feat/T-027-seen-file | review | — |
-| T-050 | CME futures | 4D | data-dev | T2 | High | none | none | skipped | — |
-| T-051 | Claim tables | ADR-0009 | db-dev | T1 | High | none | feat/T-051-ai-claims | blocked | — |
-| T-052 | Claim verifier tests | ADR-0009 | test-dev | T2 | High | T-051 | feat/T-052-claim-tests | todo | — |
-| T-053 | Claim verifier | ADR-0009 | ai-dev | T1 | High | T-052 | feat/T-053-claim-verifier | todo | — |
+| T-030 | Core schema slice | DB-0002 | db-dev | T1 | High | T-020 | feat/T-030-core-schema | assigned | A |
+| T-031 | Report price status | AC-02 | data-dev | T2 | Medium | T-021 | feat/T-031-price-status | assigned | A |
+| T-046 | Fed documents | 4A | data-dev | T2 | Medium | none | main | review | — |
+| T-047 | BLS releases | 4B | data-dev | T2 | Medium | T-045, T-046 | feat/T-047-bls-releases | review | — |
+| T-048 | BEA releases | 4C | data-dev | T2 | Medium | T-047 | main | review | — |
+| T-049 | CFTC gold COT | 4E | data-dev | T2 | Medium | T-048 | feat/T-049-cftc-cot | review | B |
+| T-050 | CME futures | 4D | data-dev | T2 | High | terms | none | blocked | — |
 
 ## Decisions
 
@@ -44,18 +47,16 @@ Updated 16 Dec 2026, 23:48 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | D-40 | Can 40% of the full project be finished on 16 Dec? | No. Board rows are review, not done. Paper is 12 weeks. Schema through backtest stay on the PLAN-FULL dates. Today closes the 16 Dec row only. | 2026-12-16 | Hour count, tasks/PLAN-FULL.md |
 | D-29 | What does 23–24 Dec fix? | The ruff format break. Merged as PR #19. No new module. | 2026-12-16 | Product owner, PR #19 |
 | D-REVIEW | Is the review part complete? | Yes. Owner confirmed. T-025 through T-029 stay review until CI on main is confirmed green. | 2026-12-16 | Product owner |
-| D-051 | Can T-051 chain off 20261216_0001? | No. analysis.snapshots is not on this main. 0011 stays uncommitted and blocked until its down_revision is the migration that creates that table. | 2026-12-18 | db-dev report |
+| D-SCHEMA | Start the pasted database design? | Yes, tables only. Migration 0002 is the first slice. Text plus CHECK. No collectors, vote procedure, or backtest engine. | 2026-12-17 | Product owner paste |
 
 ## Human gate
 
 PR #18 and [PR #19](https://github.com/asifur-u/xauusd-system/pull/19) are merged. The owner says the review part is complete. T-025 through T-029 stay review, not done, until CI on main is confirmed green.
 
-The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVESTOR_PASSWORD`, `MT5_SERVER`, and the Telegram keys are in `.env`. Do not paste a password or token in chat. No VPS host name was given. One admin report already returned `sent=True`.
+The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVESTOR_PASSWORD`, `MT5_SERVER`, and the Telegram keys are in `.env`. Do not paste a password or token in chat. VPS host is `13.140.207.69`. Do not touch the other projects on that box. Do not apply a migration there until T-030 is merged and you ask. One admin report already returned `sent=True`.
 
 ## Dispatch
 
-No agent. T-051 is blocked. `20261218_0011` revises `20261216_0001`, and `analysis.snapshots` is not on this main. Do not start T-052. Do not migrate the VPS.
+`@data-dev Do tasks/T-047-bls-releases.md. Branch feat/T-047-bls-releases from main. Model: T2.` Rebase onto current main. No key stores no number. Do not merge. Do not migrate the VPS.
 
-You decide which merged schema revision creates `analysis.snapshots`. Then:
-
-`@db-dev Do tasks/T-051-ai-claims.md. Branch feat/T-051-ai-claims from main. Model: T1.` Set `down_revision` to that revision. Do not edit earlier migrations. Do not merge.
+T-049 is review on `feat/T-049-cftc-cot`. T-050 stays blocked until the owner writes the CME terms.

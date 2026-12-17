@@ -1,5 +1,7 @@
 # START_HERE — commands in order
 
+New plan: read `docs/handoffs/PLAN-HANDOFF.md` only. Do not scan the repo.
+
 ## 0. Install once
 - Cursor (cursor.com), Git, Docker Desktop, `uv` (https://docs.astral.sh/uv/), Python 3.12+
 - GitHub account + empty private repo `xauusd-system`

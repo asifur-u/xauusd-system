@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
+from typing import Protocol, cast
 
 import yaml
 
@@ -205,6 +206,21 @@ def flags_from_config(path: Path = _CONFIG_PATH) -> tuple[bool, bool]:
     return paused, enabled
 
 
+def _price_status(now: datetime) -> str | None:
+    """Ask the candle module. A missing terminal stays unavailable."""
+    import importlib
+
+    module = cast(
+        _PriceReader,
+        importlib.import_module("xauusd.data.mt5_candles"),
+    )
+    return module.terminal_price_status(now)
+
+
+class _PriceReader(Protocol):
+    def terminal_price_status(self, now: datetime, *, symbol: str = "XAUUSD") -> str | None: ...
+
+
 def main() -> int:
     """Print one report. A missing token does not send, and the token is not printed."""
     import os
@@ -221,7 +237,7 @@ def main() -> int:
         seen,
         paused=paused,
         enabled=enabled,
-        price_status=None,
+        price_status=_price_status(now),
         token=token,
         chat_id=chat_id,
         whitelist=whitelist,
