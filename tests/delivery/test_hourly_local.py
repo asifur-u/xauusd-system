@@ -9,6 +9,7 @@ import pytest
 
 from xauusd.delivery import telegram
 from xauusd.delivery.report import (
+    _dxy_bid,
     build_draft,
     flags_from_config,
     load_seen,
@@ -211,3 +212,11 @@ def test_run_once_fakes_dxy_tick_without_telegram() -> None:
     assert post.calls == 1
     assert "A. Macro: 103.50" in text
     _assert_hourly_invariants(text)
+
+
+def test_dxy_bid_without_terminal_is_none(monkeypatch: object) -> None:
+    def boom(name: str, package: str | None = None) -> object:
+        raise ImportError(name)
+
+    monkeypatch.setattr("importlib.import_module", boom)  # type: ignore[attr-defined]
+    assert _dxy_bid(_NOW) is None

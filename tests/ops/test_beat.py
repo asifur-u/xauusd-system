@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 
 import pytest
 from celery.schedules import crontab
@@ -55,6 +56,26 @@ def test_pause_or_disabled_does_not_send() -> None:
     assert fire_hourly(_NOW, set(), env=_ENV, paused=True, enabled=True, post=capture) is False
     assert fire_hourly(_NOW, set(), env=_ENV, paused=False, enabled=False, post=capture) is False
     assert posts == []
+
+
+def test_dxy_tick_is_printed_on_macro() -> None:
+    posts: list[tuple[str, int, str]] = []
+
+    def capture(token: str, chat_id: int, text: str) -> None:
+        posts.append((token, chat_id, text))
+
+    sent = fire_hourly(
+        _NOW,
+        set(),
+        env=_ENV,
+        paused=False,
+        enabled=True,
+        post=capture,
+        price_status="LIVE",
+        dxy=Decimal("104.25"),
+    )
+    assert sent is True
+    assert "A. Macro: 104.25" in posts[0][2]
 
 
 def test_missing_token_does_not_send() -> None:

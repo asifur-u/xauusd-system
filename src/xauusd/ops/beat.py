@@ -5,11 +5,13 @@ from __future__ import annotations
 import os
 from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
+from decimal import Decimal
 
 from celery import Celery
 from celery.schedules import crontab
 
 from xauusd.delivery.report import (  # type: ignore[import-untyped]
+    _dxy_bid,
     _price_status,
     flags_from_config,
     load_seen,
@@ -41,6 +43,7 @@ def fire_hourly(
     enabled: bool,
     post: Callable[[str, int, str], None],
     price_status: str | None = None,
+    dxy: Decimal | None = None,
 ) -> bool:
     """Call the existing hourly run. A closed flag or a missing token does not send."""
     token, chat_id, whitelist = telegram_from_env(env)
@@ -54,6 +57,7 @@ def fire_hourly(
         chat_id=chat_id,
         whitelist=whitelist,
         post=post,
+        dxy=dxy,
     )
     return bool(sent)
 
@@ -72,6 +76,7 @@ def hourly_report() -> bool:
         enabled=enabled,
         post=post_telegram,
         price_status=_price_status(now),
+        dxy=_dxy_bid(now),
     )
     save_seen(seen)
     return bool(sent)

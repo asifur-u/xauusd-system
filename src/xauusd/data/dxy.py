@@ -115,6 +115,36 @@ def collect_dxy(
     return "OK"
 
 
+def peek_dxy_bid(
+    terminal: DxyTerminal,
+    *,
+    known_at: datetime,
+    timeout_s: float = 5.0,
+    attempts: int = 3,
+    config_path: Path | None = None,
+) -> Decimal | None:
+    """Return the bid only. Store nothing. Gaps stay None."""
+    _require_utc(known_at)
+    if timeout_s <= 0:
+        raise ValueError("timeout_s must be positive")
+    try:
+        symbol = dxy_symbol(config_path)
+        selected = terminal.symbol_select(symbol, True)
+    except (LookupError, OSError, TypeError, ValueError):
+        return None
+    if not selected:
+        return None
+    try:
+        tick = _tick_with_retry(terminal, symbol, timeout_s=timeout_s, attempts=attempts)
+    except (TimeoutError, ConnectionError, OSError, TypeError, ValueError):
+        return None
+    row = _normalize(tick, symbol=symbol, known_at=known_at)
+    if row is None:
+        return None
+    bid = row["bid"]
+    return bid if isinstance(bid, Decimal) else None
+
+
 def _tick_with_retry(
     terminal: DxyTerminal, symbol: str, *, timeout_s: float, attempts: int
 ) -> object:
