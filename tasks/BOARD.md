@@ -31,9 +31,9 @@ Updated 17 Dec 2026, 02:23 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-034 | Ops remainder | DB-0003 | db-dev | T1 | High | T-032 | feat/T-034-ops-tables | review | 1 |
 | T-035 | Market remainder | DB-0004 | db-dev | T1 | High | T-034 | feat/T-035-market | review | 2 |
 | T-036 | Signal children | DB-0005 | db-dev | T1 | High | T-035 | feat/T-036-signal-children | review | 3 |
-| T-037 | Analysis outputs | DB-0006 | db-dev | T1 | High | T-036 | feat/T-037-analysis | assigned | 4 |
-| T-038 | News and macro extra | DB-0007 | db-dev | T1 | High | T-037 | feat/T-038-news-macro | queued | 5 |
-| T-039 | Eval, perf, screenshots | DB-0008 | db-dev | T1 | High | T-038 | feat/T-039-eval-perf | queued | 6 |
+| T-037 | Analysis outputs | DB-0006 | db-dev | T1 | High | T-036 | feat/T-037-analysis | review | 4 |
+| T-038 | News and macro extra | DB-0007 | db-dev | T1 | High | T-037 | feat/T-038-news-macro | review | 5 |
+| T-039 | Eval, perf, screenshots | DB-0008 | db-dev | T1 | High | T-038 | feat/T-039-eval-perf | assigned | 6 |
 
 ## Decisions
 
@@ -59,6 +59,6 @@ The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVE
 
 ## Dispatch
 
-T-036 is on `feat/T-036-signal-children` and stays review until its PR is merged and CI on main is green. Do not migrate the VPS. T-037 starts. T-038 and T-039 wait.
+T-038 is on `feat/T-038-news-macro` and stays review until its PR is merged and CI on main is green. Do not migrate the VPS. T-039 starts. Nothing is queued after it.
 
-`@db-dev Do tasks/T-037-analysis-outputs.md. Branch feat/T-037-analysis from feat/T-036-signal-children. Model: T1.`
+`@db-dev Do tasks/T-039-eval-perf.md. Branch feat/T-039-eval-perf from feat/T-038-news-macro. Model: T1.`
