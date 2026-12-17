@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from datetime import UTC, datetime
 from types import ModuleType
+from typing import Any
 
 import pytest
 
@@ -178,3 +181,113 @@ def test_independent_agreement_is_not_penalized() -> None:
     assert flags == {"model_a": "OK", "model_b": "OK"}
     pool = {item.analyst for item in cv.consensus_pool(submits)}
     assert pool == {"model_a", "model_b"}
+
+
+def _payload(submit: Any) -> str:
+    return json.dumps(
+        {
+            "analyst": submit.analyst,
+            "body": submit.body,
+            "claims": [
+                {"path": claim.path, "claimed_text": claim.claimed_text} for claim in submit.claims
+            ],
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+
+
+def test_hash_submit_binds_body_and_claims_not_time() -> None:
+    cv = _cv()
+    first = _submit(cv, analyst="model_a", comment="range is intact at printed spot", at=_KNOWN_AT)
+    later = _submit(
+        cv,
+        analyst="model_a",
+        comment="range is intact at printed spot",
+        at=datetime(2026, 12, 17, 15, 0, 1, tzinfo=UTC),
+    )
+    other_body = _submit(
+        cv,
+        analyst="model_a",
+        comment="the stored spot field matches the snapshot print",
+        at=_KNOWN_AT,
+    )
+    other_claim = _submit(
+        cv,
+        analyst="model_a",
+        comment="range is intact at printed spot",
+        claimed={**_FIELDS, "spot": "2651.10"},
+        at=_KNOWN_AT,
+    )
+    digest = cv.hash_submit(first)
+    assert digest == hashlib.sha256(_payload(first).encode("utf-8")).hexdigest()
+    assert digest == cv.hash_submit(later)
+    assert digest != cv.hash_submit(other_body)
+    assert digest != cv.hash_submit(other_claim)
+    assert len(digest) == 64
+
+
+def test_seal_submits_stores_hash_only() -> None:
+    cv = _cv()
+    submits = tuple(
+        _submit(
+            cv,
+            analyst=analyst,
+            comment=f"{analyst} sees only the frozen snapshot print",
+            at=_KNOWN_AT,
+        )
+        for analyst in _ANALYSTS
+    )
+    seals = cv.seal_submits(submits)
+    assert len(seals) == len(submits)
+    for sealed, submit in zip(seals, submits, strict=True):
+        assert sealed.analyst == submit.analyst
+        assert sealed.submit_hash == cv.hash_submit(submit)
+        assert sealed.submitted_at == submit.submitted_at
+        assert set(sealed.model_dump()) == {"analyst", "submit_hash", "submitted_at"}
+        assert not hasattr(sealed, "body")
+        assert "body" not in cv.SealedSubmit.model_fields
+
+
+def test_reveal_together_after_every_hash_matches() -> None:
+    cv = _cv()
+    submits = (
+        _submit(cv, analyst="code", comment="spot matches the frozen snapshot", at=_KNOWN_AT),
+        _submit(
+            cv,
+            analyst="model_a",
+            comment="range is intact at printed spot",
+            at=datetime(2026, 12, 17, 15, 0, 1, tzinfo=UTC),
+        ),
+        _submit(
+            cv,
+            analyst="model_b",
+            comment="the stored spot field matches the snapshot print",
+            at=datetime(2026, 12, 17, 15, 0, 2, tzinfo=UTC),
+        ),
+    )
+    seals = cv.seal_submits(submits)
+    revealed = cv.reveal_together(submits, seals)
+    assert revealed == submits
+    with pytest.raises(ValueError, match="reveal requires every sealed submit"):
+        cv.reveal_together(submits[:2], seals)
+
+
+def test_tampered_body_fails_reveal() -> None:
+    cv = _cv()
+    original = _submit(cv, analyst="model_a", comment="range is intact at printed spot", at=_KNOWN_AT)
+    peer = _submit(
+        cv,
+        analyst="model_b",
+        comment="the stored spot field matches the snapshot print",
+        at=datetime(2026, 12, 17, 15, 0, 1, tzinfo=UTC),
+    )
+    seals = cv.seal_submits((original, peer))
+    tampered = _submit(
+        cv,
+        analyst="model_a",
+        comment="the stored spot field matches the snapshot print",
+        at=_KNOWN_AT,
+    )
+    with pytest.raises(ValueError, match="submit hash does not match the sealed hash"):
+        cv.reveal_together((tampered, peer), seals)
