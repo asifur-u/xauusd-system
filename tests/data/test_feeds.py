@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 import xauusd.data.feeds as feeds
-from xauusd.data.feeds import DATA_UNAVAILABLE, FEED_NAMES, feed_status
+from xauusd.data.feeds import DATA_UNAVAILABLE, FEED_NAMES, LIVE, feed_status
 
 SOURCE = Path(feeds.__file__)
 _OTHER_FEEDS = tuple(name for name in FEED_NAMES if name != "dxy")
@@ -44,7 +44,7 @@ def test_unknown_feed_raises() -> None:
 def test_dxy_decimal_tick_is_not_unavailable() -> None:
     fake = _Fake(Decimal("104.25"))
     assert isinstance(fake.tick, Decimal)
-    assert feed_status("dxy", tick=fake.tick) != DATA_UNAVAILABLE
+    assert feed_status("dxy", tick=fake.tick) == LIVE
 
 
 def test_dxy_missing_tick_is_unavailable() -> None:

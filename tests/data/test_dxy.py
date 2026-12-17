@@ -10,7 +10,7 @@ import pytest
 import yaml
 
 import xauusd.data.dxy as dxy
-from xauusd.data.dxy import DATA_UNAVAILABLE, collect_dxy, dxy_symbol
+from xauusd.data.dxy import DATA_UNAVAILABLE, collect_dxy, dxy_symbol, peek_dxy_bid
 from xauusd.data.feeds import feed_status
 
 NOW = datetime(2026, 12, 18, 8, 0, tzinfo=UTC)
@@ -77,6 +77,14 @@ def test_feed_status_unavailable_until_live_tick() -> None:
     terminal.tick = _tick(NOW)
     assert collect_dxy(terminal, writer, known_at=NOW) == "OK"
     assert len(writer.rows) == 1
+
+
+def test_peek_dxy_bid_does_not_store() -> None:
+    writer = MemoryWriter()
+    terminal = FakeTerminal(_tick(NOW))
+    assert peek_dxy_bid(terminal, known_at=NOW) == Decimal("104.25")
+    assert writer.rows == []
+    assert peek_dxy_bid(FakeTerminal(tick=None), known_at=NOW) is None
 
 
 def test_live_tick_is_decimal_on_market_prices() -> None:

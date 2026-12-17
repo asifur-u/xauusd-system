@@ -3,6 +3,7 @@
 from decimal import Decimal
 
 DATA_UNAVAILABLE = "DATA UNAVAILABLE"
+LIVE = "LIVE"
 
 FEED_NAMES = (
     "macro",
@@ -21,5 +22,5 @@ def feed_status(name: str, tick: Decimal | None = None) -> str:
     if name not in FEED_NAMES:
         raise ValueError(f"unknown feed: {name}")
     if name == "dxy" and isinstance(tick, Decimal):
-        return "OK"
+        return LIVE
     return DATA_UNAVAILABLE

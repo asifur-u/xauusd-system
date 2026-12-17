@@ -224,6 +224,25 @@ def _price_status(now: datetime) -> str | None:
     return module.terminal_price_status(now)
 
 
+def _dxy_bid(now: datetime) -> Decimal | None:
+    """Ask the DXY reader. A missing terminal stays unavailable."""
+    import importlib
+
+    try:
+        dxy = importlib.import_module("xauusd.data.dxy")
+        mt5 = importlib.import_module("MetaTrader5")
+    except ImportError:
+        return None
+    peek = getattr(dxy, "peek_dxy_bid", None)
+    if peek is None:
+        return None
+    try:
+        bid = peek(mt5, known_at=now)
+    except (LookupError, OSError, TypeError, ValueError):
+        return None
+    return bid if isinstance(bid, Decimal) else None
+
+
 class _PriceReader(Protocol):
     def terminal_price_status(self, now: datetime, *, symbol: str = "XAUUSD") -> str | None: ...
 
@@ -250,6 +269,7 @@ def main() -> int:
         whitelist=whitelist,
         post=post_telegram,
         force="--force" in sys.argv,
+        dxy=_dxy_bid(now),
     )
     save_seen(seen)
     sys.stdout.write(text + ("\n" if text else ""))
