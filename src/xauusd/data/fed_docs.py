@@ -13,7 +13,7 @@ from datetime import datetime
 from email.utils import parsedate_to_datetime
 from typing import Protocol
 from urllib.parse import urlparse
-from xml.etree import ElementTree
+from xml.etree import ElementTree  # nosec B405
 
 import httpx
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_none
@@ -111,7 +111,7 @@ def parse_feed(body: str) -> list[dict[str, object]] | None:
     folded = body.casefold()
     if "<!doctype" in folded or "<!entity" in folded:
         raise ElementTree.ParseError("markup declaration refused")
-    root = ElementTree.fromstring(body)  # noqa: S314
+    root = ElementTree.fromstring(body)  # noqa: S314  # nosec B314
     items = list(root.iter("item"))
     if not items:
         return None

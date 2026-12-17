@@ -275,7 +275,9 @@ def test_reveal_together_after_every_hash_matches() -> None:
 
 def test_tampered_body_fails_reveal() -> None:
     cv = _cv()
-    original = _submit(cv, analyst="model_a", comment="range is intact at printed spot", at=_KNOWN_AT)
+    original = _submit(
+        cv, analyst="model_a", comment="range is intact at printed spot", at=_KNOWN_AT
+    )
     peer = _submit(
         cv,
         analyst="model_b",
