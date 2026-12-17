@@ -28,13 +28,14 @@ Updated 17 Dec 2026, 01:14 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-030 | Core schema slice | DB-0002 | db-dev | T1 | High | T-020 | feat/T-030-core-schema | assigned | A |
 | T-031 | Report price status | AC-02 | data-dev | T2 | Medium | T-021 | feat/T-031-price-status | assigned | A |
 | T-046 | Fed documents | 4A | data-dev | T2 | Medium | none | main | review | — |
-| T-047 | BLS releases | 4B | data-dev | T2 | Medium | T-045, T-046 | feat/T-047-bls-releases | review | — |
+| T-047 | BLS releases | 4B | data-dev | T2 | Medium | T-045, T-046 | feat/T-047-bls-releases | review | A |
 | T-048 | BEA releases | 4C | data-dev | T2 | Medium | T-047 | main | review | — |
 | T-049 | CFTC gold COT | 4E | data-dev | T2 | Medium | T-048 | feat/T-049-cftc-cot | review | B |
 | T-050 | CME futures | 4D | data-dev | T2 | High | none | none | skipped | — |
 | T-051 | Claim tables | ADR-0009 | db-dev | T1 | High | none | feat/T-051-ai-claims | review | — |
 | T-052 | Claim verifier tests | ADR-0009 | test-dev | T2 | High | T-051 | feat/T-052-claim-tests | review | — |
 | T-053 | Claim verifier | ADR-0009 | ai-dev | T1 | High | T-052 | feat/T-053-claim-verifier | review | — |
+| T-055 | Hash and reveal tests | ADR-0009 | test-dev | T2 | High | T-053 | feat/T-055-hash-reveal-tests | review | A |
 
 ## Decisions
 
@@ -60,6 +61,8 @@ The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVE
 
 ## Dispatch
 
-No agent. T-053 tests passed on `feat/T-053-claim-verifier`. It is not on `origin/main`. Do not mark done.
+`@data-dev Do tasks/T-047-bls-releases.md. Branch feat/T-047-bls-releases from origin/main. Model: T2.` Rebase onto current main. No key stores no number. Do not merge.
 
-Owner decides: open a PR for T-053, or hold it. The vote rule and the GRAM token stay unnamed. No crypto collector. T-050 stays skipped.
+`@test-dev Do tasks/T-055-hash-reveal-tests.md. Branch feat/T-055-hash-reveal-tests from feat/T-053-claim-verifier. Model: T2.` Tests only. Do not edit the verifier. Do not merge.
+
+Third slot not opened. DXY needs the MT5 symbol. No CHOSEN entry rule. T-050 stays skipped.
