@@ -7,7 +7,15 @@ from pathlib import Path
 import pytest
 
 from xauusd.delivery import telegram
-from xauusd.delivery.report import flags_from_config, load_seen, main, run_once, save_seen
+from xauusd.delivery.report import (
+    build_draft,
+    flags_from_config,
+    load_seen,
+    main,
+    render_hourly,
+    run_once,
+    save_seen,
+)
 
 
 @pytest.fixture(autouse=True)
@@ -104,6 +112,22 @@ def test_flags_follow_config(tmp_path: Path) -> None:
     assert flags_from_config(path) == (True, False)
 
 
+def test_price_age_sets_watch_or_blocked() -> None:
+    live = build_draft(paused=False, price_status="LIVE", now=_NOW)
+    verified = build_draft(paused=False, price_status="VERIFIED", now=_NOW)
+    stale = build_draft(paused=False, price_status="STALE", now=_NOW)
+    paused = build_draft(paused=True, price_status="LIVE", now=_NOW)
+    missing = build_draft(paused=False, price_status=None, now=_NOW)
+    assert live.decision == verified.decision == "NO TRADE"
+    assert live.status == verified.status == "WATCH"
+    assert stale.status == paused.status == missing.status == "BLOCKED"
+    text = render_hourly(missing)
+    assert "Data health: DATA UNAVAILABLE" in text
+    assert "Status: BLOCKED" in text
+    for secret in ("bid", "ask", "balance", "equity", "password", "login", "server"):
+        assert secret not in text.lower()
+
+
 def test_main_without_token_prints_report(
     monkeypatch: object,
     tmp_path: Path,
@@ -112,6 +136,10 @@ def test_main_without_token_prints_report(
     monkeypatch.setattr("xauusd.delivery.report.load_seen", lambda path=None: set())  # type: ignore[attr-defined]
     monkeypatch.setattr("xauusd.delivery.report.save_seen", lambda seen, path=None: None)  # type: ignore[attr-defined]
     monkeypatch.setattr("xauusd.delivery.report.flags_from_config", lambda path=None: (False, True))  # type: ignore[attr-defined]
+    monkeypatch.setattr(
+        "xauusd.delivery.report._price_status",
+        lambda now, symbol="XAUUSD": None,  # type: ignore[attr-defined]
+    )
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)  # type: ignore[attr-defined]
     monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)  # type: ignore[attr-defined]
     assert main() == 0
