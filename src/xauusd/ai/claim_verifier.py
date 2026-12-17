@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from datetime import datetime
@@ -127,3 +128,55 @@ def consensus_pool(submits: tuple[AnalystSubmit, ...]) -> tuple[AnalystSubmit, .
     """Drop verbatim copies. Agreement with different wording stays in the pool."""
     flagged = {item.analyst: item.copy_flag for item in classify_copies(submits)}
     return tuple(submit for submit in submits if flagged[submit.analyst] == "OK")
+
+
+class SealedSubmit(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    analyst: str
+    submit_hash: str
+    submitted_at: datetime
+
+
+def hash_submit(submit: AnalystSubmit) -> str:
+    """Hash the submit before any other body is revealed."""
+    payload = json.dumps(
+        {
+            "analyst": submit.analyst,
+            "body": submit.body,
+            "claims": [
+                {"path": claim.path, "claimed_text": claim.claimed_text} for claim in submit.claims
+            ],
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def seal_submits(submits: tuple[AnalystSubmit, ...]) -> tuple[SealedSubmit, ...]:
+    """Store hashes only. Bodies stay sealed until every submit is present."""
+    return tuple(
+        SealedSubmit(
+            analyst=submit.analyst,
+            submit_hash=hash_submit(submit),
+            submitted_at=submit.submitted_at,
+        )
+        for submit in submits
+    )
+
+
+def reveal_together(
+    submits: tuple[AnalystSubmit, ...],
+    seals: tuple[SealedSubmit, ...],
+) -> tuple[AnalystSubmit, ...]:
+    """Return every body at once after each hash matches its seal."""
+    if len(submits) != len(seals):
+        raise ValueError("reveal requires every sealed submit")
+    sealed = {item.analyst: item.submit_hash for item in seals}
+    if len(sealed) != len(seals) or set(sealed) != {submit.analyst for submit in submits}:
+        raise ValueError("reveal requires every sealed submit")
+    for submit in submits:
+        if hash_submit(submit) != sealed[submit.analyst]:
+            raise ValueError("submit hash does not match the sealed hash")
+    return submits
