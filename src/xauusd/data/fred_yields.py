@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
+from typing import Protocol
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
@@ -90,3 +91,39 @@ def fetch_fred(series_id: str, api_key: str) -> dict[str, object]:
 
 def _unavailable(series_id: str) -> YieldRead:
     return YieldRead(series_id, None, None, DATA_UNAVAILABLE)
+
+
+INSERT_SQL = """
+INSERT INTO macro.yields (series_id, obs_date, value, source, data_status, known_at)
+VALUES (%s, %s, %s, %s, %s, %s)
+ON CONFLICT (series_id, obs_date) DO NOTHING
+"""
+
+
+class YieldExecutor(Protocol):
+    def execute(self, sql: str, params: tuple[object, ...]) -> None: ...
+
+
+def store_yields(executor: YieldExecutor, reads: tuple[YieldRead, ...], known_at: datetime) -> int:
+    """Insert only verified yields. Unavailable rows are skipped."""
+    stored = 0
+    for read in reads:
+        row = yield_insert(read, known_at)
+        if row is None:
+            continue
+        executor.execute(INSERT_SQL, row)
+        stored += 1
+    return stored
+
+
+def yield_insert(
+    read: YieldRead, known_at: datetime
+) -> tuple[str, date, Decimal, str, str, datetime] | None:
+    """Return an insert row only for a real verified yield. Nothing else is stored."""
+    if known_at.tzinfo is None:
+        raise ValueError("known_at must be UTC")
+    if read.value is None or read.obs_date is None or read.data_status != VERIFIED:
+        return None
+    if read.series_id not in SERIES:
+        return None
+    return (read.series_id, read.obs_date, read.value, SOURCE, VERIFIED, known_at)

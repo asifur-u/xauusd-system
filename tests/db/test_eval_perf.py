@@ -3,10 +3,7 @@
 from pathlib import Path
 
 MIGRATION = (
-    Path(__file__).resolve().parents[2]
-    / "migrations"
-    / "versions"
-    / "20261217_0008_eval_perf.py"
+    Path(__file__).resolve().parents[2] / "migrations" / "versions" / "20261217_0008_eval_perf.py"
 )
 CORE = (
     Path(__file__).resolve().parents[2]
@@ -112,9 +109,7 @@ def test_checks_types_and_keys() -> None:
     assert "ci_low numeric(10, 4)" in sql
     assert "ci_high numeric(10, 4)" in sql
     assert "cost_usd numeric(12, 2)" in sql
-    snapshot_fk = (
-        "snapshot_id uuid NOT NULL REFERENCES analysis.snapshots (id) ON DELETE RESTRICT"
-    )
+    snapshot_fk = "snapshot_id uuid NOT NULL REFERENCES analysis.snapshots (id) ON DELETE RESTRICT"
     assert snapshot_fk in sql
     assert "set_id uuid NOT NULL REFERENCES ai.eval_sets (id) ON DELETE RESTRICT" in sql
     assert sql.count("set_id uuid NOT NULL REFERENCES ai.eval_sets (id) ON DELETE RESTRICT") == 2

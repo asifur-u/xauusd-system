@@ -3,10 +3,7 @@
 from pathlib import Path
 
 MIGRATION = (
-    Path(__file__).resolve().parents[2]
-    / "migrations"
-    / "versions"
-    / "20261217_0007_news_macro.py"
+    Path(__file__).resolve().parents[2] / "migrations" / "versions" / "20261217_0007_news_macro.py"
 )
 CORE = (
     Path(__file__).resolve().parents[2]
@@ -93,11 +90,10 @@ def test_checks_types_and_keys() -> None:
     assert sql.count("CHECK (minutes_after IN (5, 15, 60))") == 2
     assert "CHECK (asset IN ('XAUUSD', 'DXY', 'US2Y', 'US10Y'))" in sql
     assert (
-        "CHECK (doc_type IN ('STATEMENT', 'MINUTES', 'PROJECTION', 'SPEECH', 'TESTIMONY'))"
-        in sql
+        "CHECK (doc_type IN ('STATEMENT', 'MINUTES', 'PROJECTION', 'SPEECH', 'TESTIMONY'))" in sql
     )
     assert "CHECK (tone IN ('HAWKISH', 'DOVISH', 'NEUTRAL'))" in sql
-    assert 'CHECK ("precision" IN (\'EXACT\', \'APPROXIMATE\'))' in sql or (
+    assert "CHECK (\"precision\" IN ('EXACT', 'APPROXIMATE'))" in sql or (
         "CHECK (\"precision\" IN ('EXACT', 'APPROXIMATE'))" in sql
     )
     assert "CHECK (data_status IN ('LIVE', 'DELAYED', 'STALE', 'MISSING', 'VERIFIED'))" in sql
@@ -114,15 +110,11 @@ def test_checks_types_and_keys() -> None:
         "corr_gold_60d",
     ):
         assert f"{name} double precision" in sql
-    article_fk = (
-        "first_article_id bigint NOT NULL REFERENCES news.articles (id) ON DELETE RESTRICT"
-    )
+    article_fk = "first_article_id bigint NOT NULL REFERENCES news.articles (id) ON DELETE RESTRICT"
     assert article_fk in sql
     assert "cluster_id bigint NOT NULL REFERENCES news.clusters (id) ON DELETE RESTRICT" in sql
     assert "model_run_id uuid NULL REFERENCES ai.model_runs (id) ON DELETE RESTRICT" in sql
-    event_fk = (
-        "event_id bigint NOT NULL REFERENCES macro.economic_events (id) ON DELETE RESTRICT"
-    )
+    event_fk = "event_id bigint NOT NULL REFERENCES macro.economic_events (id) ON DELETE RESTRICT"
     assert event_fk in sql
     release_fk = (
         "release_id bigint NOT NULL REFERENCES macro.economic_releases (id) ON DELETE RESTRICT"
