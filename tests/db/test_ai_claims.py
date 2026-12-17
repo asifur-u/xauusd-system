@@ -17,7 +17,7 @@ def _upgrade_sql() -> str:
 def test_claims_and_discrepancies_use_text_checks() -> None:
     sql = _upgrade_sql()
     assert 'revision: str = "20261218_0011"' in MIGRATION.read_text(encoding="utf-8")
-    assert 'down_revision: str | None = "20261216_0001"' in MIGRATION.read_text(encoding="utf-8")
+    assert 'down_revision: str | None = "20261217_0010"' in MIGRATION.read_text(encoding="utf-8")
     assert "CREATE TYPE" not in sql
     assert "CREATE TABLE ai.claims" in sql
     assert "CREATE TABLE ai.discrepancies" in sql

@@ -1,7 +1,7 @@
 """Claim submits and logged discrepancies. No verifier.
 
 Revision ID: 20261218_0011
-Revises: 20261216_0001
+Revises: 20261217_0010
 Create Date: 2026-12-18
 """
 
@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from alembic import op  # type: ignore[import-not-found]
 
 revision: str = "20261218_0011"
-down_revision: str | None = "20261216_0001"
+down_revision: str | None = "20261217_0010"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
