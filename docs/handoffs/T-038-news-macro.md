@@ -1,0 +1,11 @@
+# T-038 handoff
+- Branch: feat/T-038-news-macro from feat/T-037-analysis (7c8e918).
+- Added migrations/versions/20261217_0007_news_macro.py only. down_revision 20261217_0006.
+- Nine tables: news.clusters, news.impacts, news.reactions, macro.calendar_changes, macro.release_reactions, macro.fed_documents, macro.fed_tone, macro.dollar_data, macro.gold_futures.
+- Text plus CHECK. No CREATE TYPE. No fed_chunks, embedding, or article body.
+- FKs ON DELETE RESTRICT to news.articles.id, news.clusters.id, ai.model_runs.id, macro.economic_events.id, macro.economic_releases.id, macro.fed_documents.id.
+- model_run_id and previous_document_id nullable. dollar_data PK is obs_date date.
+- REVOKE UPDATE, DELETE only on macro.calendar_changes.
+- Downgrade drops these nine tables, children before parents.
+- Tests: tests/db/test_news_macro.py source inspection, green. Ruff clean on the new files.
+- Did not edit 0002–0006. Did not migrate a VPS. PR not merged.
