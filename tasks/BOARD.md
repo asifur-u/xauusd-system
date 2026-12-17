@@ -27,6 +27,11 @@ Updated 17 Dec 2026, 01:14 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-029 | Review four gates | AC-02 | reviewer | T1 | Medium | T-018, T-021, T-025 | feat/T-027-seen-file | review | — |
 | T-030 | Core schema slice | DB-0002 | db-dev | T1 | High | T-020 | feat/T-030-core-schema | assigned | A |
 | T-031 | Report price status | AC-02 | data-dev | T2 | Medium | T-021 | feat/T-031-price-status | assigned | A |
+| T-046 | Fed documents | 4A | data-dev | T2 | Medium | none | main | review | — |
+| T-047 | BLS releases | 4B | data-dev | T2 | Medium | T-045, T-046 | feat/T-047-bls-releases | review | — |
+| T-048 | BEA releases | 4C | data-dev | T2 | Medium | T-047 | main | review | — |
+| T-049 | CFTC gold COT | 4E | data-dev | T2 | Medium | T-048 | feat/T-049-cftc-cot | review | B |
+| T-050 | CME futures | 4D | data-dev | T2 | High | terms | none | blocked | — |
 
 ## Decisions
 
@@ -52,6 +57,6 @@ The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVE
 
 ## Dispatch
 
-`@db-dev Do tasks/T-030-core-schema.md. Branch feat/T-030-core-schema from main. Model: T1.` Schema files only. No MT5, no report, no VPS migrate.
+`@data-dev Do tasks/T-047-bls-releases.md. Branch feat/T-047-bls-releases from main. Model: T2.` Rebase onto current main. No key stores no number. Do not merge. Do not migrate the VPS.
 
-`@data-dev Do tasks/T-031-price-status.md. Branch feat/T-031-price-status. Model: T2.` Price age on the report only. STALE stays BLOCKED and NO TRADE. No schema files. No Telegram send.
+T-049 is review on `feat/T-049-cftc-cot`. T-050 stays blocked until the owner writes the CME terms.
