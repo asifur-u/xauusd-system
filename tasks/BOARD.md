@@ -34,6 +34,7 @@ Updated 17 Dec 2026, 01:14 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-050 | CME futures | 4D | data-dev | T2 | High | none | none | skipped | — |
 | T-051 | Claim tables | ADR-0009 | db-dev | T1 | High | none | feat/T-051-ai-claims | review | — |
 | T-052 | Claim verifier tests | ADR-0009 | test-dev | T2 | High | T-051 | feat/T-052-claim-tests | review | — |
+| T-053 | Claim verifier | ADR-0009 | ai-dev | T1 | High | T-052 | feat/T-053-claim-verifier | review | — |
 
 ## Decisions
 
@@ -59,4 +60,6 @@ The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVE
 
 ## Dispatch
 
-`@test-dev Do tasks/T-052-claim-tests.md. Branch feat/T-052-claim-tests from feat/T-051-ai-claims. Model: T2.` Failing tests only. Do not implement the verifier. No vote. No BUY or SELL. No order. Do not merge.
+No agent. T-053 tests passed on `feat/T-053-claim-verifier`. It is not on `origin/main`. Do not mark done.
+
+Owner decides: open a PR for T-053, or hold it. The vote rule and the GRAM token stay unnamed. No crypto collector. T-050 stays skipped.
