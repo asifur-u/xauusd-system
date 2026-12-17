@@ -13,3 +13,4 @@ PM fills one row per FR or module. Open that heading only.
 | AC-22 | tasks/T-018-harden.md | Acceptance criteria | Stale, pause, duplicate, missing feed |
 | FR-M27-02 | tasks/T-020-status.md | Acceptance criteria | data_status_log, text plus CHECK |
 | DB-0002 | docs/database.md | Database design | First schema slice, text plus CHECK |
+| ADR-0011 | docs/adr/0011-dxy-symbol.md | Decision | MT5 dollar-index symbol is DXY |
