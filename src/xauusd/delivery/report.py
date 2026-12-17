@@ -119,7 +119,13 @@ def telegram_from_env(env: Mapping[str, str]) -> tuple[str | None, int | None, f
     return token, chat_id, frozenset({chat_id})
 
 
-def build_draft(*, paused: bool, price_status: str | None, now: datetime) -> ReportDraft:
+def build_draft(
+    *,
+    paused: bool,
+    price_status: str | None,
+    now: datetime,
+    dxy: Decimal | None = None,
+) -> ReportDraft:
     """Every section stays. A gap is DATA UNAVAILABLE. Decision stays NO TRADE."""
     if now.tzinfo is None:
         raise ValueError("now must be timezone-aware")
@@ -132,7 +138,7 @@ def build_draft(*, paused: bool, price_status: str | None, now: datetime) -> Rep
         status="BLOCKED" if blocked else "WATCH",
         score=None,
         data_health=price_status or _UNAVAILABLE,
-        macro=None,
+        macro=_decimal(dxy) if dxy is not None else None,
         fundamental=None,
         news=None,
         institutional=None,
@@ -158,6 +164,7 @@ def run_once(
     whitelist: frozenset[int],
     post: Callable[[str, int, str], None],
     force: bool = False,
+    dxy: Decimal | None = None,
 ) -> tuple[str, bool]:
     """One hour, one try. An admin force send ignores that hour lock."""
     if not enabled or paused or now.tzinfo is None:
@@ -169,7 +176,7 @@ def run_once(
     if key in seen and not force:
         return "", False
     send_key = key if not force else f"{key}|manual|{utc.strftime('%H%M%S%f')}"
-    draft = build_draft(paused=paused, price_status=price_status, now=now)
+    draft = build_draft(paused=paused, price_status=price_status, now=now, dxy=dxy)
     text, sent = send_hourly_report(
         draft,
         token=token,

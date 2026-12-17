@@ -36,6 +36,11 @@ Updated 17 Dec 2026, 01:14 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | T-052 | Claim verifier tests | ADR-0009 | test-dev | T2 | High | T-051 | feat/T-052-claim-tests | review | — |
 | T-053 | Claim verifier | ADR-0009 | ai-dev | T1 | High | T-052 | feat/T-053-claim-verifier | review | — |
 | T-055 | Hash and reveal tests | ADR-0009 | test-dev | T2 | High | T-053 | feat/T-055-hash-reveal-tests | review | A |
+| T-056 | HTF bias vote | strategy-v1 | signal-dev | T2 | High | none | feat/T-056-htf-bias | review | C |
+| T-057 | Hourly Celery Beat | FR-M21-02 | devops-dev | T2 | Medium | T-025 | feat/T-057-hourly-beat | review | C |
+| T-058 | DXY from MT5 | ADR-0011 | data-dev | T2 | Medium | T-021 | feat/T-058-dxy-mt5 | review | D |
+| T-059 | DXY on hourly report | ADR-0011 | delivery-dev | T3 | Medium | T-058 | feat/T-059-dxy-report | review | D |
+| T-060 | DXY feed status | ADR-0011 | data-dev | T2 | Medium | T-058 | feat/T-060-dxy-feed-status | review | D |
 
 ## Decisions
 
@@ -52,6 +57,7 @@ Updated 17 Dec 2026, 01:14 UTC+6. Live assistant 25 Dec 2026. Full plan: `tasks/
 | D-29 | What does 23–24 Dec fix? | The ruff format break. Merged as PR #19. No new module. | 2026-12-16 | Product owner, PR #19 |
 | D-REVIEW | Is the review part complete? | Yes. Owner confirmed. T-025 through T-029 stay review until CI on main is confirmed green. | 2026-12-16 | Product owner |
 | D-SCHEMA | Start the pasted database design? | Yes, tables only. Migration 0002 is the first slice. Text plus CHECK. No collectors, vote procedure, or backtest engine. | 2026-12-17 | Product owner paste |
+| D-DXY | What is the MT5 dollar-index symbol? | `DXY`. Feed only. Not a trade. Missing tick is DATA UNAVAILABLE. | 2026-12-18 | Product owner, ADR-0011 |
 
 ## Human gate
 
@@ -61,8 +67,10 @@ The terminal is running and the attached account is demo. `MT5_LOGIN`, `MT5_INVE
 
 ## Dispatch
 
-`@data-dev Do tasks/T-047-bls-releases.md. Branch feat/T-047-bls-releases from origin/main. Model: T2.` Rebase onto current main. No key stores no number. Do not merge.
+`@delivery-dev Do tasks/T-059-dxy-report.md. Branch feat/T-059-dxy-report from origin/main. Model: T3.` Rebase onto main (T-058 is merged). Macro shows DXY or DATA UNAVAILABLE. Do not merge.
 
-`@test-dev Do tasks/T-055-hash-reveal-tests.md. Branch feat/T-055-hash-reveal-tests from feat/T-053-claim-verifier. Model: T2.` Tests only. Do not edit the verifier. Do not merge.
+`@data-dev Do tasks/T-060-dxy-feed-status.md. Branch feat/T-060-dxy-feed-status from origin/main. Model: T2.` Only the dxy feed name changes. Do not merge.
 
-Third slot not opened. DXY needs the MT5 symbol. No CHOSEN entry rule. T-050 stays skipped.
+T-050 stays skipped. No CHOSEN entry.
+
+T-057 is on main (PR #44). T-058 is review. T-050 stays skipped. No CHOSEN entry.

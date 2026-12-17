@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -148,3 +149,65 @@ def test_main_without_token_prints_report(
     assert "J. Next update" in out
     assert "Historical Win Probability: NOT VALIDATED" in out
     assert out.endswith("sent=False\n")
+
+
+_SECTIONS = (
+    "A. Macro",
+    "B. Fundamental",
+    "C. News",
+    "D. Institutional",
+    "E. Technical",
+    "F. Scores",
+    "G. Position and risk",
+    "H. Model views",
+    "I. Philosophy checks",
+    "J. Next update",
+)
+
+
+def _assert_hourly_invariants(text: str) -> None:
+    for label in _SECTIONS:
+        assert label in text
+    assert "K." not in text
+    assert "strength_score" not in text
+    assert "BUY" not in text
+    assert "SELL" not in text
+    assert "Decision: NO TRADE" in text
+    assert text.endswith("Historical Win Probability: NOT VALIDATED")
+
+
+def test_missing_dxy_tick_macro_is_unavailable() -> None:
+    draft = build_draft(paused=False, price_status="LIVE", now=_NOW, dxy=None)
+    text = render_hourly(draft)
+    assert "A. Macro: DATA UNAVAILABLE" in text
+    _assert_hourly_invariants(text)
+
+
+def test_dxy_decimal_tick_is_printed() -> None:
+    tick = Decimal("104.25")
+    draft = build_draft(paused=False, price_status="LIVE", now=_NOW, dxy=tick)
+    text = render_hourly(draft)
+    assert "A. Macro: 104.25" in text
+    assert "DATA UNAVAILABLE" not in text.split("A. Macro:", 1)[1].split("\n", 1)[0]
+    _assert_hourly_invariants(text)
+
+
+def test_run_once_fakes_dxy_tick_without_telegram() -> None:
+    post = _Posts()
+    tick = Decimal("103.50")
+    text, sent = run_once(
+        _NOW,
+        set(),
+        paused=False,
+        enabled=True,
+        price_status="LIVE",
+        token=_TOKEN,
+        chat_id=7,
+        whitelist=frozenset({7}),
+        post=post,
+        dxy=tick,
+    )
+    assert sent is True
+    assert post.calls == 1
+    assert "A. Macro: 103.50" in text
+    _assert_hourly_invariants(text)
