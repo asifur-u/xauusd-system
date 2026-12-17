@@ -1,5 +1,7 @@
 """Named feeds with no source stay unavailable. No HTTP and no vendor."""
 
+from decimal import Decimal
+
 DATA_UNAVAILABLE = "DATA UNAVAILABLE"
 
 FEED_NAMES = (
@@ -14,8 +16,10 @@ FEED_NAMES = (
 )
 
 
-def feed_status(name: str) -> str:
-    """Return DATA UNAVAILABLE for a gated feed name."""
+def feed_status(name: str, tick: Decimal | None = None) -> str:
+    """Return DATA UNAVAILABLE unless dxy has a Decimal tick."""
     if name not in FEED_NAMES:
         raise ValueError(f"unknown feed: {name}")
+    if name == "dxy" and isinstance(tick, Decimal):
+        return "OK"
     return DATA_UNAVAILABLE
