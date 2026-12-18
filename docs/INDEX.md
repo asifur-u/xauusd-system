@@ -16,6 +16,8 @@ PM fills one row per FR or module. Open that heading only.
 | ADR-0011 | docs/adr/0011-dxy-symbol.md | Decision | MT5 dollar-index symbol is DXY |
 | ADR-0012 | docs/adr/0012-universe.md | Decision | Live v1 XAUUSD+XAGUSD; watchlist; per-asset PASSED |
 | GATES | tasks/PLAN-FULL.md | Gates | Data, Report, Risk, Server, Security, Strategy, Paper |
-| SPEC | tasks/T-062-export-specs.md | Acceptance criteria | Owner export requirements.md and plan.md |
+| SPEC | docs/requirements.md | 1. Mission | Owner export 19 Dec 2026; 28 modules; no live order |
+| PLAN | docs/plan.md | Overview | Owner plan export; gates in PLAN-FULL; 25 Dec stretch |
+| SPEC-TASK | tasks/T-062-export-specs.md | Acceptance criteria | Owner export requirements.md and plan.md |
 | AC-20 | tasks/T-063-backtest-engine-tests.md | Acceptance criteria | Backtest tests before engine |
 | CHOSEN-C | docs/strategy-v1.md | 6. Choice | Candidate C frozen 2026-12-19; T-066 |
