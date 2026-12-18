@@ -21,3 +21,5 @@ PM fills one row per FR or module. Open that heading only.
 | SPEC-TASK | tasks/T-062-export-specs.md | Acceptance criteria | Owner export requirements.md and plan.md |
 | AC-20 | tasks/T-063-backtest-engine-tests.md | Acceptance criteria | Backtest tests before engine |
 | CHOSEN-C | docs/strategy-v1.md | 6. Choice | Candidate C frozen 2026-12-19; T-066 |
+| D-S6CUT | tasks/BOARD.md | Today (PM) | Sprint 0-6 fail-closed cut; dates skipped |
+| D-VOTE | tasks/BOARD.md | Decisions | 3 of 4 same stance; opposing evidence in report |
