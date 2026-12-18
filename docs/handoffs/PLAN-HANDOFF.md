@@ -6,7 +6,7 @@ Read this file only. Do not scan the repo. Do not print a key, password, token, 
 
 `origin/main` is `e11459d`, merge of PR #33. This checkout is `feat/T-045-fred-macro` at `9253cd7`, one commit behind that merge. Local `main` is old (`e2b7eae`). Run `git fetch origin main` before saying what is on main. Do not commit the current working tree: the modified files are line endings. If `git diff` is empty, leave them.
 
-`tasks/BOARD.md` and `tasks/NEXT.md` on this checkout are stale. They still point at T-030 and T-040. Follow this file.
+`tasks/BOARD.md` and `tasks/archive/NEXT.md` on this checkout are stale. Follow `tasks/PLAN-FULL.md` (gates). T-030 and T-031 stay assigned.
 
 ## Already on origin/main
 

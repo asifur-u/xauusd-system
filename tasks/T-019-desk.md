@@ -5,7 +5,7 @@ A missing price stays DATA UNAVAILABLE.
 ## FR/AC ids
 US-10, RULE-05, RULE-03
 ## Doc anchors
-tasks/PLAN-15D.md
+tasks/archive/PLAN-15D.md
 ## Owner | Model tier | Risk tier
 delivery-dev | T3 | Medium
 ## Depends on | Branch

@@ -5,7 +5,7 @@ It rounds down and stays inside the risk caps.
 ## FR/AC ids
 FR-M16-01, FR-M16-02, AC-14, RULE-08
 ## Doc anchors
-tasks/PLAN-15D.md
+tasks/archive/PLAN-15D.md
 ## Owner | Model tier | Risk tier
 risk-dev | T1 | High
 ## Depends on | Branch

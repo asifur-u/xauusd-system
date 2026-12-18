@@ -5,7 +5,7 @@ Do not weaken a test to make it pass.
 ## FR/AC ids
 AC-02, AC-03, AC-10, AC-22
 ## Doc anchors
-requirements 18.3; tasks/PLAN-15D.md day 13
+requirements 18.3; tasks/archive/PLAN-15D.md day 13
 ## Owner | Model tier | Risk tier
 test-dev | T2 | Medium
 ## Depends on | Branch

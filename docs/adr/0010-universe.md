@@ -1,5 +1,6 @@
 # ADR-0010: Universe
-Status: accepted
+Status: superseded
+Superseded by: ADR-0012 (18 Dec 2026). Live v1 is XAUUSD and XAGUSD. Watchlist and per-asset backtest gate are in ADR-0012.
 ## Context
 The product trades one symbol. A crypto list was named for later research. GRAM is not identified.
 ## Decision
