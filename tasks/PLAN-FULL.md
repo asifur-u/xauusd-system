@@ -1,38 +1,41 @@
-# Full process
+# Full process (gate-based)
 
-Live assistant goes up on 25 Dec 2026. The rest of the requirements stay in the product. A missing feed is `DATA UNAVAILABLE`. Win probability stays `NOT VALIDATED` until the paper sample is in. You place every trade in MT5. No order is sent by code.
+No calendar dates. Go live when each gate below passes. Manual trading only. You place every trade in MT5. No order is sent by code. A missing feed is `DATA UNAVAILABLE`. Historical win probability stays `NOT VALIDATED` until the 12-week paper sample is in.
 
-The owner asked to finish the schema, macro, news, COT, four-model, and backtest code by 25 Dec 2026.
+D-15D and D-FULL (live 25 Dec 2026 / remaining code by 28 Feb 2027) are superseded. See `tasks/BOARD.md`.
 
-That list is about 250–350 hours. 16–25 Dec is 9 days. At 12 hours a day that is about 110 hours. Two people in parallel still do not finish the list with tests and review. Those modules stay on the dates below. They are not dropped.
+## Stages
 
-## 16–25 Dec 2026 — live assistant
-
-| Date | Done when |
+| Stage | Meaning |
 | --- | --- |
-| 16 Dec | CI on `main` is green. MT5 read, compose, and the report path are already merged. |
-| 17–18 Dec | Hourly slot runs once locally. A stale price blocks green. |
-| 19–20 Dec | VPS is up. One real Telegram report arrives. Token stays in `.env`. |
-| 21–22 Dec | Review: stale, pause, duplicate, missing feed. |
-| 23–24 Dec | Fix only what that review breaks. |
-| 25 Dec | Live. Every report section is present. Empty data is `DATA UNAVAILABLE`. |
+| 1 | Analysis live. Reports and desk show data. No BUY or SELL. |
+| 2 | BUY or SELL for an asset only after that asset’s backtest is PASSED. |
+| Paper | Starts after Stage 2. Twelve weeks. Took or skipped recorded by the owner. |
+| Real money | Separate owner decision after paper. Not switched on by any gate. |
 
-## 26 Dec 2026 – 28 Feb 2027 — remaining requirements
+A 7-day forward run is a **SMOKE TEST** only. It never replaces the 12-week paper.
 
-Nothing in this list is dropped.
+## Gates (in order)
 
-| When | What |
+| Gate | Passes when |
 | --- | --- |
-| 26 Dec – 9 Jan | Rest of the schema, text plus CHECK, append-only audit. |
-| 10–23 Jan | Macro, calendar, news, yields, DXY. No key means `DATA UNAVAILABLE`. |
-| 24 Jan – 6 Feb | COT, futures, sentiment. Weekly label on COT. |
-| 7–20 Feb | Four-model veto, only when a key exists. No key means a code-only report. |
-| 21–28 Feb | Entry, SL, TP, and the three-year backtest path. |
+| Data | Feeds that exist on `main` return LIVE/VERIFIED or `DATA UNAVAILABLE`. No invented number. Schema files through `20261218_0011` are in the repo. VPS migrate only when the owner asks. |
+| Report | Hourly A–J on the clock. Empty sections `DATA UNAVAILABLE`. **48h dry run** with whitelist delivery. Decision stays `NO TRADE` in Stage 1. |
+| Risk | Lot, 0.5% trade, 1% day, Decimal. Per-asset contract size, tick value, crypto quantity in config. No equity in an AI prompt. |
+| Server | VPS compose up, localhost bind, backups, heartbeat. MT5 stays on the Windows PC. Do not overwrite server `.env`. |
+| Security | Repo private. Keys only in `.env`. Old tokens revoked. No secrets in git, Telegram, or logs. |
+| Strategy | `docs/strategy-v1.md` section 6 CHOSEN. Engine: `known_at`, no look-ahead, costs, 60/20/20, walk-forward. Under 100 trades = INSUFFICIENT. That asset’s backtest **PASSED**. |
+| Paper | Twelve weeks after Stage 2. Took/skipped recorded. SMOKE TEST (7 days) may run first and does not count as paper. |
+| Real money | Owner-only after paper. Gate 5 size is not automatic. |
 
-## 1 Mar – 23 May 2027 — paper
+## Stage 1 work (no BUY/SELL)
 
-Twelve weeks. Each signal records took or skipped. The label stays `NOT VALIDATED` until that sample is in.
+Universe: ADR-0012. Live v1 = XAUUSD and XAGUSD. Watchlist is research-only. Spec-dependent tasks wait for `docs/requirements.md` and `docs/plan.md` (T-062).
 
-## 1 Jun 2027 — Gate 5
+## Stage 2 work (per asset)
 
-Real-money size is a separate decision after the paper result. It is not switched on by the 25 Dec launch.
+CHOSEN rule, entry/SL/TP/invalidation/expiry, then backtest PASSED for that asset. Then BUY/SELL may appear. Then paper.
+
+## Blocked until the owner acts
+
+CHOSEN (strategy-v1 section 6), GRAM contract, news licence, 4-model vote rule, CME (T-050 skipped), export of requirements.md and plan.md, VPS migrate `0009`–`0011`, confirm CI green.

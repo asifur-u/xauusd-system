@@ -5,7 +5,7 @@ The database port is not public. No secret is in the repo.
 ## FR/AC ids
 FR-M28-08, RULE-13
 ## Doc anchors
-tasks/PLAN-15D.md day 14; docs/runbook-local.md
+tasks/archive/PLAN-15D.md day 14; docs/runbook-local.md
 ## Owner | Model tier | Risk tier
 devops-dev | T2 | High
 ## Depends on | Branch

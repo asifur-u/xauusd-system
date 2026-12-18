@@ -5,7 +5,7 @@ Config holds UTC and a pause flag. Secrets stay in env.
 ## FR/AC ids
 FR-M28-08, RULE-13, RULE-22
 ## Doc anchors
-tasks/PLAN-15D.md
+tasks/archive/PLAN-15D.md
 ## Owner | Model tier | Risk tier
 devops-dev | T2 | High
 ## Depends on | Branch

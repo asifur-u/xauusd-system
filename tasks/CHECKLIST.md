@@ -1,36 +1,39 @@
 # Working checklist
 
-Matched to the full XAUUSD requirement on 17 Dec 2026. Manual trading only. No broker order.
-
-`[x]` code is on main. `[~]` a thin slice exists. `[ ]` not started. A row stays open until you confirm a merged PR and green CI.
+Matched to the full XAUUSD requirement. Gate plan: `tasks/PLAN-FULL.md`. Manual trading only. No broker order.
+Universe: ADR-0012. `[x]` only after you confirm merged PR and green CI. `[~]` code is on `origin/main`, still `review`. `[ ]` not started.
 
 ## Phase 1 — data
 
 - [x] Postgres and Redis on the Linux VPS, localhost only
-- [x] Schema tables through migration `20261217_0008`
+- [~] Schema files through `20261218_0011` (VPS migrate 0009–0011 waits on you)
 - [x] Price status: LIVE, DELAYED, STALE, MISSING, VERIFIED
 - [~] MT5 candles M5 through W1, read-only, on the Windows PC
 - [ ] Windows VPS collector
-- [ ] FRED: 2Y, 10Y, real yield, TIPS, breakeven
-- [ ] BLS: CPI, NFP, claims, JOLTS
-- [ ] BEA: PCE, GDP
-- [ ] Fed documents and tone, no hardcoded chair name
-- [ ] CFTC COT, weekly, not live order flow
-- [ ] Gold futures: price, volume, open interest, EXACT or APPROXIMATE
-- [ ] DXY and the currency pairs
-- [ ] Economic calendar, 24h / 48h / 7d
-- [ ] News headlines, URL, hash, dedupe. No full article body until a licence check
-- [ ] Missing source stays DATA UNAVAILABLE. No invented number
-- [ ] `raw.payloads`, roles, seed, COMMENT ON
+- [~] FRED: 2Y, 10Y, real yield, TIPS, breakeven (T-042/T-043 unused numbers; work on main)
+- [~] BLS: CPI, NFP, claims, JOLTS
+- [~] BEA: PCE, GDP
+- [~] Fed documents and tone, no hardcoded chair name
+- [~] CFTC COT, weekly, not live order flow
+- [ ] Gold futures: skipped (T-050)
+- [~] DXY feed. Currency pairs not started
+- [ ] Economic calendar, 24h / 48h / 7d (T-072 BLOCKED: SPEC)
+- [ ] News headlines, URL, hash, dedupe (T-073 BLOCKED: SPEC + licence)
+- [~] Missing source stays DATA UNAVAILABLE on implemented feeds
+- [~] `raw.payloads`, roles, seed, COMMENT ON (schema on main)
+- [ ] XAGUSD on MT5 (T-068)
+- [ ] History Parquet (T-065)
+- [ ] Crypto candles BTC/ETH (T-069)
+- [ ] GRAM DEX (T-070 BLOCKED: OWNER)
 
 ## Phase 2 — analysis
 
 - [~] Swing: 5-bar fractal. ATR: Wilder 14
-- [ ] Weekly through M5 bias, each timeframe separate
-- [ ] BOS, CHoCH, supply, demand, FVG, PDH, PDL, PWH, PWL
+- [~] HTF vote Weekly/Daily/H4 only. Not every TF M5–W1
+- [ ] BOS, CHoCH, FVG, PDH, PDL, PWH, PWL (T-071 BLOCKED: SPEC)
 - [ ] Fundamental bias: STRONG BULLISH through STRONG BEARISH
 - [ ] Macro regime. History is not a future promise
-- [ ] Dollar, yields, real yield. Correlation alone is not a signal
+- [ ] Dollar, yields, real yield as analysis (feeds exist; not a signal)
 - [ ] News: 12 questions, impact CRITICAL through LOW
 - [ ] Actual vs forecast, revision, known_at
 - [ ] Ten lenses. No invented entry rule in a trader's name
@@ -46,40 +49,42 @@ Matched to the full XAUUSD requirement on 17 Dec 2026. Manual trading only. No b
 - [x] Critical fail or stale data is BLOCKED / NO TRADE
 - [x] Lot from per-1000, 0.5% trade, 1% day. No equity in an AI prompt
 - [~] SL and TP fields exist. Live report decision stays NO TRADE
-- [ ] Entry zone, confirmation, invalidation, expiry filled from rules
-- [ ] BUY or SELL only when the named checks pass. No forced signal
+- [ ] Entry zone, confirmation, invalidation, expiry (T-066 BLOCKED: OWNER)
+- [ ] BUY or SELL only after that asset backtest PASSED (Stage 2)
 - [ ] 95 and above stays rare. No padded score
+- [ ] Per-asset lot config (T-067)
 
 ## Phase 4 — proof
 
-- [ ] Backtest with known_at. No look-ahead
+- [ ] Backtest engine tests then engine (T-063, T-064)
 - [ ] Spread, slippage, commission in the test
-- [ ] Out-of-sample set, separate from the tune set
+- [ ] Out-of-sample 60/20/20 and walk-forward
 - [ ] Category stats. Under 100 samples: INSUFFICIENT
-- [ ] Paper, 12 weeks. Took and skipped recorded by you
+- [ ] SMOKE TEST 7 days (T-078). Not paper
+- [ ] Paper, 12 weeks (T-079). Took and skipped recorded by you
 - [ ] Gate 5. Real size is a later decision
 
 ## Phase 5 — automation
 
 - [~] Hourly report text, sections A–J, one send per UTC hour
 - [~] Telegram whitelist and dedupe
-- [ ] Scheduler on the clock, minute 00–60, no manual restart
-- [ ] Instant alert: CPI, NFP, PCE, FOMC, speech, structure break
-- [ ] Cancellation alert when a signal dies
-- [ ] Pause and kill switch tested
-- [ ] Four models only when at least 3 keys exist. Otherwise DATA UNAVAILABLE
-- [ ] No second model call on replay. Read the stored answer
+- [~] Celery Beat UTC minute 0 (48h dry run still yours)
+- [ ] Instant alert (T-074 BLOCKED: SPEC)
+- [ ] Cancellation alert (T-075 BLOCKED: SPEC)
+- [~] Pause and missing-feed tests (T-018). DST/restore (T-077)
+- [~] Four-model key gate. Vote rule unnamed
+- [~] Claim hash and reveal-together (ADR-0009). Vote formula still yours
 
 ## Phase 6 — desk
 
 - [~] Static desk at port 8090. It does not read the database
-- [ ] Live price, DXY, yields, calendar, COT, score, history, health
+- [ ] Live price, DXY, yields, calendar, COT, score, history, health (T-076 BLOCKED: SPEC)
 - [ ] Source and last-updated time on every feed
 
 ## Phase 7 — failure tests
 
 - [~] Stale price, pause, duplicate send, missing feed
-- [ ] API down, bad news, DST, delivery fail, restore drill
+- [ ] API down, bad news, DST, delivery fail, restore drill (T-077)
 
 ## Acceptance, 24 items
 
@@ -95,3 +100,7 @@ Matched to the full XAUUSD requirement on 17 Dec 2026. Manual trading only. No b
 - [~] 22 Bad data blocks a green signal
 - [x] 23 Score and win probability stay separate
 - [x] 24 No live order
+
+## Spec gap
+
+`docs/requirements.md` and `docs/plan.md` are not in the repo (T-062 BLOCKED: OWNER). `docs/strategy-v1.md` section 6 CHOSEN is blank.

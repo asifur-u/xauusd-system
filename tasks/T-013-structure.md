@@ -5,7 +5,7 @@ The same candle input returns the same labels.
 ## FR/AC ids
 FR-M12-03, FR-M12-07, FR-M12-08
 ## Doc anchors
-requirements M12; tasks/PLAN-15D.md days 6-7
+requirements M12; tasks/archive/PLAN-15D.md days 6-7
 ## Owner | Model tier | Risk tier
 signal-dev | T2 | High
 ## Depends on | Branch

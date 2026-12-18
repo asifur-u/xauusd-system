@@ -5,7 +5,7 @@ Green is allowed only for LIVE or VERIFIED.
 ## FR/AC ids
 AC-02, RULE-03
 ## Doc anchors
-requirements 6.3; tasks/PLAN-15D.md days 3-4
+requirements 6.3; tasks/archive/PLAN-15D.md days 3-4
 ## Owner | Model tier | Risk tier
 data-dev | T2 | Medium
 ## Depends on | Branch

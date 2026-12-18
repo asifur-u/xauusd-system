@@ -5,7 +5,7 @@ One dedupe key is one send. This task does not send.
 ## FR/AC ids
 FR-M23-01, FR-M22-02, AC-26, RULE-14
 ## Doc anchors
-requirements 15.2; tasks/PLAN-15D.md day 5
+requirements 15.2; tasks/archive/PLAN-15D.md day 5
 ## Owner | Model tier | Risk tier
 delivery-dev | T3 | Medium
 ## Depends on | Branch
