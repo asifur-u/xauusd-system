@@ -10,6 +10,7 @@ from decimal import Decimal
 from celery import Celery
 from celery.schedules import crontab
 
+from xauusd.delivery.compose import compose_sections  # type: ignore[import-untyped]
 from xauusd.delivery.report import (  # type: ignore[import-untyped]
     _dxy_bid,
     _price_status,
@@ -46,6 +47,7 @@ def fire_hourly(
     dxy: Decimal | None = None,
 ) -> bool:
     """Call the existing hourly run. A closed flag or a missing token does not send."""
+    compose_sections(now)
     token, chat_id, whitelist = telegram_from_env(env)
     _text, sent = run_once(
         now,
