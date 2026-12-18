@@ -18,6 +18,7 @@
       <nav class="tabs" aria-label="Desk">
         <button type="button" data-tab="now" class="on">Now</button>
         <button type="button" data-tab="report">Report</button>
+        <button type="button" data-tab="control">Control</button>
         <button type="button" data-tab="signals">Signals</button>
         <button type="button" data-tab="journal">Journal</button>
         <button type="button" data-tab="proof">Proof</button>
@@ -135,6 +136,44 @@
       </section>
     </main>
 
+    <section id="control" class="page" hidden>
+      <section class="card">
+        <p class="kicker">Decision</p>
+        <h1>NO TRADE</h1>
+        <p class="lede">Stage 1. BUY/SELL waits for that asset’s backtest PASSED.</p>
+      </section>
+      <section class="card">
+        <p class="kicker">Why steps</p>
+        <ol class="why-steps">
+          <li>Code keeps score, lot, and levels.</li>
+          <li>Analyst stance is opinion only.</li>
+          <li>Chief may veto or downgrade, never create or upgrade.</li>
+          <li>Missing reports stay DATA UNAVAILABLE.</li>
+        </ol>
+      </section>
+      <section class="card">
+        <p class="kicker">Analyst reports</p>
+        <ul class="analyst-grid">
+          <li><b>ChatGPT</b> DATA UNAVAILABLE</li>
+          <li><b>Gemini</b> DATA UNAVAILABLE</li>
+          <li><b>Claude</b> DATA UNAVAILABLE</li>
+          <li><b>DeepSeek</b> DATA UNAVAILABLE</li>
+          <li><b>Code</b> DATA UNAVAILABLE</li>
+        </ul>
+      </section>
+      <section class="card">
+        <p class="kicker">Chief</p>
+        <p>DATA UNAVAILABLE. Model id is set in config, not on this page. Veto or downgrade only.</p>
+      </section>
+      <section class="card">
+        <p class="kicker">Mismatch log</p>
+        <p>DISAGREES WITH RULE rows appear here. None yet. DATA UNAVAILABLE.</p>
+      </section>
+      <section class="card">
+        <p class="kicker">Integrity</p>
+        <p>No keys on this page. Hash then reveal together. EXTERNAL UNVERIFIED cannot change score or gate.</p>
+      </section>
+    </section>
     <section id="report" class="page" hidden>
       <h1>Hourly report A–J</h1>
       <p class="lede">Same sections as Telegram. Empty = DATA UNAVAILABLE.</p>
