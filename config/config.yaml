@@ -50,4 +50,6 @@ assets:
     lot_step: ""
     min_lot: ""
     quantity: ""
+gram:
+  contract: ""
 
