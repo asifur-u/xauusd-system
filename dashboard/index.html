@@ -3,50 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100e0c">
-  <title>XAUUSD Desk</title>
+  <meta name="theme-color" content="#0b0f18">
+  <title>XAUUSD Intel</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,520&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app">
-    <aside class="spine" aria-hidden="true"><span>Manual only</span></aside>
+  <div class="shell">
     <header class="top">
       <div class="brand">
-        <span class="au">Au</span>
-        <div>
-          <p class="name">XAUUSD Desk</p>
-          <p class="sub">You place the trade. This desk never sends an order.</p>
-        </div>
+        <span class="mark" aria-hidden="true"></span>
+        <strong>XAUUSD Intel</strong>
       </div>
-      <nav class="views" aria-label="Desk">
-        <button type="button" data-view="overview" class="on">Overview</button>
-        <button type="button" data-view="signal">Signal</button>
-        <button type="button" data-view="score">Score</button>
-        <button type="button" data-view="risk">Risk</button>
-        <button type="button" data-view="health">Health</button>
+      <nav class="tabs" aria-label="Desk">
+        <button type="button" data-tab="now" class="on">Now</button>
+        <button type="button" data-tab="report">Report</button>
+        <button type="button" data-tab="signals">Signals</button>
+        <button type="button" data-tab="journal">Journal</button>
+        <button type="button" data-tab="proof">Proof</button>
       </nav>
-      <div class="clocks">
-        <time id="dhaka"></time>
-        <time id="utc"></time>
+      <div class="pills">
+        <span id="feed-count">0 of 8 feeds live</span>
+        <span class="manual">MANUAL TRADING ONLY</span>
       </div>
     </header>
-    <main id="stage"></main>
-    <aside class="rail">
-      <p class="rail-kicker">State</p>
-      <div class="states" role="group" aria-label="Illustration state">
-        <button type="button" data-state="example" class="on">Example</button>
-        <button type="button" data-state="none">No trade</button>
-        <button type="button" data-state="blocked">Blocked</button>
-        <button type="button" data-state="paused">Paused</button>
-      </div>
-      <p class="rail-kicker">Brief</p>
-      <ol class="toc" id="toc"></ol>
-      <p class="prob">Historical win probability<br><strong>NOT VALIDATED</strong></p>
-    </aside>
+
+    <main id="now" class="page on">
+      <section class="verdict card">
+        <p class="kicker">CURRENT VERDICT <span>Updated <time id="utc-hour"></time> UTC, every hour</span></p>
+        <div class="verdict-row">
+          <div>
+            <h1>NO TRADE</h1>
+            <p class="lede">Stage 1 analysis. BUY/SELL waits for that asset’s backtest PASSED. Empty fields are DATA UNAVAILABLE.</p>
+            <div class="chips">
+              <span>Leaning <b>DATA UNAVAILABLE</b></span>
+              <span>Category <b>NO TRADE</b></span>
+              <span>Win rate <b>NOT VALIDATED</b></span>
+            </div>
+          </div>
+          <div class="ring" aria-label="Quality score">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg>
+            <div><strong>—</strong><small>QUALITY SCORE</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="price card">
+        <p class="kicker">XAUUSD LIVE <span>source time on every feed</span></p>
+        <p class="big">DATA UNAVAILABLE</p>
+        <p class="muted">No fabricated quote. Missing tick stays DATA UNAVAILABLE.</p>
+        <dl class="meta">
+          <div><dt>Next resistance</dt><dd>DATA UNAVAILABLE</dd></div>
+          <div><dt>Next support</dt><dd>DATA UNAVAILABLE</dd></div>
+          <div><dt>Spread</dt><dd>DATA UNAVAILABLE</dd></div>
+        </dl>
+      </section>
+
+      <section class="checks card">
+        <p class="kicker">11 safety checks <span>A trade needs all of them green</span></p>
+        <ul class="check-grid">
+          <li data-st="wait">Weekly, daily and H4 agree <small>Waiting</small></li>
+          <li data-st="na">Macro bias agrees <small>DATA UNAVAILABLE</small></li>
+          <li data-st="na">Room to the next key level <small>DATA UNAVAILABLE</small></li>
+          <li data-st="wait">Structure break confirmed <small>Waiting</small></li>
+          <li data-st="wait">M15 entry confirmation <small>Waiting</small></li>
+          <li data-st="wait">Volatility is normal <small>Waiting</small></li>
+          <li data-st="na">Spread is low <small>DATA UNAVAILABLE</small></li>
+          <li data-st="na">No big news in the window <small>DATA UNAVAILABLE</small></li>
+          <li data-st="na">Price data is fresh <small>DATA UNAVAILABLE</small></li>
+          <li data-st="wait">Risk and reward at least 2:1 <small>Waiting for entry</small></li>
+          <li data-st="na">Daily risk limit not hit <small>DATA UNAVAILABLE</small></li>
+        </ul>
+      </section>
+
+      <section class="health card">
+        <p class="kicker">Data health <span>Fresh or it is not used</span></p>
+        <ul class="feeds">
+          <li>MT5 prices <b>DATA UNAVAILABLE</b></li>
+          <li>Economic calendar <b>DATA UNAVAILABLE</b></li>
+          <li>Yields and dollar index <b>DATA UNAVAILABLE</b></li>
+          <li>News headlines <b>DATA UNAVAILABLE</b></li>
+          <li>COT positions <b>DATA UNAVAILABLE</b></li>
+          <li>AI second opinion <b>DATA UNAVAILABLE</b></li>
+        </ul>
+        <p class="note">Missing data shows as DATA UNAVAILABLE. It is never guessed.</p>
+      </section>
+
+      <section class="aj card" id="aj">
+        <p class="kicker">This hour’s report, A to J</p>
+        <div class="aj-grid">
+          <button type="button" data-aj="A"><span>A</span> Macro<small>DATA UNAVAILABLE</small></button>
+          <button type="button" data-aj="B"><span>B</span> Fundamental<small>DATA UNAVAILABLE</small></button>
+          <button type="button" data-aj="C"><span>C</span> News<small>DATA UNAVAILABLE</small></button>
+          <button type="button" data-aj="D"><span>D</span> Institutional<small>DATA UNAVAILABLE</small></button>
+          <button type="button" data-aj="E"><span>E</span> Technical<small>DATA UNAVAILABLE</small></button>
+          <button type="button" data-aj="F"><span>F</span> Scores<small>DATA UNAVAILABLE</small></button>
+          <button type="button" data-aj="G"><span>G</span> Position and risk<small>DATA UNAVAILABLE</small></button>
+          <button type="button" data-aj="H"><span>H</span> Model views<small>DATA UNAVAILABLE</small></button>
+          <button type="button" data-aj="I"><span>I</span> Philosophy checks<small>DATA UNAVAILABLE</small></button>
+          <button type="button" data-aj="J"><span>J</span> Next update<small id="next-hour"></small></button>
+        </div>
+        <p id="aj-body" class="aj-body">Tap a section. Empty text is DATA UNAVAILABLE.</p>
+      </section>
+
+      <section class="risk card">
+        <p class="kicker">Risk guard</p>
+        <p>Risk per trade <b>0.5% max</b></p>
+        <p>Daily loss limit <b>1.0% max</b></p>
+        <p>Used today <b>DATA UNAVAILABLE</b></p>
+        <p class="ok">Risk lock: DATA UNAVAILABLE. No equity in any AI prompt.</p>
+      </section>
+
+      <section class="plan card">
+        <p class="kicker">Trade plan</p>
+        <p>No plan issued. Entry, stop and targets appear only when the verdict is BUY or SELL after that asset’s backtest PASSED. You place the order yourself in MT5.</p>
+        <dl class="meta">
+          <div><dt>Entry</dt><dd>DATA UNAVAILABLE</dd></div>
+          <div><dt>Stop</dt><dd>DATA UNAVAILABLE</dd></div>
+          <div><dt>Lot</dt><dd>DATA UNAVAILABLE</dd></div>
+        </dl>
+      </section>
+
+      <section class="phone card">
+        <p class="kicker">Why, in plain words</p>
+        <ul class="why">
+          <li data-st="na">Feeds that are missing stay DATA UNAVAILABLE.</li>
+          <li data-st="na">Score is setup quality, not a chance of winning.</li>
+          <li data-st="wait">CHOSEN C is frozen; live BUY/SELL waits on PASSED.</li>
+        </ul>
+        <a class="cta" href="#aj">Open full report A to J</a>
+      </section>
+    </main>
+
+    <section id="report" class="page" hidden>
+      <h1>Hourly report A–J</h1>
+      <p class="lede">Same sections as Telegram. Empty = DATA UNAVAILABLE.</p>
+      <ol class="letters">
+        <li><b>A Macro</b> DATA UNAVAILABLE</li>
+        <li><b>B Fundamental</b> DATA UNAVAILABLE</li>
+        <li><b>C News</b> DATA UNAVAILABLE</li>
+        <li><b>D Institutional</b> DATA UNAVAILABLE</li>
+        <li><b>E Technical</b> DATA UNAVAILABLE</li>
+        <li><b>F Scores</b> DATA UNAVAILABLE · win probability NOT VALIDATED</li>
+        <li><b>G Position and risk</b> 0.5% trade / 1% day. Lot DATA UNAVAILABLE</li>
+        <li><b>H Model views</b> DATA UNAVAILABLE</li>
+        <li><b>I Philosophy checks</b> MANUAL TRADING ONLY. No broker order.</li>
+        <li><b>J Next update</b> Next UTC hour on the clock.</li>
+      </ol>
+    </section>
+    <section id="signals" class="page" hidden>
+      <h1>Signals</h1>
+      <p>NO TRADE. History tables exist in the database. This desk does not place, modify, or close an order.</p>
+    </section>
+    <section id="journal" class="page" hidden>
+      <h1>Journal</h1>
+      <p>Took or skipped is recorded by you in paper. 12-week paper: day 0 of 84.</p>
+    </section>
+    <section id="proof" class="page" hidden>
+      <h1>Proof</h1>
+      <p>Backtest gate in docs/strategy-v1.md section 5. Historical win probability stays NOT VALIDATED until paper is in.</p>
+    </section>
+
+    <footer>
+      The score ranks setup quality. It is not a chance of winning.
+      This desk never sends an order. Concept layout; live numbers wait on feeds.
+    </footer>
   </div>
   <script src="app.js"></script>
 </body>
