@@ -21,3 +21,33 @@ schedule:
 market:
   dxy_symbol: DXY
   silver_symbol: XAGUSD
+assets:
+  XAUUSD:
+    contract_size: ""
+    tick_value: ""
+    tick_size: ""
+    lot_step: ""
+    min_lot: ""
+    quantity: ""
+  XAGUSD:
+    contract_size: ""
+    tick_value: ""
+    tick_size: ""
+    lot_step: ""
+    min_lot: ""
+    quantity: ""
+  BTCUSDT:
+    contract_size: ""
+    tick_value: ""
+    tick_size: ""
+    lot_step: ""
+    min_lot: ""
+    quantity: ""
+  ETHUSDT:
+    contract_size: ""
+    tick_value: ""
+    tick_size: ""
+    lot_step: ""
+    min_lot: ""
+    quantity: ""
+
