@@ -66,7 +66,18 @@ h1 { margin: 0 0 8px; font-size: 40px; letter-spacing: .04em; }
 .aj-body { min-height: 2.5em; }
 .cta { display: block; text-align: center; background: var(--gold); color: #1a1406; font-weight: 700; border-radius: 12px; padding: 12px; text-decoration: none; margin-top: 12px; }
 .letters { padding-left: 18px; }
-#control.on { display: grid; gap: 12px; }
+#control.on, #plan.on { display: grid; gap: 12px; }
+.plan-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.plan-rows li { background: #0e1420; border-radius: 12px; padding: 10px 12px 10px 36px; position: relative; display: flex; justify-content: space-between; gap: 8px; }
+.plan-rows li::before {
+  content: ""; position: absolute; left: 12px; top: 14px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--na);
+}
+.plan-rows [data-st="review"]::before { background: var(--ok); }
+.plan-rows [data-st="assigned"]::before { background: var(--wait); }
+.plan-rows [data-st="blocked"]::before { background: var(--bad); }
+.plan-rows [data-st="skipped"]::before { background: var(--na); }
+.plan-rows small { color: var(--muted); }
 .why-steps { margin: 0; padding-left: 18px; color: var(--muted); }
 .analyst-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .analyst-grid li { background: #0e1420; border-radius: 12px; padding: 10px 12px; }
