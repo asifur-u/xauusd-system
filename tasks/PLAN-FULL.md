@@ -36,6 +36,16 @@ Universe: ADR-0012. Live v1 = XAUUSD and XAGUSD. Watchlist is research-only. Spe
 
 CHOSEN rule, entry/SL/TP/invalidation/expiry, then backtest PASSED for that asset. Then BUY/SELL may appear. Then paper.
 
+## Sprint 0–6 cut (dates skipped)
+
+Owner 19 Dec 2026: finish Sprint 0–6 **code** fail-closed. Not live BUY/SELL. Not Gate 1–3 pass (7-day live, 48h dry run, 20 lot checks stay yours).
+
+Already on `main` (review): Sprint 0–2 collectors, score, 11 checks, lot, Beat, CHOSEN C, four-model JSON, hourly A–J, instant/cancel, calendar/news/GRAM stubs, blank ticks.
+
+In flight: T-086 dollar/yield, T-087 cost cap (PRs). Next: T-088 COT%, T-090 surprise, then T-091–T-101 as `tasks/BOARD.md` batches M–R.
+
+Still owner: session UTC clocks (T-089), losing-streak percent (T-096), news licence fetch, GRAM address, ticks, 50–100 eval labels. T-030/T-031 stay assigned. T-050 skipped. T-079 Stage 2. Sprint 7–8 after this cut.
+
 ## Blocked until the owner acts
 
-CHOSEN (strategy-v1 section 6), GRAM contract, news licence, 4-model vote rule, CME (T-050 skipped), export of requirements.md and plan.md, VPS migrate `0009`–`0011`, confirm CI green.
+Session clocks, streak %, ticks, GRAM address, news licence fetch, 50-headline labels, VPS migrate `0009`–`0012`, confirm CI green. Vote rule is D-VOTE (3 of 4) — High review, not invented. CME (T-050 skipped).
