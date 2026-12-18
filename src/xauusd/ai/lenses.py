@@ -15,7 +15,7 @@ class Lens:
 
 _LENSES: tuple[Lens, ...] = (
     Lens("George Soros", ("What policy is in force?", "Where do print and expectations differ?")),
-    Lens("Stanley Druckenmiller", ("What is the macro theme?", "Do fundamentals and structure agree")),
+    Lens("Stanley Druckenmiller", ("What is the macro theme?", "Do fundamentals agree")),
     Lens("Bill Lipschutz", ("What is the rate differential?", "Is size inside the risk cap?")),
     Lens("Bruce Kovner", ("What is the thesis?", "Is leverage capped?")),
     Lens("Andrew Krieger", ("How is the currency valued?", "What did policy just change?")),
