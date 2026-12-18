@@ -328,7 +328,7 @@ def test_missing_silver_tick_is_none() -> None:
 
 def test_blank_silver_symbol_is_unavailable(tmp_path: Path) -> None:
     path = tmp_path / "config.yaml"
-    path.write_text("market:\n  silver_symbol: \"\"\n", encoding="utf-8")
+    path.write_text('market:\n  silver_symbol: ""\n', encoding="utf-8")
     with pytest.raises(LookupError, match=DATA_UNAVAILABLE):
         silver_symbol(path)
 
