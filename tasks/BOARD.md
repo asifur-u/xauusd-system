@@ -4,7 +4,7 @@ Updated 19 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. Owner skipped calendar dat
 
 ## Today (PM)
 
-Cut: **Sprint 0–6 fail-closed code**. Stage 1 `NO TRADE`. Max 2 agents, own worktree, different packages. Open PRs: [#74](https://github.com/asifur-u/xauusd-system/pull/74) T-086, [#75](https://github.com/asifur-u/xauusd-system/pull/75) T-087. Merge those, then batch M. T-030 and T-031 stay assigned. T-050 skipped. T-079 Stage 2.
+Cut: **Sprint 0–6 fail-closed code**. Stage 1 `NO TRADE`. Max 2, different packages. **Now:** T-094 data-dev (FX pairs) and T-098 ai-dev (3-of-4 consensus). #77 is on main (review). Next after that pair: T-099, then T-100 (same delivery package, not together), then T-101. T-089 and T-096 stay blocked. T-030 and T-031 stay assigned. T-050 skipped. T-079 Stage 2.
 
 ## Sprint coverage (dates skipped)
 
@@ -13,10 +13,10 @@ Cut: **Sprint 0–6 fail-closed code**. Stage 1 `NO TRADE`. Max 2 agents, own wo
 | 0 kickoff | 90% | review | ticks, legal, 50-headline labels (owner) |
 | 1 data foundation | 85% | review | Windows VPS collector; live news RSS |
 | 2 data + Gate 1 | 65% | review | FX pairs T-094; news class needs licence; Gate 1 7-day live is yours |
-| 3 analysis | 25% | in flight | T-086 open; T-088 COT%; T-089 session; T-090 actual vs forecast; T-091 bias/regime; T-092 quant; FVG/S/D still unnamed (T-071 fail-closed) |
-| 4 signal core | 70% | review | T-087 cap open; T-095 volume approx; T-096 losing-streak % |
-| 5 validation | 55% | review | T-097 10 lenses; T-098 3-of-4 consensus; 50–100 eval (you label) |
-| 6 Telegram Gate 3 | 50% | review | T-099 /took /skipped; T-100 BN+EN; T-101 performance engine; 48h dry run is yours |
+| 3 analysis | 70% | review | T-089 session clocks (owner). FVG/S/D unnamed (T-071). |
+| 4 signal core | 80% | review | T-096 losing-streak % (owner) |
+| 5 validation | 70% | assigned | T-098 3-of-4 now. 50–100 eval labels are yours |
+| 6 Telegram Gate 3 | 50% | queued | T-099 then T-100, then T-101. 48h dry run is yours |
 | 7 dashboard | 25% | after S6 | Streamlit / live DB desk |
 | 8 harden + paper | 40% / 0% | after S6 | Gate 4; T-079 |
 
@@ -50,21 +50,21 @@ v1 code on main ~40%. No gate passed.
 | T-083 | Scorecard tables | ADR-0013 | db-dev | T1 | High | T-051 | main | review | F |
 | T-084 | Control Room page | AC-18 | delivery-dev | T3 | Medium | T-076 | main | review | H |
 | T-085 | Desk Plan tab | AC-18 | delivery-dev | T3 | Medium | T-084 | main | review | I |
-| T-086 | Dollar/yield last-vs-prior | §10 | signal-dev | T2 | Medium | T-058 | feat/T-086-dollar-yield | assigned | L |
-| T-087 | AI daily cost cap | Sprint3 | ai-dev | T1 | High | T-040 | feat/T-087-cost-guard | assigned | L |
-| T-088 | COT net + 3y/5y percentile | §11 | data-dev | T2 | Medium | T-049 | feat/T-088-cot-percentile | assigned | M |
+| T-086 | Dollar/yield last-vs-prior | §10 | signal-dev | T2 | Medium | T-058 | main | review | L |
+| T-087 | AI daily cost cap | Sprint3 | ai-dev | T1 | High | T-040 | main | review | L |
+| T-088 | COT net + 3y/5y percentile | §11 | data-dev | T2 | Medium | T-049 | main | review | M |
 | T-089 | Session Asia/London/NY | §16 | signal-dev | T2 | Medium | T-062 | feat/T-089-sessions | blocked | OWNER |
-| T-090 | Actual vs forecast + revision | §8 | data-dev | T2 | Medium | T-047 | feat/T-090-surprise | assigned | M |
-| T-091 | Fundamental bias + macro regime | §7 §9 | ai-dev | T1 | High | T-080 | feat/T-091-bias-regime | assigned | N |
-| T-092 | Quant HV / return dist | §15 | signal-dev | T2 | Medium | T-064 | feat/T-092-quant | assigned | N |
-| T-094 | FX pairs EURUSD… from MT5 | §4G | data-dev | T2 | Medium | T-058 | feat/T-094-fx-pairs | assigned | O |
-| T-095 | MT5 volume approximate | Sprint4 | data-dev | T2 | Medium | T-021 | feat/T-095-volume-approx | assigned | O |
+| T-090 | Actual vs forecast + revision | §8 | data-dev | T2 | Medium | T-047 | main | review | M |
+| T-091 | Fundamental bias + macro regime | §7 §9 | ai-dev | T1 | High | T-080 | main | review | N |
+| T-092 | Quant HV / return dist | §15 | signal-dev | T2 | Medium | T-064 | main | review | N |
+| T-094 | FX pairs EURUSD… from MT5 | §4G | data-dev | T2 | Medium | T-058 | feat/T-094-fx-pairs | assigned | NOW |
+| T-095 | MT5 volume approximate | Sprint4 | data-dev | T2 | Medium | T-021 | main | review | O |
 | T-096 | Losing-streak risk cut | Sprint4 | risk-dev | T1 | High | T-015 | feat/T-096-streak | blocked | OWNER |
-| T-097 | 10 trader lenses checklist | §2 | ai-dev | T1 | High | T-080 | feat/T-097-lenses | assigned | P |
-| T-098 | Consensus 3 of 4 logged | Sprint5 | ai-dev | T1 | High | T-080 | feat/T-098-consensus | assigned | P |
-| T-099 | Journal /took /skipped | Sprint6 | delivery-dev | T3 | Medium | T-012 | feat/T-099-journal | assigned | Q |
-| T-100 | Hourly report BN + EN | Sprint6 | delivery-dev | T3 | Medium | T-017 | feat/T-100-bn-en | assigned | Q |
-| T-101 | Performance engine INSUFFICIENT | §28 | signal-dev | T2 | High | T-064 | feat/T-101-performance | assigned | R |
+| T-097 | 10 trader lenses checklist | §2 | ai-dev | T1 | High | T-080 | main | review | P |
+| T-098 | Consensus 3 of 4 logged | Sprint5 | ai-dev | T1 | High | T-080 | feat/T-098-consensus | assigned | NOW |
+| T-099 | Journal /took /skipped | Sprint6 | delivery-dev | T3 | Medium | T-012 | feat/T-099-journal | assigned | NEXT |
+| T-100 | Hourly report BN + EN | Sprint6 | delivery-dev | T3 | Medium | T-017 | feat/T-100-bn-en | assigned | NEXT |
+| T-101 | Performance engine INSUFFICIENT | §28 | signal-dev | T2 | High | T-064 | feat/T-101-performance | assigned | NEXT |
 
 Older rows T-000–T-061, T-063–T-065 on `main` stay `review` (CI unconfirmed). Not repeated here.
 
@@ -99,22 +99,17 @@ High-tier: you review line by line. Reviewer is a different model. Do not mark `
 
 | Batch | Tasks | Notes |
 | --- | --- | --- |
-| L | T-086, T-087 | Open #74 #75. Merge first. |
-| M | T-088, T-090 | COT percentile + actual vs forecast. data-dev vs analysis files. |
-| N | T-091, T-092 | bias/regime (ai) + quant (signals). Both High-ish; T-091 High. |
-| O | T-094, T-095 | FX pairs + volume approx. Both data: **not parallel**. After M. |
-| P | T-097, T-098 | lenses + consensus. Both ai: **not parallel**. |
-| Q | T-099, T-100 | journal + BN/EN. Both delivery: **not parallel**. |
-| R | T-101 | performance engine. High. |
+| L–P done | T-086–T-092, T-095, T-097 | On main via #74 #75 #77. Still review until CI green. |
+| NOW | T-094, T-098 | data vs ai. Different packages. |
+| NEXT | T-099 then T-100 | Both delivery. One after the other. |
+| R | T-101 | After NEXT. High. |
 | Wait | T-089, T-096, T-079 | session clocks, streak %, Stage 2. |
 | Stay | T-030, T-031, T-050 | assigned / skipped as written. |
 
 ## Dispatch
 
-After #74 and #75 merge:
+`@data-dev Do T-094. Branch feat/T-094-fx-pairs from origin/main. Worktree ../wt-T-094. EURUSD, USDJPY, GBPUSD, USDCHF, USDCNH from an injected MT5 read. Missing tick is DATA UNAVAILABLE. USDCNH may be missing. No HTTP to an unnamed vendor. No order. Do not merge.`
 
-`@data-dev Do T-088 COT net and 3y/5y percentile from stored weekly rows. Branch feat/T-088-cot-percentile. Worktree ../wt-T-088. Missing history = DATA UNAVAILABLE. Not live order flow. No order. Do not merge.`
+`@ai-dev Do T-098. Branch feat/T-098-consensus from origin/main. Worktree ../wt-T-098. 3 of 4 same stance (D-VOTE). Opposing stance is reported. Below 3 keyed models is DATA UNAVAILABLE. Code does not emit BUY/SELL. No order. High gate. Do not merge.`
 
-`@data-dev Do T-090 actual vs forecast + revision known_at from BLS/BEA injected fields. Branch feat/T-090-surprise. Worktree ../wt-T-090. Missing print = DATA UNAVAILABLE. No order. Do not merge.`
-
-If those share `src/xauusd/data`, run **one after the other**, not two agents. Swap T-090 to `src/xauusd/analysis` if you split files. Max 2. No two on `main`.
+Max 2. No two on `main`. T-099 starts only after this pair is on main.
