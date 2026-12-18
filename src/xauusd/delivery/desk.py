@@ -6,6 +6,11 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from xauusd.ai.cost_guard import daily_cap_usd  # type: ignore[import-untyped]
+from xauusd.validation.category_stats import category_stats  # type: ignore[import-untyped]
+
+from .feed_health import feed_health
+
 DATA_UNAVAILABLE = "DATA UNAVAILABLE"
 NO_TRADE = "NO TRADE"
 _PLAN = Path("dashboard/plan.json")
@@ -70,6 +75,21 @@ def load_plan(path: Path = _PLAN) -> PlanBoard:
     if decision != NO_TRADE:
         decision = NO_TRADE
     return PlanBoard(status="OK", decision=decision, rows=tuple(rows))
+
+
+def proof_lines() -> tuple[str, ...]:
+    """Sprint 7 proof page. No stored run, so every figure stays empty. No order."""
+    health = feed_health(None)
+    lines = [f"{name}: {status}" for name, status in health.rows]
+    lines.append(f"Live feeds: {health.live_count} of {len(health.rows)}")
+    lines.extend(f"{item.category}: {item.status}" for item in category_stats(None))
+    cap = daily_cap_usd()
+    cap_text = DATA_UNAVAILABLE if cap is None else format(cap, "f")
+    lines.append(f"AI daily cap: {cap_text}")
+    lines.append("Backtest result: DATA UNAVAILABLE")
+    lines.append("Historical win probability: NOT VALIDATED")
+    lines.append(NO_TRADE)
+    return tuple(lines)
 
 
 def control_room() -> ControlRoom:
