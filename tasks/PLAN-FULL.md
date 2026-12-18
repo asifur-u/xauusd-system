@@ -32,6 +32,8 @@ A 7-day forward run is a **SMOKE TEST** only. It never replaces the 12-week pape
 
 Universe: ADR-0012. Live v1 = XAUUSD and XAGUSD. Watchlist is research-only. Spec-dependent tasks wait for `docs/requirements.md` and `docs/plan.md` (T-062).
 
+Analyst panel (ADR-0013): T-080 runner, T-081 Chief, T-082 model vs Rule C, T-083 scorecard, T-084 Control Room. Stance is opinion. Code keeps lot and levels. Vote formula still unnamed.
+
 ## Stage 2 work (per asset)
 
 CHOSEN rule, entry/SL/TP/invalidation/expiry, then backtest PASSED for that asset. Then BUY/SELL may appear. Then paper.

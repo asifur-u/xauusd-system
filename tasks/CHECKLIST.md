@@ -72,7 +72,7 @@ Universe: ADR-0012. `[x]` only after you confirm merged PR and green CI. `[~]` c
 - [ ] Instant alert (T-074 BLOCKED: SPEC)
 - [ ] Cancellation alert (T-075 BLOCKED: SPEC)
 - [~] Pause and missing-feed tests (T-018). DST/restore (T-077)
-- [~] Four-model key gate. Vote rule unnamed
+- [~] Four-model key gate. Vote rule unnamed. T-080–T-084 listed (ADR-0013)
 - [~] Claim hash and reveal-together (ADR-0009). Vote formula still yours
 
 ## Phase 6 — desk

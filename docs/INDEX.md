@@ -19,3 +19,5 @@ PM fills one row per FR or module. Open that heading only.
 | SPEC | tasks/T-062-export-specs.md | Acceptance criteria | Owner export requirements.md and plan.md |
 | AC-20 | tasks/T-063-backtest-engine-tests.md | Acceptance criteria | Backtest tests before engine |
 | CHOSEN-C | docs/strategy-v1.md | 6. Choice | Candidate C frozen 2026-12-19; T-066 |
+| ADR-0013 | docs/adr/0013-analyst-panel.md | Decision | First-four analysts, Chief veto, DISAGREES WITH RULE |
+| T-080 | tasks/T-080-analyst-runner.md | Acceptance criteria | Isolated JSON analysts, hash then reveal |

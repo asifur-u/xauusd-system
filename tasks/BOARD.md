@@ -70,6 +70,11 @@ Updated 18 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. No calendar dates. `done` 
 | T-077 | DST, API-down, restore tests | AC-22 | test-dev | T2 | Medium | T-018 | main | review | D |
 | T-078 | SMOKE TEST 7 days | AC-21 | test-dev | T2 | High | T-064 | main | review | D |
 | T-079 | 12-week paper plan | AC-21 | planner | T1 | High | T-066, T-064 | feat/T-079-paper-12w | blocked | Stage2 |
+| T-080 | Analyst runner (4 models) | ADR-0013 | ai-dev | T1 | High | T-040, T-053, T-055 | feat/T-080-analyst-runner | assigned | F |
+| T-081 | Chief Analyst | ADR-0013 | ai-dev | T1 | High | T-080 | feat/T-081-chief-analyst | todo | G |
+| T-082 | Model vs Rule C | ADR-0007 | signal-dev | T2 | High | T-066, T-080 | feat/T-082-model-vs-rule | todo | G |
+| T-083 | Scorecard tables | ADR-0013 | db-dev | T1 | High | T-051 | feat/T-083-scorecard | todo | F |
+| T-084 | Control Room page | AC-18 | delivery-dev | T3 | Medium | T-076, T-081 | feat/T-084-control-room | todo | H |
 
 ## Unused numbers
 
@@ -99,6 +104,7 @@ Updated 18 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. No calendar dates. `done` 
 | D-SCHEMA | Start the pasted database design? | Yes, tables only. Migration 0002 is the first slice. Text plus CHECK. No collectors, vote procedure, or backtest engine. | 2026-12-17 | Product owner paste |
 | D-DXY | What is the MT5 dollar-index symbol? | `DXY`. Feed only. Not a trade. Missing tick is DATA UNAVAILABLE. | 2026-12-18 | Product owner, ADR-0011 |
 | D-CHOSEN | Which entry rule? | Candidate C (trend pullback). `P:` frozen as in sections 4 and 1. ADX(14) H1 `P: 20`. Date 2026-12-19. Owner asifur-u. PR #55. | 2026-12-19 | Product owner, docs/strategy-v1.md §6 |
+| D-PANEL | Analyst panel? | First four: ChatGPT, Gemini, Claude, DeepSeek. Grok/Mistral/Qwen later. Isolated, hash+reveal, EXTERNAL UNVERIFIED research cannot gate. Chief veto/downgrade only. Model levels are opinion (DISAGREES WITH RULE). Vote weight only by a logged rule. ADR-0013. | 2026-12-19 | Product owner |
 
 ## Human gate
 
@@ -112,13 +118,16 @@ Every **High**-tier task: you review line by line before merge. A reviewer on a 
 | B | T-064, T-068 | After T-063. Engine High = human gate. Silver vs engine files differ. |
 | C | T-067, T-069 | After T-065. T-067 High = human gate. |
 | D | T-077, T-078 | Landed on main (#52, #53). Review until CI confirmed. |
-| E | T-066 | CHOSEN C. High human gate. Second slot empty: T-067/T-069 still OWNER. |
+| E | T-066 | CHOSEN C. High human gate. |
+| F | T-080, T-083 | Analyst runner + scorecard. Different packages. Both High. |
+| G | T-081, T-082 | After T-080 and T-066. |
+| H | T-084 | After T-076 and T-081. |
 | Wait | T-062, T-067, T-069, T-070, T-071–T-076, T-079 | OWNER, SPEC, or Stage 2. |
 
 ## Dispatch
 
 `@signal-dev Do tasks/T-066-chosen-rule.md. Branch feat/T-066-chosen-rule from origin/main. Worktree ../wt-T-066. Model: T1. Read only that task file and docs/strategy-v1.md sections 1, 4, and 6. Implement candidate C only. Do not change P: values. No BUY/SELL. No order. Short report. Do not merge. Human gate: High.`
 
-Second agent: none this batch. T-067 needs contract size and tick value. T-069 needs the public exchange named in an ADR.
+`@ai-dev Do tasks/T-080-analyst-runner.md. Branch feat/T-080-analyst-runner from origin/main. Worktree ../wt-T-080. Model: T1. Read only that task file and the files it names. First four models only. Fake HTTP in tests. No keys in files. No order. Short report. Do not merge. Human gate: High.`
 
-Reviewer (different model than the author) on each PR before you merge.
+Max 2. T-083 waits until one of those lands. Reviewer is a different model. You review every High PR line by line. Do not merge.
