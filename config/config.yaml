@@ -19,3 +19,4 @@ schedule:
   setup_watcher_minutes: 5
 market:
   dxy_symbol: DXY
+  silver_symbol: XAGUSD

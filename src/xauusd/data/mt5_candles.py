@@ -13,8 +13,10 @@ from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FuturesTimeout
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from pathlib import Path
 from typing import Protocol, TypedDict, cast
 
+import yaml
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_none
 
 from .freshness import STALE, xauusd_price_status
@@ -22,6 +24,7 @@ from .freshness import STALE, xauusd_price_status
 DATA_UNAVAILABLE = "DATA UNAVAILABLE"
 STALE_AFTER = timedelta(minutes=15)
 TIMEFRAMES = ("M5", "M15", "M30", "H1", "H4", "D1", "W1")
+_CONFIG = Path("config/config.yaml")
 
 INSERT_CANDLES_SQL = """
 INSERT INTO market.candles (
@@ -139,6 +142,21 @@ class _PriceTerminal(Protocol):
     def symbol_select(self, symbol: str, enable: bool) -> bool: ...
 
     def symbol_info_tick(self, symbol: str) -> object: ...
+
+
+def silver_symbol(config_path: Path | None = None) -> str:
+    """Return market.silver_symbol. Owner locked this name as XAGUSD."""
+    path = _CONFIG if config_path is None else config_path
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise LookupError(DATA_UNAVAILABLE)
+    market = raw.get("market")
+    if not isinstance(market, dict):
+        raise LookupError(DATA_UNAVAILABLE)
+    symbol = market.get("silver_symbol")
+    if not isinstance(symbol, str) or not symbol.strip():
+        raise LookupError(DATA_UNAVAILABLE)
+    return symbol.strip()
 
 
 def terminal_price_status(
