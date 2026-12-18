@@ -9,6 +9,7 @@ risk:
   sl_atr_max: "3.0"
 ai:
   consensus_min: 3
+  daily_cap_usd: ""
   chief_model: CONFIGURE_ME
   providers:
     openai:   {model: "CONFIGURE_ME"}
