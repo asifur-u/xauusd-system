@@ -1,0 +1,30 @@
+{
+  "updated_at": "2026-12-19T00:00:00+00:00",
+  "decision": "NO TRADE",
+  "rows": [
+    {"id": "T-050", "title": "CME gold futures", "status": "skipped"},
+    {"id": "T-030", "title": "Core schema slice", "status": "assigned"},
+    {"id": "T-031", "title": "Report price status", "status": "assigned"},
+    {"id": "T-062", "title": "Export requirements.md and plan.md", "status": "assigned"},
+    {"id": "T-067", "title": "Asset config / lot ticks", "status": "blocked"},
+    {"id": "T-069", "title": "Crypto candles BTC/ETH", "status": "blocked"},
+    {"id": "T-070", "title": "GRAM DEX collector", "status": "blocked"},
+    {"id": "T-071", "title": "BOS CHoCH FVG PDH/PDL/PWH/PWL", "status": "blocked"},
+    {"id": "T-072", "title": "Economic calendar", "status": "blocked"},
+    {"id": "T-073", "title": "News headlines, licence first", "status": "blocked"},
+    {"id": "T-074", "title": "Instant alert", "status": "blocked"},
+    {"id": "T-075", "title": "Cancellation alert", "status": "blocked"},
+    {"id": "T-079", "title": "12-week paper plan", "status": "blocked"},
+    {"id": "T-085", "title": "Desk Plan tab", "status": "assigned"},
+    {"id": "T-066", "title": "CHOSEN rule C", "status": "review"},
+    {"id": "T-076", "title": "Live desk", "status": "review"},
+    {"id": "T-080", "title": "Analyst runner", "status": "review"},
+    {"id": "T-081", "title": "Chief Analyst", "status": "review"},
+    {"id": "T-082", "title": "Model vs Rule C", "status": "review"},
+    {"id": "T-083", "title": "Scorecard tables", "status": "review"},
+    {"id": "T-084", "title": "Control Room page", "status": "review"},
+    {"id": "slice-data", "title": "MT5 FRED BLS BEA Fed COT DXY", "status": "review"},
+    {"id": "slice-signal", "title": "Score, 11 checks, lot, HTF vote", "status": "review"},
+    {"id": "slice-hourly", "title": "Hourly A-J Telegram Beat", "status": "review"}
+  ]
+}
