@@ -4,7 +4,7 @@ Updated 19 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. Owner skipped calendar dat
 
 ## Today (PM)
 
-Cut: **Sprint 0–6 fail-closed code**. Stage 1 `NO TRADE`. Max 2, different packages. **Now:** T-094 data-dev (FX pairs) and T-098 ai-dev (3-of-4 consensus). #77 is on main (review). Next after that pair: T-099, then T-100 (same delivery package, not together), then T-101. T-089 and T-096 stay blocked. T-030 and T-031 stay assigned. T-050 skipped. T-079 Stage 2.
+Cut: **Stage 1 analysis panel**. `NO TRADE`. Human line-by-line on every High. Do not merge. No keys in any file. T-080–T-084 task files now match ADR-0013 (first four; Grok/Mistral/Qwen later). **Now:** T-094 data-dev and T-098 ai-dev (already in flight). **Next delivery:** T-102 lean Home after T-084. T-089/T-096 blocked. T-030/T-031 assigned. T-050 skipped. T-079 Stage 2. Need ≥3 keys in `.env` for runner HTTP; tests stay fake.
 
 ## Sprint coverage (dates skipped)
 
@@ -44,11 +44,11 @@ v1 code on main ~40%. No gate passed.
 | T-077 | DST / API-down / restore | AC-22 | test-dev | T2 | Medium | T-018 | main | review | D |
 | T-078 | SMOKE TEST 7 days | AC-21 | test-dev | T2 | High | T-064 | main | review | D |
 | T-079 | 12-week paper plan | AC-21 | planner | T1 | High | T-066 | feat/T-079-paper-12w | blocked | Stage2 |
-| T-080 | Analyst runner | ADR-0013 | ai-dev | T1 | High | T-040 | main | review | F |
+| T-080 | Analyst runner (first four) | ADR-0013 | ai-dev | T1 | High | T-040, T-051, T-052, T-053, T-055 | main | review | F |
 | T-081 | Chief Analyst | ADR-0013 | ai-dev | T1 | High | T-080 | main | review | G |
-| T-082 | Model vs Rule C | ADR-0007 | signal-dev | T2 | High | T-066 | main | review | G |
+| T-082 | Model vs Rule C | ADR-0007 | signal-dev | T2 | High | T-066, T-080 | main | review | G |
 | T-083 | Scorecard tables | ADR-0013 | db-dev | T1 | High | T-051 | main | review | F |
-| T-084 | Control Room page | AC-18 | delivery-dev | T3 | Medium | T-076 | main | review | H |
+| T-084 | Control Room page | AC-18 | delivery-dev | T3 | Medium | T-076, T-081 | main | review | H |
 | T-085 | Desk Plan tab | AC-18 | delivery-dev | T3 | Medium | T-084 | main | review | I |
 | T-086 | Dollar/yield last-vs-prior | §10 | signal-dev | T2 | Medium | T-058 | main | review | L |
 | T-087 | AI daily cost cap | Sprint3 | ai-dev | T1 | High | T-040 | main | review | L |
@@ -65,6 +65,7 @@ v1 code on main ~40%. No gate passed.
 | T-099 | Journal /took /skipped | Sprint6 | delivery-dev | T3 | Medium | T-012 | feat/T-099-journal | assigned | NEXT |
 | T-100 | Hourly report BN + EN | Sprint6 | delivery-dev | T3 | Medium | T-017 | feat/T-100-bn-en | assigned | NEXT |
 | T-101 | Performance engine INSUFFICIENT | §28 | signal-dev | T2 | High | T-064 | feat/T-101-performance | assigned | NEXT |
+| T-102 | Lean Home desk | AC-18 | delivery-dev | T3 | Medium | T-076, T-084 | feat/T-102-desk-home | assigned | S1 |
 
 Older rows T-000–T-061, T-063–T-065 on `main` stay `review` (CI unconfirmed). Not repeated here.
 
@@ -89,11 +90,12 @@ Older rows T-000–T-061, T-063–T-065 on `main` stay `review` (CI unconfirmed)
 | D-DEC25 | Full spec by 25 Dec? | No. Stretch only. Not live BUY/SELL. | 2026-12-19 | Product owner |
 | D-S6CUT | Finish Sprint 0–6 by next day? | Fail-closed code only. Skip sprint calendar dates. Unnamed session hours and streak % stay blocked. 3-of-4 consensus is the logged vote rule (D-VOTE). No BUY/SELL. | 2026-12-19 | Product owner |
 | D-VOTE | Four-model vote? | 3 of 4 same stance; opposing evidence in the report. Code still does not emit BUY/SELL. High human gate. | 2026-12-19 | Owner plan paste Sprint 5 |
+| D-S1AI | Stage 1 analyst panel? | T-080–T-084 + T-102 Home. First four only. EXTERNAL UNVERIFIED cannot gate. Chief veto/downgrade only. DISAGREES WITH RULE. Keys only in `.env`. Human line-by-line. Do not merge. | 2026-12-19 | Product owner paste |
 | D-DXY | Dollar index symbol? | `DXY`. Feed only. | 2026-12-18 | ADR-0011 |
 
 ## Human gate
 
-High-tier: you review line by line. Reviewer is a different model. Do not mark `done` until CI green. T-050 skipped. T-030 and T-031 stay assigned. No VPS migrate until you ask.
+High-tier: you review line by line. Reviewer is a different model. Do not mark `done` until CI green. T-080, T-081, T-082, T-083 are High. T-084 and T-102 are T3. Do not merge any of them. T-050 skipped. T-030 and T-031 stay assigned. No VPS migrate until you ask.
 
 ## Batches (max 2)
 
@@ -105,6 +107,8 @@ High-tier: you review line by line. Reviewer is a different model. Do not mark `
 | R | T-101 | After NEXT. High. |
 | Wait | T-089, T-096, T-079 | session clocks, streak %, Stage 2. |
 | Stay | T-030, T-031, T-050 | assigned / skipped as written. |
+| S1 | T-102 | Lean Home. After T-084. Delivery only. |
+| F/G/H | T-080–T-084 | On main. Human review. Do not merge. |
 
 ## Dispatch
 
@@ -112,4 +116,6 @@ High-tier: you review line by line. Reviewer is a different model. Do not mark `
 
 `@ai-dev Do T-098. Branch feat/T-098-consensus from origin/main. Worktree ../wt-T-098. 3 of 4 same stance (D-VOTE). Opposing stance is reported. Below 3 keyed models is DATA UNAVAILABLE. Code does not emit BUY/SELL. No order. High gate. Do not merge.`
 
-Max 2. No two on `main`. T-099 starts only after this pair is on main.
+Max 2. No two on `main`. T-099 starts only after this pair is on main. Then T-102 (delivery), not in parallel with T-099/T-100.
+
+`@delivery-dev Do tasks/T-102-desk-home.md. Branch feat/T-102-desk-home from origin/main. Worktree ../wt-T-102. Home: verdict, score, price, next report, risk today, analyst count only. Empty is DATA UNAVAILABLE. No keys. No order. Do not merge.`
