@@ -30,7 +30,7 @@ A 7-day forward run is a **SMOKE TEST** only. It never replaces the 12-week pape
 
 ## Stage 1 work (no BUY/SELL)
 
-Universe: ADR-0012. Live v1 = XAUUSD and XAGUSD. Watchlist is research-only. Spec-dependent tasks wait for `docs/requirements.md` and `docs/plan.md` (T-062). Analyst panel (ADR-0013): T-080 runner, T-081 Chief, T-082 model vs Rule C, T-083 scorecard, T-084 Control Room, T-102 lean Home. Stance is opinion. Code keeps lot and levels. Vote formula still unnamed. Grok/Mistral/Qwen later.
+Universe: ADR-0012. Live v1 = XAUUSD and XAGUSD. Watchlist is research-only. Spec-dependent tasks wait for `docs/requirements.md` and `docs/plan.md` (T-062). Analyst panel (ADR-0013): T-080 runner, T-081 Chief, T-082 model vs Rule C, T-083 scorecard, T-084 Control Room, T-102 lean Home. Desk Plan tab (T-085) ticks from `dashboard/plan.json`. Stance is opinion. Code keeps lot and levels. Vote formula still unnamed. Grok/Mistral/Qwen later.
 
 ## Stage 2 work (per asset)
 

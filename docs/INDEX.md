@@ -29,4 +29,5 @@ PM fills one row per FR or module. Open that heading only.
 | T-082 | tasks/T-082-model-vs-rule.md | Acceptance criteria | DISAGREES WITH RULE vs CHOSEN C |
 | T-083 | tasks/T-083-scorecard.md | Acceptance criteria | Per-model percents; no hand-edited weight |
 | T-084 | tasks/T-084-control-room.md | Acceptance criteria | Control Room page, no keys |
+| T-085 | tasks/T-085-plan-tab.md | Acceptance criteria | Desk Plan tab; status from dashboard/plan.json |
 | T-102 | tasks/T-102-desk-home.md | Acceptance criteria | Lean Home six fields only |
