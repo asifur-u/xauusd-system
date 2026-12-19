@@ -15,7 +15,9 @@ from xauusd.signals.chosen import (
     P_TP1_R,
     SETUP,
     UP,
+    Candle,
     Swing,
+    confirmed_fractals,
     entry_band,
     evaluate_candidate_c,
     invalidation_level,
@@ -141,3 +143,38 @@ def test_labels_are_not_buy_or_sell_until_passed() -> None:
 
 def test_expiry_is_unset() -> None:
     assert _call().expiry is None  # type: ignore[attr-defined]
+
+
+def _owner_up(low3: Decimal = Decimal("4190")) -> tuple[Swing, ...]:
+    return (
+        Swing("HIGH", Decimal("4180"), _NOW),
+        Swing("HIGH", Decimal("4205"), _NOW),
+        Swing("HIGH", Decimal("4231"), _NOW),
+        Swing("LOW", Decimal("4150"), _NOW),
+        Swing("LOW", Decimal("4168"), _NOW),
+        Swing("LOW", low3, _NOW),
+    )
+
+
+def test_owner_three_highs_and_three_lows_is_uptrend() -> None:
+    got = _call(swings=_owner_up(), atr_h1=Decimal("25"))
+    assert got.decision == SETUP  # type: ignore[attr-defined]
+    assert got.direction == UP  # type: ignore[attr-defined]
+
+
+def test_broken_low_4160_is_no_trend() -> None:
+    got = _call(swings=_owner_up(Decimal("4160")))
+    assert got.decision == NO_TRADE  # type: ignore[attr-defined]
+
+
+def test_fractal_known_after_two_confirming_bars() -> None:
+    start = _NOW - timedelta(minutes=50)
+    candles = tuple(
+        Candle(start + timedelta(minutes=5 * i), Decimal(str(10 + step)), Decimal("1"))
+        for i, step in enumerate((1, 2, 9, 3, 2))
+    )
+    rows = confirmed_fractals(candles)
+    assert rows == (Swing("HIGH", Decimal("19"), candles[-1].known_at),)
+    future = candles[-1].known_at + timedelta(minutes=1)
+    hidden = (Swing("HIGH", Decimal("4180"), future), *_owner_up()[1:])
+    assert _call(swings=hidden).decision == NO_TRADE  # type: ignore[attr-defined]

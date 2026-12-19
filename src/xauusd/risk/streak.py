@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal
 
 DATA_UNAVAILABLE = "DATA UNAVAILABLE"
 
@@ -31,4 +31,7 @@ def apply_streak(
     if losses < after_n:
         return StreakLot("OK", lot)
     kept = (Decimal(100) - cut_pct) / Decimal(100)
-    return StreakLot("OK", (lot * kept).quantize(Decimal("0.01")))
+    cut = (lot * kept).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
+    if cut <= 0 or cut > lot:
+        return StreakLot(DATA_UNAVAILABLE, lot)
+    return StreakLot("OK", cut)

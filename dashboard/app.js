@@ -18,16 +18,11 @@ function utcClock(now) {
 }
 
 function tick() {
-  const now = new Date();
   const hour = document.querySelector("#utc-hour");
   const next = document.querySelector("#next-hour");
-  if (hour) hour.textContent = utcClock(now);
-  if (next) {
-    const n = new Date(now);
-    n.setUTCMinutes(0, 0, 0);
-    n.setUTCHours(n.getUTCHours() + 1);
-    next.textContent = utcClock(n) + " UTC";
-  }
+  const stamp = hour && hour.dataset.generatedAt;
+  if (hour) hour.textContent = stamp ? utcClock(new Date(stamp)) : "DATA UNAVAILABLE";
+  if (next) next.textContent = "DATA UNAVAILABLE";
 }
 
 document.querySelector(".tabs").addEventListener("click", (e) => {

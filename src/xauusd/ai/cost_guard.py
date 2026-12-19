@@ -43,12 +43,15 @@ def allow_call(
     spent_usd: Decimal,
     cap_usd: Decimal | None,
     now: datetime,
+    proposed_usd: Decimal = Decimal(0),
 ) -> bool | str:
-    """Unset cap is DATA UNAVAILABLE. Spent at or over cap blocks the call."""
+    """Unset cap is DATA UNAVAILABLE. Spent plus the next call must stay under cap."""
     if now.utcoffset() != timedelta(0):
         raise ValueError("now must be timezone-aware UTC")
     if cap_usd is None:
         return DATA_UNAVAILABLE
-    if spent_usd < 0:
+    if spent_usd < 0 or proposed_usd < 0:
         return DATA_UNAVAILABLE
-    return spent_usd < cap_usd
+    if not spent_usd.is_finite() or not proposed_usd.is_finite() or not cap_usd.is_finite():
+        return DATA_UNAVAILABLE
+    return spent_usd + proposed_usd < cap_usd

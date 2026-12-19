@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from xauusd.ai.gate import VoteNotImplemented, gate
+from xauusd.ai.gate import gate
 
 _KEYS = (
     "OPENAI_API_KEY",
@@ -43,9 +43,10 @@ def test_blank_and_other_keys_do_not_count(tmp_path: Path) -> None:
     assert result.status == "DATA UNAVAILABLE"
 
 
-def test_at_min_stops_for_vote(tmp_path: Path) -> None:
-    with pytest.raises(VoteNotImplemented, match="vote not implemented"):
-        gate(_env(3), config_path=_config(tmp_path / "config.yaml", 3))
+def test_at_min_does_not_emit_a_trade(tmp_path: Path) -> None:
+    result = gate(_env(3), config_path=_config(tmp_path / "config.yaml", 3))
+    assert result.veto is False
+    assert result.status == "DATA UNAVAILABLE"
 
 
 def test_missing_consensus_min_does_not_guess(tmp_path: Path) -> None:

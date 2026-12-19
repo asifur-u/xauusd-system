@@ -162,6 +162,21 @@ def test_result_labels_are_the_named_three() -> None:
     assert {PASSED, FAILED, INSUFFICIENT} <= set(bt.RESULT_LABELS)
 
 
+def test_section_five_gates_can_pass() -> None:
+    bt = _bt()
+    trades = [_trade(bt, i=i, pnl_r="1.0") for i in range(1200)]
+    got = _run(bt, trades, pass_thresholds=bt.PassThresholds())
+    assert got.label == PASSED
+    assert got.historical_win_probability == NOT_VALIDATED
+
+
+def test_section_five_weak_expectancy_fails() -> None:
+    bt = _bt()
+    trades = [_trade(bt, i=i, pnl_r="0.2") for i in range(1200)]
+    got = _run(bt, trades, pass_thresholds=bt.PassThresholds())
+    assert got.label == FAILED
+
+
 def test_win_probability_stays_not_validated() -> None:
     bt = _bt()
     trades = [_trade(bt, i=i) for i in range(MIN_VALIDATE + 10)]

@@ -1,12 +1,13 @@
 """Candidate C only. P: values are the frozen section 4 and 1 numbers.
 
 Section 4 names no expiry, so this module does not set one.
-The last P: 3 swings cannot hold two highs and two lows, so a higher-high
-and higher-low sequence is not confirmed from that window.
+Trend uses the last 3 confirmed swing highs and last 3 confirmed swing lows.
+A 5-bar fractal is known only after its 2 confirming bars.
 """
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
@@ -25,6 +26,7 @@ DOWN = "DOWN"
 
 P_ADX_H1 = Decimal("20")
 P_SWINGS = 3
+P_FRACTAL = 2
 P_RETRACE_LOW = Decimal("38") / Decimal("100")
 P_RETRACE_HIGH = Decimal("62") / Decimal("100")
 P_STOP_ATR = Decimal("25") / Decimal("100")
@@ -37,9 +39,17 @@ STALE_AFTER = timedelta(minutes=15)
 
 
 @dataclass(frozen=True, slots=True)
+class Candle:
+    known_at: datetime
+    high: Decimal
+    low: Decimal
+
+
+@dataclass(frozen=True, slots=True)
 class Swing:
     kind: str
     price: Decimal
+    known_at: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -99,12 +109,31 @@ def invalidation_level(start: Decimal, end: Decimal) -> Decimal:
     return end + shift
 
 
+def confirmed_fractals(candles: Sequence[Candle]) -> tuple[Swing, ...]:
+    """5-bar fractal. known_at is the close of the second confirming bar."""
+    if len(candles) < 5:
+        return ()
+    rows: list[Swing] = []
+    for index in range(P_FRACTAL, len(candles) - P_FRACTAL):
+        mid = candles[index]
+        wing = (*candles[index - P_FRACTAL : index], *candles[index + 1 : index + 1 + P_FRACTAL])
+        known = candles[index + P_FRACTAL].known_at
+        if all(mid.high > bar.high for bar in wing):
+            rows.append(Swing("HIGH", mid.high, known))
+        if all(mid.low < bar.low for bar in wing):
+            rows.append(Swing("LOW", mid.low, known))
+    return tuple(rows)
+
+
+def _known(swings: tuple[Swing, ...], now: datetime) -> tuple[Swing, ...]:
+    return tuple(item for item in swings if item.known_at is None or item.known_at <= now)
+
+
 def _sequence(swings: tuple[Swing, ...], direction: str) -> bool:
-    if len(swings) < P_SWINGS:
+    highs = [item.price for item in swings if item.kind == "HIGH"][-P_SWINGS:]
+    lows = [item.price for item in swings if item.kind == "LOW"][-P_SWINGS:]
+    if len(highs) < P_SWINGS or len(lows) < P_SWINGS:
         return False
-    window = swings[-P_SWINGS:]
-    highs = [item.price for item in window if item.kind == "HIGH"]
-    lows = [item.price for item in window if item.kind == "LOW"]
     if direction == UP:
         return _strict(highs, rising=True) and _strict(lows, rising=True)
     return _strict(highs, rising=False) and _strict(lows, rising=False)
@@ -162,7 +191,7 @@ def evaluate_candidate_c(
         return _blank()
     if adx_h1 < P_ADX_H1:
         return _blank()
-    if not _sequence(swings, direction):
+    if not _sequence(_known(swings, now), direction):
         return _blank()
     if (direction == UP and leg_end <= leg_start) or (direction == DOWN and leg_end >= leg_start):
         return _blank()

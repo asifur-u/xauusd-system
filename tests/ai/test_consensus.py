@@ -30,5 +30,16 @@ def test_split_is_unavailable() -> None:
     assert board.decision == NO_TRADE
 
 
+def test_duplicate_analyst_is_unavailable() -> None:
+    rows = (
+        Ballot("Claude", "BUY", "a"),
+        Ballot("Claude", "BUY", "b"),
+        Ballot("Claude", "BUY", "c"),
+    )
+    board = vote(rows, keyed=3)
+    assert board.status == DATA_UNAVAILABLE
+    assert board.decision == NO_TRADE
+
+
 def test_fewer_than_three_keys_is_unavailable() -> None:
     assert vote(_BUY, keyed=2).status == DATA_UNAVAILABLE
