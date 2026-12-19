@@ -6,7 +6,7 @@ Updated 19 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. Owner skipped calendar dat
 
 ## Today (PM)
 
-Stage 1 `NO TRADE`. Sequential (D-SEQ). T-066-r1, T-089, T-096 in review. Next: T-067. T-106 paused. `done` only after merge + green CI + owner confirm. No trading permission.
+Stage 1 `NO TRADE`. Sequential (D-SEQ). T-067, T-066, T-089, T-096 in review. Next: T-103. T-106 paused. `done` only after merge + green CI + owner confirm. No trading permission.
 
 ## Active and leftover rows
 
@@ -20,7 +20,7 @@ Stage 1 `NO TRADE`. Sequential (D-SEQ). T-066-r1, T-089, T-096 in review. Next: 
 | T-106 | One-click decision explanation and outcome comparison | AC-18–19 | delivery-dev | T3 | Medium | T-084, T-105 | feat/T-106-decision-details | assigned | DESK |
 | T-062 | Export requirements.md + plan.md | START_HERE | docs-dev | T3 | Medium | none | main | review | I |
 | T-066 | CHOSEN rule C | AC-12 | signal-dev | T1 | High | T-064 | feat/T-066-r1-verify | review | E |
-| T-067 | Asset config blank ticks | FR-M16-01 | risk-dev | T1 | High | T-015 | main | review | C |
+| T-067 | Asset config blank ticks | FR-M16-01 | risk-dev | T1 | High | T-015 | feat/T-067-metal-specs | review | C |
 | T-068 | Silver MT5 XAGUSD | ADR-0012 | data-dev | T2 | Medium | T-021 | main | review | B |
 | T-069 | Crypto candles unnamed exchange | ADR-0012 | data-dev | T2 | Medium | T-065 | main | review | C |
 | T-070 | GRAM fail-closed | ADR-0012 | data-dev | T2 | High | T-069 | main | review | Wait |

@@ -23,7 +23,7 @@
     {"id": "T-101", "title": "Performance engine", "status": "assigned"},
     {"id": "T-062", "title": "requirements.md + plan.md", "status": "review"},
     {"id": "T-066", "title": "CHOSEN rule C", "status": "review"},
-    {"id": "T-067", "title": "Asset config blank ticks", "status": "review"},
+    {"id": "T-067", "title": "Metal demo specs + invalid tick", "status": "review"},
     {"id": "T-070", "title": "GRAM fail-closed", "status": "review"},
     {"id": "T-073", "title": "News fail-closed", "status": "review"},
     {"id": "T-074", "title": "Instant alert", "status": "review"},
