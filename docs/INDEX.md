@@ -15,6 +15,9 @@ PM fills one row per FR or module. Open that heading only.
 | DB-0002 | docs/database.md | Database design | First schema slice, text plus CHECK |
 | ADR-0011 | docs/adr/0011-dxy-symbol.md | Decision | MT5 dollar-index symbol is DXY |
 | ADR-0012 | docs/adr/0012-universe.md | Decision | Live v1 XAUUSD+XAGUSD; watchlist; per-asset PASSED |
+| T-104 | tasks/T-104-multi-asset-plan.md | Work packages and dependencies | 12 assets, 40 work packages, release evidence and owner decisions |
+| T-105 | tasks/T-105-private-control-room.md | Acceptance criteria | D-PANEL5 target: private login, isolated five-model analysis, Control Room and automatic Telegram |
+| T-089 | tasks/T-089-sessions.md | Acceptance criteria | Owner session clocks, zoneinfo DST, overlap 4h/5h |
 | GATES | tasks/PLAN-FULL.md | Gates | Data, Report, Risk, Server, Security, Strategy, Paper |
 | SPEC | docs/requirements.md | 1. Mission | Owner export 19 Dec 2026; 28 modules; no live order |
 | PLAN | docs/plan.md | Overview | Owner plan export; gates in PLAN-FULL; 25 Dec stretch |
