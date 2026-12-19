@@ -23,3 +23,10 @@ PM fills one row per FR or module. Open that heading only.
 | CHOSEN-C | docs/strategy-v1.md | 6. Choice | Candidate C frozen 2026-12-19; T-066 |
 | D-S6CUT | tasks/BOARD.md | Today (PM) | Sprint 0-6 fail-closed cut; dates skipped |
 | D-VOTE | tasks/BOARD.md | Decisions | 3 of 4 same stance; opposing evidence in report |
+| ADR-0013 | docs/adr/0013-analyst-panel.md | Decision | First four + Chief veto; T-080–T-084, T-102 |
+| T-080 | tasks/T-080-analyst-runner.md | Acceptance criteria | Isolated JSON analysts, hash then reveal |
+| T-081 | tasks/T-081-chief-analyst.md | Acceptance criteria | Chief veto/downgrade only, Report 1..N |
+| T-082 | tasks/T-082-model-vs-rule.md | Acceptance criteria | DISAGREES WITH RULE vs CHOSEN C |
+| T-083 | tasks/T-083-scorecard.md | Acceptance criteria | Per-model percents; no hand-edited weight |
+| T-084 | tasks/T-084-control-room.md | Acceptance criteria | Control Room page, no keys |
+| T-102 | tasks/T-102-desk-home.md | Acceptance criteria | Lean Home six fields only |
