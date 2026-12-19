@@ -6,7 +6,7 @@ Updated 19 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. Owner skipped calendar dat
 
 ## Today (PM)
 
-Stage 1 `NO TRADE`. Sequential (D-SEQ). T-067, T-066, T-089, T-096 in review. Next: T-103. T-106 paused. `done` only after merge + green CI + owner confirm. No trading permission.
+Stage 1 `NO TRADE`. Sequential (D-SEQ). T-103, T-067, T-066, T-089, T-096 in review. Next: DB. T-102 is Home. T-106 paused. `done` only after merge + green CI + owner confirm. No trading permission.
 
 ## Active and leftover rows
 
@@ -55,6 +55,7 @@ Stage 1 `NO TRADE`. Sequential (D-SEQ). T-067, T-066, T-089, T-096 in review. Ne
 | T-100 | Hourly report English | Sprint6 | delivery-dev | T3 | Medium | T-017 | feat/T-100-bn-en | assigned | NEXT |
 | T-101 | Performance engine INSUFFICIENT | §28 | signal-dev | T2 | High | T-064 | feat/T-101-performance | assigned | NEXT |
 | T-102 | Lean Home desk | AC-18 | delivery-dev | T3 | Medium | T-076, T-084 | feat/T-102-desk-home | assigned | S1 |
+| T-103 | MT5 server time and MARKET CLOSED | AC-02, AC-22 | data-dev | T2 | Medium | T-067, T-021 | feat/T-103-mt5-server-time | review | NOW |
 
 Older rows T-000–T-061, T-063–T-065 on `main` stay `review` (CI unconfirmed). Not repeated here.
 

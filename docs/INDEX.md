@@ -21,6 +21,7 @@ PM fills one row per FR or module. Open that heading only.
 | T-096 | tasks/T-096-streak-cut.md | Acceptance criteria | Halve risk_percent after 3 TOOK losses, then size |
 | T-066-r1 | tasks/T-066-r1-trend.md | Acceptance criteria | Strict R1 series; unknown swing time is not confirmed |
 | T-067-spec | tasks/T-067-metal-specs.md | Acceptance criteria | Demo XAU/XAG specs; invalid tick is NO_TRADE |
+| T-103 | tasks/T-103-mt5-server-time.md | Acceptance criteria | MT5 offset, MARKET CLOSED vs STALE, UTC candles |
 | GATES | tasks/PLAN-FULL.md | Gates | Data, Report, Risk, Server, Security, Strategy, Paper |
 | SPEC | docs/requirements.md | 1. Mission | Owner export 19 Dec 2026; 28 modules; no live order |
 | PLAN | docs/plan.md | Overview | Owner plan export; gates in PLAN-FULL; 25 Dec stretch |
