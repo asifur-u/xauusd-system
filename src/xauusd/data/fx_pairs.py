@@ -12,6 +12,12 @@ PAIRS = ("EURUSD", "USDJPY", "GBPUSD", "USDCHF", "USDCNH")
 
 
 @dataclass(frozen=True, slots=True)
+class FxTick:
+    bid: Decimal
+    source_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
 class FxQuote:
     symbol: str
     status: str
@@ -21,20 +27,24 @@ class FxQuote:
 
 def read_fx_pairs(
     now: datetime,
-    ticks: Mapping[str, Decimal | None] | None,
+    ticks: Mapping[str, FxTick | Decimal | None] | None,
 ) -> tuple[FxQuote, ...]:
-    """Five named pairs. A missing bid is DATA UNAVAILABLE. USDCNH may be absent."""
+    """Five named pairs. A missing bid or source time is DATA UNAVAILABLE."""
     if now.utcoffset() != timedelta(0):
         raise ValueError("now must be timezone-aware UTC")
     if ticks is None:
         return tuple(_gap(symbol) for symbol in PAIRS)
     rows: list[FxQuote] = []
     for symbol in PAIRS:
-        bid = ticks.get(symbol)
-        if not isinstance(bid, Decimal) or bid <= 0:
+        tick = ticks.get(symbol)
+        if not isinstance(tick, FxTick) or tick.bid <= 0 or not tick.bid.is_finite():
             rows.append(_gap(symbol))
             continue
-        rows.append(FxQuote(symbol, "OK", bid, now))
+        stamp = tick.source_at
+        if stamp.utcoffset() != timedelta(0) or stamp > now:
+            rows.append(_gap(symbol))
+            continue
+        rows.append(FxQuote(symbol, "OK", tick.bid, stamp))
     return tuple(rows)
 
 

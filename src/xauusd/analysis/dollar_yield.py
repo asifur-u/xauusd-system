@@ -52,9 +52,7 @@ def dollar_yield_board(
         if last_ten is not None and last_real is not None:
             spread = last_ten - last_real
     status = (
-        DATA_UNAVAILABLE
-        if all(item is None for item in (dxy, two_y, ten_y, real_yield))
-        else "OK"
+        DATA_UNAVAILABLE if all(item is None for item in (dxy, two_y, ten_y, real_yield)) else "OK"
     )
     return DollarYieldBoard(
         status=status,

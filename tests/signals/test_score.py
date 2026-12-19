@@ -131,6 +131,13 @@ def test_ninety_five_requires_85_and_no_high_opposing() -> None:
     assert quality_score(parts).display == 94
 
 
+def test_missing_risk_value_with_live_is_rejected() -> None:
+    parts = _parts(tuple([100] * 7))
+    parts["risk"] = ComponentScore(None, ComponentStatus.LIVE)
+    with pytest.raises(ValueError, match="missing value"):
+        quality_score(parts)
+
+
 def test_rejects_float() -> None:
     parts = _parts()
     parts["risk"] = ComponentScore(1.0, ComponentStatus.LIVE)  # type: ignore[arg-type]

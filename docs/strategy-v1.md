@@ -67,7 +67,7 @@ Hypothesis: in a clear trend, a pullback to a prior structure level with an M15 
 
 Direction: only when Weekly, Daily and H4 all agree (stricter than the shared bias).
 
-Setup: H1 has a higher high and higher low sequence (BUY) or lower low and lower high (SELL) over the last `P: 3` swings.
+Setup: last `P: 3` confirmed swing highs and last `P: 3` confirmed swing lows (5-bar fractal, closed candles). Uptrend: both series strictly rising twice. Downtrend: both strictly falling. Anything else is no trend. A swing is known only after its 2 confirming bars (`known_at`).
 
 Trigger: price pulls back `P: 38%` to `62%` of the last H1 impulse leg and an M15 swing in the trend direction is confirmed.
 

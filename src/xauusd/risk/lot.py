@@ -45,6 +45,8 @@ def risk_caps(config_path: Path = _CONFIG) -> tuple[Decimal, Decimal]:
 def _require_decimal(values: tuple[Decimal, ...]) -> None:
     if any(not isinstance(value, Decimal) for value in values):
         raise TypeError("lot_size arguments must be Decimal")
+    if any(not value.is_finite() for value in values):
+        raise ValueError("lot_size arguments must be finite")
 
 
 def _floor_step(value: Decimal, step: Decimal) -> Decimal:
@@ -91,8 +93,12 @@ def lot_size(
         raise RiskLimitError("risk_percent exceeds per-trade cap")
     if stop_loss == entry:
         raise ValueError("stop loss equals entry; loss per lot is undefined")
+    if equity <= 0 or risk_percent < 0 or tick_value <= 0 or min_lot < 0 or max_lot < 0:
+        raise ValueError("equity, tick_value, and lots must be in range")
     if tick_size <= 0 or lot_step <= 0:
         raise ValueError("tick_size and lot_step must be positive")
+    if spread < 0 or expected_slippage < 0 or commission_per_lot < 0 or daily_risk_used < 0:
+        raise ValueError("costs and daily_risk_used must be non-negative")
 
     risk_amount = equity * risk_percent
     distance = abs(entry - stop_loss) + spread + expected_slippage

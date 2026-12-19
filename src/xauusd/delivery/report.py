@@ -125,6 +125,7 @@ def build_draft(
     price_status: str | None,
     now: datetime,
     dxy: Decimal | None = None,
+    sections: Mapping[str, str] | None = None,
 ) -> ReportDraft:
     """Every section stays. A gap is DATA UNAVAILABLE. Decision stays NO TRADE."""
     if now.tzinfo is None:
@@ -133,20 +134,21 @@ def build_draft(
     blocked = paused or not live
     start = now.astimezone(UTC).replace(minute=0, second=0, microsecond=0)
     nxt = start + timedelta(hours=1)
+    rows = sections or {}
     return ReportDraft(
         decision="NO TRADE",
         status="BLOCKED" if blocked else "WATCH",
         score=None,
         data_health=price_status or _UNAVAILABLE,
-        macro=_decimal(dxy) if dxy is not None else None,
-        fundamental=None,
-        news=None,
-        institutional=None,
-        technical=None,
-        scores=None,
-        position_and_risk=None,
-        model_views=None,
-        philosophy_checks=None,
+        macro=_decimal(dxy) if dxy is not None else rows.get("dollar_yield"),
+        fundamental=rows.get("bias"),
+        news=rows.get("headlines"),
+        institutional=rows.get("cot"),
+        technical=rows.get("chosen"),
+        scores=rows.get("categories"),
+        position_and_risk=rows.get("streak"),
+        model_views=rows.get("consensus"),
+        philosophy_checks=rows.get("smoke"),
         next_update=nxt.strftime("%Y-%m-%d %H:%M UTC"),
         model_key=None,
     )
@@ -165,6 +167,7 @@ def run_once(
     post: Callable[[str, int, str], None],
     force: bool = False,
     dxy: Decimal | None = None,
+    sections: Mapping[str, str] | None = None,
 ) -> tuple[str, bool]:
     """One hour, one try. An admin force send ignores that hour lock."""
     if not enabled or paused or now.tzinfo is None:
@@ -176,7 +179,13 @@ def run_once(
     if key in seen and not force:
         return "", False
     send_key = key if not force else f"{key}|manual|{utc.strftime('%H%M%S%f')}"
-    draft = build_draft(paused=paused, price_status=price_status, now=now, dxy=dxy)
+    draft = build_draft(
+        paused=paused,
+        price_status=price_status,
+        now=now,
+        dxy=dxy,
+        sections=sections,
+    )
     text, sent = send_hourly_report(
         draft,
         token=token,
@@ -198,7 +207,10 @@ def load_seen(path: Path = _SEEN_PATH) -> set[str]:
 
 def save_seen(seen: set[str], path: Path = _SEEN_PATH) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(sorted(seen)) + ("\n" if seen else ""), encoding="utf-8")
+    text = "\n".join(sorted(seen)) + ("\n" if seen else "")
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
 
 
 def flags_from_config(path: Path = _CONFIG_PATH) -> tuple[bool, bool]:

@@ -27,6 +27,18 @@ def test_at_cap_blocks() -> None:
     assert allow_call(spent_usd=Decimal("10"), cap_usd=Decimal("10"), now=_NOW) is False
 
 
+def test_proposed_call_counts_against_cap() -> None:
+    assert (
+        allow_call(
+            spent_usd=Decimal("9.5"),
+            cap_usd=Decimal("10"),
+            now=_NOW,
+            proposed_usd=Decimal("1"),
+        )
+        is False
+    )
+
+
 def test_repo_cap_unset() -> None:
     assert daily_cap_usd(Path("config/config.yaml")) is None
 

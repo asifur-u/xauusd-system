@@ -26,9 +26,8 @@ def test_unconfirmed_licence_does_not_call() -> None:
         raise AssertionError("fetch")
 
     for licence in (None, "", "CONFIGURE_ME"):
-        assert (
-            load_headlines(_NOW, licence=licence, transport=transport) == DATA_UNAVAILABLE
-        )
+        got = load_headlines(_NOW, licence=licence, transport=transport)
+        assert got == DATA_UNAVAILABLE
 
 
 def test_hash_and_dedupe_injected_rows() -> None:

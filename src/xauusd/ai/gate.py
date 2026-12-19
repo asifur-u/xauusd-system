@@ -59,10 +59,9 @@ def provider_key_count(env: Mapping[str, str]) -> int:
 def gate(env: Mapping[str, str], config_path: Path = _CONFIG) -> GateResult:
     """Veto stays false. Below consensus_min the status is DATA UNAVAILABLE.
 
-    At or above consensus_min this does not call a model. It stops so the vote
-    rule can be specified.
+    At or above consensus_min this still does not call a model or emit BUY/SELL.
     """
     minimum = consensus_min(config_path)
     if provider_key_count(env) < minimum:
         return GateResult(veto=False, status=_UNAVAILABLE)
-    raise VoteNotImplemented("vote not implemented")
+    return GateResult(veto=False, status=_UNAVAILABLE)

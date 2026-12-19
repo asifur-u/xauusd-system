@@ -81,6 +81,14 @@ def test_one_gold_row_stores_decimal_and_leaves_blanks_null() -> None:
     assert all("LEGACY" not in params for _sql, params in db.calls)
 
 
+def test_release_on_as_of_date_is_not_stored() -> None:
+    same = GOLD.replace("2025-12-12", "2025-12-09")
+    body = HEADER + "\n" + same + "\n"
+    db = _Db()
+    assert collect_gold_cot(db, NOW, fetch=lambda _timeout: body) == DATA_UNAVAILABLE
+    assert db.calls == []
+
+
 def test_two_gold_markets_or_none_store_nothing() -> None:
     second = GOLD.replace("088691", "088692")
     two = HEADER + "\n" + GOLD + "\n" + second + "\n"

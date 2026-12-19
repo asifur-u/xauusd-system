@@ -32,6 +32,9 @@ def vote(ballots: Sequence[Ballot] | None, *, keyed: int) -> Consensus:
         return _blank()
     if any(item.stance not in _STANCES or not item.analyst.strip() for item in ballots):
         return _blank()
+    names = tuple(item.analyst.strip() for item in ballots)
+    if len(set(names)) != len(names):
+        return _blank()
     counts: dict[str, int] = {}
     for item in ballots:
         counts[item.stance] = counts.get(item.stance, 0) + 1

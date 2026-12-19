@@ -68,7 +68,7 @@ SECTIONS = (
 )
 
 
-def compose_sections(now: datetime) -> dict[str, str]:
+def compose_sections(now: datetime, **_: object) -> dict[str, str]:
     """Call each module with no fresh payload. Does not invent a number or a trade."""
     if now.utcoffset() != timedelta(0):
         raise ValueError("now must be timezone-aware UTC")
@@ -107,17 +107,17 @@ def compose_sections(now: datetime) -> dict[str, str]:
         "bias": fundamental_bias(prior=None, proposed=None, prints=0).status,
         "regime": macro_regime(inflation=None, growth=None, policy=None).status,
         "quant": quant_stats(None, model_version="").status,
-        "sessions": session_stats(now, None, None)[0].status,
-        "news_questions": news_answers()[0].answer,
+        "sessions": _join(session_stats(now, None, None), "name"),
+        "news_questions": _join(news_answers(), "answer"),
         "lenses": lens_answer(),
-        "fx": read_fx_pairs(now, None)[0].status,
+        "fx": _join(read_fx_pairs(now, None), "symbol"),
         "calendar": load_calendar(now, None).status,
         "headlines": _text(load_headlines(now)),
         "gram": _text(collect_gram(contract=None, transport=None, now=now)),
         "crypto": _text(collect_crypto("BTCUSDT", exchange=None, transport=None, now=now)),
         "volume": label_mt5_volume(None).status,
         "feeds": feed_health(None).status,
-        "categories": category_stats(None)[0].status,
+        "categories": _join(category_stats(None), "status"),
         "performance": performance(None).status,
         "streak": apply_streak(one, losses=None, cut_pct=None, after_n=None).status,
         "cap": DATA_UNAVAILABLE if daily_cap_usd() is None else "OK",
@@ -136,6 +136,20 @@ def compose_sections(now: datetime) -> dict[str, str]:
     if tuple(rows) != SECTIONS:
         raise RuntimeError("a section was dropped")
     return rows
+
+
+def _join(rows: object, field: str) -> str:
+    if not isinstance(rows, tuple) or not rows:
+        return DATA_UNAVAILABLE
+    parts: list[str] = []
+    for item in rows:
+        value = getattr(item, field)
+        extra = getattr(item, "status", None)
+        if extra is not None and field != "status":
+            parts.append(f"{value}:{extra}")
+        else:
+            parts.append(str(value))
+    return "; ".join(parts)
 
 
 def _text(value: object) -> str:
