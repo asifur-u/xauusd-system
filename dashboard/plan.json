@@ -39,6 +39,7 @@
     {"id": "T-108", "title": "Read-only metal feed batch", "status": "review"},
     {"id": "T-109", "title": "Append-only market snapshot", "status": "review"},
     {"id": "T-110", "title": "Macro batch releases and calendar windows", "status": "review"},
+    {"id": "T-111", "title": "Private Home gate before T-102 preview", "status": "review"},
     {"id": "T-085", "title": "Desk Plan tab", "status": "review"},
     {"id": "slice-s0s1", "title": "Sprint 0-1 kickoff + data foundation", "status": "review"},
     {"id": "slice-s4", "title": "Sprint 4 lot score Beat CHOSEN", "status": "review"},

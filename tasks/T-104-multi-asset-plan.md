@@ -39,7 +39,7 @@ DB | review | wt-T-107-run 17 tests, ruff clean | High human review; no VPS; the
 FEED | review | wt-T-108-run 10 tests | Human merge; live open-session samples still unproven; then SNAP
 SNAP | review | wt-T-109-run 8 tests | High human review; persist to 0002 still later; then MAC
 MAC | review | wt-T-110-run 13 tests | Human merge; no calendar vendor; then HOME
-HOME | partial | Static desk only | T-105 owner login and MFA before private data
+HOME | review | wt-T-111-run 11 tests | High human review; MFA unnamed; then DATA
 DATA | queued | FEED + MAC + HOME | Record seven days of data quality
 NEWS | input | Licence-dependent collector | Approve source and labels
 AN | partial | Analysis modules | Bind verified snapshot and test conflicts
