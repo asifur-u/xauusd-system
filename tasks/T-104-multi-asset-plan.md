@@ -31,7 +31,7 @@ Count these **40 remaining packages** once. Each row: key, state, evidence, next
 T104 | 2026-12-19 | c21a460
 PM | local | wt-pm-panel + T-104 | Reconcile nine files and ticket IDs
 089 | review | wt-T-089-run 14 tests, ruff clean | Human merge + green CI; then T-096
-096 | local | wt-T-096; main floors a sized lot | Verify pre-sizing risk cut in caller
+096 | review | wt-T-096-run 10 tests, ruff clean | High human line-by-line; then T-066
 066 | local | wt-T-066-r1 + main 3 highs/3 lows | Compare tests; reject look-ahead
 067 | local | wt-T-067; demo specs supplied | Verify invalid tick returns NO_TRADE
 103 | local | wt-T-102 server-time draft | Resolve offset and stale-tick ambiguity after 067

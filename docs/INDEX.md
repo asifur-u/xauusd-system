@@ -18,6 +18,7 @@ PM fills one row per FR or module. Open that heading only.
 | T-104 | tasks/T-104-multi-asset-plan.md | Work packages and dependencies | 12 assets, 40 work packages, release evidence and owner decisions |
 | T-105 | tasks/T-105-private-control-room.md | Acceptance criteria | D-PANEL5 target: private login, isolated five-model analysis, Control Room and automatic Telegram |
 | T-089 | tasks/T-089-sessions.md | Acceptance criteria | Owner session clocks, zoneinfo DST, overlap 4h/5h |
+| T-096 | tasks/T-096-streak-cut.md | Acceptance criteria | Halve risk_percent after 3 TOOK losses, then size |
 | GATES | tasks/PLAN-FULL.md | Gates | Data, Report, Risk, Server, Security, Strategy, Paper |
 | SPEC | docs/requirements.md | 1. Mission | Owner export 19 Dec 2026; 28 modules; no live order |
 | PLAN | docs/plan.md | Overview | Owner plan export; gates in PLAN-FULL; 25 Dec stretch |
