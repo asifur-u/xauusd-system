@@ -6,7 +6,7 @@ Updated 19 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. Owner skipped calendar dat
 
 ## Today (PM)
 
-Stage 1 `NO TRADE`. Sequential (D-SEQ). T-089 in review (`wt-T-089-run`, 14 tests). T-096 next after merge+CI. T-106 draft paused. `done` only after merge + green CI + owner confirm. No trading permission.
+Stage 1 `NO TRADE`. Sequential (D-SEQ). T-089 and T-096 in review (unmerged). Next after owner merge: T-066. T-106 paused. `done` only after merge + green CI + owner confirm. No trading permission.
 
 ## Active and leftover rows
 
@@ -48,7 +48,7 @@ Stage 1 `NO TRADE`. Sequential (D-SEQ). T-089 in review (`wt-T-089-run`, 14 test
 | T-092 | Quant HV / return dist | §15 | signal-dev | T2 | Medium | T-064 | main | review | N |
 | T-094 | FX pairs EURUSD… from MT5 | §4G | data-dev | T2 | Medium | T-058 | feat/T-094-fx-pairs | assigned | FEED |
 | T-095 | MT5 volume approximate | Sprint4 | data-dev | T2 | Medium | T-021 | main | review | O |
-| T-096 | Losing-streak risk cut | Sprint4 | risk-dev | T1 | High | T-015 | feat/T-096-streak-cut | assigned | NOW |
+| T-096 | Losing-streak risk cut | Sprint4 | risk-dev | T1 | High | T-015 | feat/T-096-risk-cut | review | NOW |
 | T-097 | 10 trader lenses checklist | §2 | ai-dev | T1 | High | T-080 | main | review | P |
 | T-098 | Consensus 3 of 4 logged | Sprint5 | ai-dev | T1 | High | T-080 | feat/T-098-consensus | assigned | AI |
 | T-099 | Journal /took /skipped | Sprint6 | delivery-dev | T3 | Medium | T-012 | feat/T-099-journal | assigned | NEXT |
