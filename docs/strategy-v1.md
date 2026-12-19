@@ -1,8 +1,8 @@
-# Strategy v1 (DRAFT, owner must choose and edit)
+# Strategy v1 (CHOSEN: C)
 
 Status: HYPOTHESES, NOT PROVEN. Nothing here is validated. No rule goes live until it passes the backtest gate in section 5. Entry rules come from the owner. Agents implement only the rule marked CHOSEN and never invent or improve a rule.
 
-Scope: XAUUSD, manual trading only. The code produces a candidate (direction, entry zone, stop, targets). The owner places the trade in MT5.
+Scope: manual trading only. The code produces a candidate (direction, entry zone, stop, targets). The owner places the trade in MT5. Each asset is tested separately (section 5).
 
 ## 1. Shared building blocks
 
@@ -11,6 +11,7 @@ Scope: XAUUSD, manual trading only. The code produces a candidate (direction, en
 | Higher-timeframe bias | Weekly, Daily, H4 vote. Tie or conflict gives NO TRADE | requirements, direction step |
 | Swing points | Fractal swing high/low | ADR-0003 |
 | Volatility | ATR(14) per timeframe | ADR-0005, ADR-0006 |
+| ADX | ADX(14) on H1 must be at least `P: 20`, else NO TRADE | section 1; candidate C |
 | Costs | Spread, expected slippage, commission per lot are part of every stop and every backtest | lot formula |
 | Risk | 0.5% per trade, 1% per day, round lot down | risk module |
 | Minimum R:R | 2.0 to TP1 after costs, else NO TRADE | config |
@@ -18,7 +19,7 @@ Scope: XAUUSD, manual trading only. The code produces a candidate (direction, en
 
 Parameters written as `P:` are proposals to be fixed before testing. Do not tune them on the test data.
 
-ADR-0006 proposes stop bounds `1.0` to `3.0` ATR. Those bounds are not validated. Section 1 names no ADX limit. Candidate C's ADX line stays unresolved until the owner writes the number.
+ADR-0006 proposes stop bounds `1.0` to `3.0` ATR. Those bounds are not validated. ADX(14) on H1 is frozen at `P: 20`.
 
 ## 2. Candidate A: sweep and reclaim
 
@@ -66,7 +67,7 @@ Hypothesis: in a clear trend, a pullback to a prior structure level with an M15 
 
 Direction: only when Weekly, Daily and H4 all agree (stricter than the shared bias).
 
-Setup: H1 has a higher high and higher low sequence (BUY) or lower low and lower high (SELL) over the last `P: 3` swings.
+Setup: last `P: 3` confirmed swing highs and last `P: 3` confirmed swing lows (5-bar fractal, closed candles). Uptrend: both series strictly rising twice. Downtrend: both strictly falling. Anything else is no trend. A swing is known only after its 2 confirming bars (`known_at`).
 
 Trigger: price pulls back `P: 38%` to `62%` of the last H1 impulse leg and an M15 swing in the trend direction is confirmed.
 
@@ -84,26 +85,27 @@ No trade: ADX or trend-strength below the limit set in section 1 volatility chec
 
 | Item | Rule |
 | --- | --- |
-| Data | XAUUSD from the owner's chosen source, M1 or M5 base, with spread. Source and license written here: ________ |
+| Data | XAUUSD and XAGUSD from MT5 (broker named in `.env`, not here), M1 or M5 base, with spread. License: the broker's market-data terms for that login. BTCUSDT and ETHUSDT from the public exchange API chosen in ADR; license: that venue's public market-data terms. No API keys in this file. |
 | Period | At least 3 years. Split: first 60% build, next 20% validate, last 20% untouched until the end |
 | Costs | Spread, slippage and commission on every trade. Same lot formula and caps as live |
 | Look-ahead | Only data with `known_at` earlier than the signal time. News-model output is not backtested |
 | Parameters | The `P:` values above are frozen before the run. At most `P: 2` rounds of changes, each logged with the reason |
 | Sample | At least `P: 100` trades on the validate set, else the result is INSUFFICIENT |
-| Pass | Net expectancy after costs above ____ R. Max drawdown below ____ R. Profit factor above ____. Result must not depend on one month or one trade |
-| Walk-forward | Re-run on rolling windows. A rule that only works in one window fails |
+| Pass | Net expectancy after costs above 0.15 R. Max drawdown below 10 R. Profit factor above 1.3. No single month may give more than 30% of total profit. At least 60% of walk-forward windows must be positive. |
+| Walk-forward | Re-run on rolling windows. A rule that only works in one window fails. At least 60% of windows must be positive. |
+| Scope | The same frozen `P:` values are run on each asset separately. A pass on one asset does not pass another. Each asset needs its own PASSED label. |
 | Result label | PASSED, FAILED or INSUFFICIENT. Only PASSED may go to paper |
 
 After PASSED: 12 weeks of paper (took or skipped per signal) before any real-money size. A rule change after the freeze starts a new strategy version and a new paper sample.
 
 ## 6. Choice
 
-Chosen candidate: ____ (A, B, C, or the owner's own rule in this format)
+Chosen candidate: C (trend pullback)
 
-Changes to its `P:` values and why: ____
+Changes to its `P:` values and why: none. All `P:` values are frozen as written in section 4 and 1. ADX `P: 20` added 2026-12-19.
 
-Date frozen: ____
+Date frozen: 2026-12-19
 
-Owner: ____
+Owner: asifur-u
 
 Agents: implement only the CHOSEN rule, in `src/xauusd/signals/`, with tests that encode each line above. If a line is ambiguous, stop and ask. No candidate runs live before section 5 says PASSED.

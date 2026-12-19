@@ -96,6 +96,12 @@ def quality_score(
     for item in components.values():
         if not isinstance(item.status, ComponentStatus):
             raise TypeError("component status must be ComponentStatus")
+        if item.value is None and item.status in (
+            ComponentStatus.LIVE,
+            ComponentStatus.VERIFIED,
+            ComponentStatus.DELAYED,
+        ):
+            raise ValueError("missing value cannot be LIVE, VERIFIED, or DELAYED")
         item.points()
 
     raw = (
@@ -134,6 +140,9 @@ def quality_score(
     if display >= 90 and (any(point < 75 for point in points) or not live):
         display = 89
 
-    blocked = any(components[name].status is ComponentStatus.UNAVAILABLE for name in _BLOCK_KEYS)
+    blocked = any(
+        components[name].status is ComponentStatus.UNAVAILABLE or components[name].value is None
+        for name in _BLOCK_KEYS
+    )
     band = ScoreBand.BLOCKED if blocked else _band(display)
     return QualityScore(raw=raw, display=display, band=band, blocked=blocked)

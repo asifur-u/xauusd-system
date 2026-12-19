@@ -18,6 +18,7 @@ from xauusd.data.mt5_candles import (
     Mt5Rates,
     collect_candles,
     investor_credentials_from_env,
+    silver_symbol,
     terminal_price_status,
 )
 
@@ -281,6 +282,55 @@ def test_exhausted_retries_raise() -> None:
 def test_module_has_no_order_call() -> None:
     source = Path(mt5_candles.__file__).read_text(encoding="utf-8")
     assert "order_send" not in source
+
+
+def test_silver_symbol_is_xagusd() -> None:
+    assert silver_symbol() == "XAGUSD"
+
+
+def test_collects_xagusd_candles() -> None:
+    gateway = FlakyGateway([_rate()])
+    writer = MemoryWriter()
+    result = collect_candles(
+        gateway,
+        writer,
+        symbol=silver_symbol(),
+        timeframe="M5",
+        count=1,
+        freshness=timedelta(minutes=2),
+        timeout_s=5.0,
+        now=NOW,
+    )
+    assert result == "OK"
+    assert writer.rows[0]["symbol"] == "XAGUSD"
+    assert gateway.calls == [("XAGUSD", "M5", 1, 5.0)]
+
+
+def test_missing_silver_rates_are_data_unavailable() -> None:
+    writer = MemoryWriter()
+    result = collect_candles(
+        FlakyGateway([]),
+        writer,
+        symbol=silver_symbol(),
+        timeframe="M5",
+        count=10,
+        freshness=timedelta(minutes=2),
+        timeout_s=5.0,
+        now=NOW,
+    )
+    assert result == DATA_UNAVAILABLE
+    assert writer.rows == []
+
+
+def test_missing_silver_tick_is_none() -> None:
+    assert terminal_price_status(NOW, symbol=silver_symbol(), module=_PriceModule(None)) is None
+
+
+def test_blank_silver_symbol_is_unavailable(tmp_path: Path) -> None:
+    path = tmp_path / "config.yaml"
+    path.write_text('market:\n  silver_symbol: ""\n', encoding="utf-8")
+    with pytest.raises(LookupError, match=DATA_UNAVAILABLE):
+        silver_symbol(path)
 
 
 def test_protocols_cover_gateway_and_writer() -> None:

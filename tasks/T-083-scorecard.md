@@ -12,9 +12,9 @@ T-051 | feat/T-083-scorecard
 ## Files allowed to touch
 migrations/versions/20261219_0012_ai_scorecard.py, tests/db/test_ai_scorecard.py
 ## Acceptance criteria
-- Branch from origin/main. New migration after 20261218_0011. Text plus CHECK. Append-only. No PostgreSQL ENUM.
+- Stage 1. Branch from origin/main. New migration after current head. Text plus CHECK. Append-only. No PostgreSQL ENUM.
 - Columns for correct %, rejected %, direction vs later outcome. No UPDATE/DELETE on audit rows.
-- No vote-weight number in this PR. A later logged rule may write weights. Do not invent the formula. Human gate. Do not merge.
+- No vote-weight number in this PR. A later logged rule may write weights. Do not invent the formula. Human line-by-line review. Do not merge. Do not migrate VPS here.
 ## Out of scope
 HTTP, Chief, desk, inventing a consensus percent
 ## Stop-and-ask triggers

@@ -157,4 +157,6 @@ def macro_insert(
         return None
     if read.series_id not in SERIES or not _fits_numeric_8_4(read.value):
         return None
+    if read.obs_date > known_at.date():
+        return None
     return (read.series_id, read.obs_date, read.value, SOURCE, VERIFIED, known_at)

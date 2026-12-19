@@ -16,10 +16,18 @@ PM fills one row per FR or module. Open that heading only.
 | ADR-0011 | docs/adr/0011-dxy-symbol.md | Decision | MT5 dollar-index symbol is DXY |
 | ADR-0012 | docs/adr/0012-universe.md | Decision | Live v1 XAUUSD+XAGUSD; watchlist; per-asset PASSED |
 | GATES | tasks/PLAN-FULL.md | Gates | Data, Report, Risk, Server, Security, Strategy, Paper |
-| SPEC | tasks/T-062-export-specs.md | Acceptance criteria | Owner export requirements.md and plan.md |
+| SPEC | docs/requirements.md | 1. Mission | Owner export 19 Dec 2026; 28 modules; no live order |
+| PLAN | docs/plan.md | Overview | Owner plan export; gates in PLAN-FULL; 25 Dec stretch |
+| SPEC-TASK | tasks/T-062-export-specs.md | Acceptance criteria | Owner export requirements.md and plan.md |
 | AC-20 | tasks/T-063-backtest-engine-tests.md | Acceptance criteria | Backtest tests before engine |
 | CHOSEN-C | docs/strategy-v1.md | 6. Choice | Candidate C frozen 2026-12-19; T-066 |
-| ADR-0013 | docs/adr/0013-analyst-panel.md | Decision | First-four analysts, Chief veto, DISAGREES WITH RULE |
+| D-S6CUT | tasks/BOARD.md | Today (PM) | Sprint 0-6 fail-closed cut; dates skipped |
+| D-VOTE | tasks/BOARD.md | Decisions | 3 of 4 same stance; opposing evidence in report |
+| ADR-0013 | docs/adr/0013-analyst-panel.md | Decision | First four + Chief veto; T-080–T-084, T-102 |
 | T-080 | tasks/T-080-analyst-runner.md | Acceptance criteria | Isolated JSON analysts, hash then reveal |
+| T-081 | tasks/T-081-chief-analyst.md | Acceptance criteria | Chief veto/downgrade only, Report 1..N |
+| T-082 | tasks/T-082-model-vs-rule.md | Acceptance criteria | DISAGREES WITH RULE vs CHOSEN C |
+| T-083 | tasks/T-083-scorecard.md | Acceptance criteria | Per-model percents; no hand-edited weight |
+| T-084 | tasks/T-084-control-room.md | Acceptance criteria | Control Room page, no keys |
 | T-085 | tasks/T-085-plan-tab.md | Acceptance criteria | Desk Plan tab; status from dashboard/plan.json |
-| D-DEC25 | tasks/BOARD.md | Decisions | 25 Dec stretch, not live BUY/SELL |
+| T-102 | tasks/T-102-desk-home.md | Acceptance criteria | Lean Home six fields only |

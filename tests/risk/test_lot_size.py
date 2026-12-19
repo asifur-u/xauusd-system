@@ -84,6 +84,16 @@ def test_rejects_float() -> None:
         )
 
 
+def test_negative_spread_is_rejected() -> None:
+    with pytest.raises(ValueError, match="non-negative"):
+        _call(spread=Decimal("-0.5"))
+
+
+def test_negative_daily_usage_is_rejected() -> None:
+    with pytest.raises(ValueError, match="non-negative"):
+        _call(daily_risk_used=Decimal("-0.01"))
+
+
 def test_risk_above_per_trade_cap_raises() -> None:
     with pytest.raises(RiskLimitError):
         _call(risk_percent=Decimal("0.0051"))

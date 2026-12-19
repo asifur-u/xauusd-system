@@ -30,18 +30,22 @@ A 7-day forward run is a **SMOKE TEST** only. It never replaces the 12-week pape
 
 ## Stage 1 work (no BUY/SELL)
 
-Universe: ADR-0012. Live v1 = XAUUSD and XAGUSD. Watchlist is research-only. Spec-dependent tasks wait for `docs/requirements.md` and `docs/plan.md` (T-062).
-
-Analyst panel (ADR-0013): T-080 runner, T-081 Chief, T-082 model vs Rule C, T-083 scorecard, T-084 Control Room. Stance is opinion. Code keeps lot and levels. Vote formula still unnamed.
+Universe: ADR-0012. Live v1 = XAUUSD and XAGUSD. Watchlist is research-only. Spec-dependent tasks wait for `docs/requirements.md` and `docs/plan.md` (T-062). Analyst panel (ADR-0013): T-080 runner, T-081 Chief, T-082 model vs Rule C, T-083 scorecard, T-084 Control Room, T-102 lean Home. Desk Plan tab (T-085) ticks from `dashboard/plan.json`. Stance is opinion. Code keeps lot and levels. Vote formula still unnamed. Grok/Mistral/Qwen later.
 
 ## Stage 2 work (per asset)
 
 CHOSEN rule, entry/SL/TP/invalidation/expiry, then backtest PASSED for that asset. Then BUY/SELL may appear. Then paper.
 
-## Stretch to 25 Dec 2026
+## Sprint 0–6 cut (dates skipped)
 
-Not a live date. Spec remains ~35% coded. Sequence: T-062 + T-085 (max 2), then T-071/T-072, then T-074/T-075. T-067/T-069/T-070/T-073 wait on owner numbers, exchange, GRAM, news licence. T-030 and T-031 stay assigned. Desk Plan tab (T-085) ticks from `dashboard/plan.json` when a PR is on main. Stage 1 stays NO TRADE.
+Owner 19 Dec 2026: finish Sprint 0–6 **code** fail-closed. Not live BUY/SELL. Not Gate 1–3 pass (7-day live, 48h dry run, 20 lot checks stay yours).
+
+Already on `main` (review): Sprint 0–2 collectors, score, 11 checks, lot, Beat, CHOSEN C, four-model JSON, hourly A–J, instant/cancel, calendar/news/GRAM stubs, blank ticks.
+
+In flight: T-086 dollar/yield, T-087 cost cap (PRs). Next: T-088 COT%, T-090 surprise, then T-091–T-101 as `tasks/BOARD.md` batches M–R.
+
+Still owner: session UTC clocks (T-089), losing-streak percent (T-096), news licence fetch, GRAM address, ticks, 50–100 eval labels. T-030/T-031 stay assigned. T-050 skipped. T-079 Stage 2. Sprint 7–8 after this cut.
 
 ## Blocked until the owner acts
 
-CHOSEN (strategy-v1 section 6), GRAM contract, news licence, 4-model vote rule, CME (T-050 skipped), export of requirements.md and plan.md, VPS migrate `0009`–`0011`, confirm CI green.
+Session clocks, streak %, ticks, GRAM address, news licence fetch, 50-headline labels, VPS migrate `0009`–`0012`, confirm CI green. Vote rule is D-VOTE (3 of 4) — High review, not invented. CME (T-050 skipped).

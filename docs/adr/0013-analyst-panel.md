@@ -8,5 +8,7 @@ First analysts: ChatGPT, Gemini, Claude, DeepSeek. Grok, Mistral, and Qwen wait.
 Chief is the strongest model, selected in config, not hardcoded. It reads only verified claims with blind labels Report 1..N. It writes agree/differ and may veto or downgrade. It must not create or upgrade a trade. Fewer than three analyst reports means a code-only run (T-040).
 
 Model entry/SL/TP is opinion. A mismatch with CHOSEN C is `DISAGREES WITH RULE`. Lot and levels come from code only. Scorecard percents may exist; vote weight changes only by a logged rule, never by hand. Keys stay in `.env`. No key in git, prompts of equity, or the desk.
+
+Desk Home is lean (verdict, score, price, next report, risk today, analyst count). Control Room and other pages stay separate. T-102.
 ## Consequences
-T-080–T-084. Do not invent the vote formula. Stage 1 desk decision stays NO TRADE until that asset’s backtest PASSED.
+T-080–T-084, T-102. Do not invent the vote formula. Stage 1 desk decision stays NO TRADE until that asset’s backtest PASSED.

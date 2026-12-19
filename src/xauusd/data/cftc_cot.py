@@ -160,10 +160,14 @@ def _gold_row(row: dict[str, str | None], groups: dict[str, dict[str, str]]) -> 
     if not market_code or not as_of_text or not release_text:
         return None
     positions = tuple(_position(name, sides, row) for name, sides in groups.items())
+    as_of_date = _yymmdd(as_of_text)
+    release_date = date.fromisoformat(release_text)
+    if release_date <= as_of_date:
+        return None
     return _GoldCot(
         market_code=market_code,
-        as_of_date=_yymmdd(as_of_text),
-        release_date=date.fromisoformat(release_text),
+        as_of_date=as_of_date,
+        release_date=release_date,
         open_interest=_cell(row.get("Open_Interest_All")),
         positions=positions,
     )

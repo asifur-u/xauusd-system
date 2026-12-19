@@ -54,13 +54,16 @@ def post_telegram(
     owns_client = client is None
     http = client or httpx.Client(timeout=10.0)
     try:
-        response = http.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat_id, "text": text},
-        )
         try:
+            response = http.post(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                json={"chat_id": chat_id, "text": text},
+            )
             response.raise_for_status()
-        except httpx.HTTPError:
+            payload = response.json()
+            if not isinstance(payload, dict) or payload.get("ok") is not True:
+                raise RuntimeError("telegram send failed")
+        except (httpx.HTTPError, ValueError, TypeError):
             raise RuntimeError("telegram send failed") from None
     finally:
         if owns_client:

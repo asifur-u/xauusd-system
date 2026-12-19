@@ -82,6 +82,12 @@ def test_store_skips_unavailable_and_keeps_verified() -> None:
     assert saved == [("DFF", verified.obs_date, Decimal("3.6400"), "FRED", "VERIFIED", known_at)]
 
 
+def test_future_observation_is_not_stored() -> None:
+    known_at = datetime(2026, 12, 19, 8, 0, tzinfo=UTC)
+    future = MacroRead("DFF", date(2028, 1, 1), Decimal("4.0000"), "VERIFIED")
+    assert macro_insert(future, known_at) is None
+
+
 def test_known_at_must_be_utc() -> None:
     read = MacroRead("T10YIE", date(2026, 12, 16), Decimal("2.30"), "VERIFIED")
     with pytest.raises(ValueError):
