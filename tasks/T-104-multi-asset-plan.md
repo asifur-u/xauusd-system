@@ -35,10 +35,10 @@ PM | local | wt-pm-panel + T-104 | Reconcile nine files and ticket IDs
 066 | review | wt-T-066-run 21 tests, ruff clean | High human line-by-line; then T-067
 067 | review | wt-T-067-run 23 tests, ruff clean | High human line-by-line; then T-103
 103 | review | wt-T-103-run 40 tests, ruff clean | Human merge + CI; then DB
-DB | partial | Schema through 0012 | Check deployed revision and restore proof
-FEED | partial | MT5 and FX collectors | Verify two live metal samples and reconnect
-SNAP | partial | Snapshot schema | Prove point-in-time replay across consumers
-MAC | partial | Macro collectors and calendar inputs | Verify actual release times and gaps
+DB | review | wt-T-107-run 17 tests, ruff clean | High human review; no VPS; then FEED
+FEED | review | wt-T-108-run 10 tests | Human merge; live open-session samples still unproven; then SNAP
+SNAP | review | wt-T-109-run 8 tests | High human review; persist to 0002 still later; then MAC
+MAC | review | wt-T-110-run 13 tests | Human merge; no calendar vendor; then HOME
 HOME | partial | Static desk only | T-105 owner login and MFA before private data
 DATA | queued | FEED + MAC + HOME | Record seven days of data quality
 NEWS | input | Licence-dependent collector | Approve source and labels

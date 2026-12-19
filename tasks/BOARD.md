@@ -6,7 +6,7 @@ Updated 19 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. Owner skipped calendar dat
 
 ## Today (PM)
 
-Stage 1 `NO TRADE`. Sequential (D-SEQ). T-103, T-067, T-066, T-089, T-096 in review. Next: DB. T-102 is Home. T-106 paused. `done` only after merge + green CI + owner confirm. No trading permission.
+Stage 1 `NO TRADE`. Sequential (D-SEQ). T-110 MAC in review. No calendar vendor. Next: HOME (T-105 login before T-102). T-106 paused. `done` only after merge + green CI + owner confirm. No trading permission.
 
 ## Active and leftover rows
 
@@ -56,6 +56,10 @@ Stage 1 `NO TRADE`. Sequential (D-SEQ). T-103, T-067, T-066, T-089, T-096 in rev
 | T-101 | Performance engine INSUFFICIENT | §28 | signal-dev | T2 | High | T-064 | feat/T-101-performance | assigned | NEXT |
 | T-102 | Lean Home desk | AC-18 | delivery-dev | T3 | Medium | T-076, T-084 | feat/T-102-desk-home | assigned | S1 |
 | T-103 | MT5 server time and MARKET CLOSED | AC-02, AC-22 | data-dev | T2 | Medium | T-067, T-021 | feat/T-103-mt5-server-time | review | NOW |
+| T-107 | Schema chain and isolated restore rehearsal | DB-0002 | db-dev | T1 | High | T-030, T-104 | feat/T-107-db-rehearsal | review | DB |
+| T-108 | Read-only metal feed batch | AC-02 | data-dev | T2 | Medium | T-103, T-107 | feat/T-108-feed-batch | review | FEED |
+| T-109 | Append-only market snapshot | AC-01 | db-dev | T1 | High | T-108 | feat/T-109-snapshot | review | SNAP |
+| T-110 | Macro batch releases and calendar windows | AC-03 | data-dev | T2 | Medium | T-109, T-072 | feat/T-110-macro-batch | review | MAC |
 
 Older rows T-000–T-061, T-063–T-065 on `main` stay `review` (CI unconfirmed). Not repeated here.
 

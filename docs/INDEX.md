@@ -22,6 +22,10 @@ PM fills one row per FR or module. Open that heading only.
 | T-066-r1 | tasks/T-066-r1-trend.md | Acceptance criteria | Strict R1 series; unknown swing time is not confirmed |
 | T-067-spec | tasks/T-067-metal-specs.md | Acceptance criteria | Demo XAU/XAG specs; invalid tick is NO_TRADE |
 | T-103 | tasks/T-103-mt5-server-time.md | Acceptance criteria | MT5 offset, MARKET CLOSED vs STALE, UTC candles |
+| T-107 | tasks/T-107-db-rehearsal.md | Acceptance criteria | Alembic 0012 chain; isolated restore; no VPS migrate |
+| T-108 | tasks/T-108-feed-batch.md | Acceptance criteria | Injected XAU/XAG/DXY/FX/volume batch; no fake ticks |
+| T-109 | tasks/T-109-snapshot.md | Acceptance criteria | Append-only snapshot; same id same payload |
+| T-110 | tasks/T-110-macro-batch.md | Acceptance criteria | Injected macro batch; revisions; 24h/48h/7d calendar |
 | GATES | tasks/PLAN-FULL.md | Gates | Data, Report, Risk, Server, Security, Strategy, Paper |
 | SPEC | docs/requirements.md | 1. Mission | Owner export 19 Dec 2026; 28 modules; no live order |
 | PLAN | docs/plan.md | Overview | Owner plan export; gates in PLAN-FULL; 25 Dec stretch |
