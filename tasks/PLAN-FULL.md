@@ -38,6 +38,10 @@ Analyst panel (ADR-0013): T-080 runner, T-081 Chief, T-082 model vs Rule C, T-08
 
 CHOSEN rule, entry/SL/TP/invalidation/expiry, then backtest PASSED for that asset. Then BUY/SELL may appear. Then paper.
 
+## Stretch to 25 Dec 2026
+
+Not a live date. Spec remains ~35% coded. Sequence: T-062 + T-085 (max 2), then T-071/T-072, then T-074/T-075. T-067/T-069/T-070/T-073 wait on owner numbers, exchange, GRAM, news licence. T-030 and T-031 stay assigned. Desk Plan tab (T-085) ticks from `dashboard/plan.json` when a PR is on main. Stage 1 stays NO TRADE.
+
 ## Blocked until the owner acts
 
 CHOSEN (strategy-v1 section 6), GRAM contract, news licence, 4-model vote rule, CME (T-050 skipped), export of requirements.md and plan.md, VPS migrate `0009`–`0011`, confirm CI green.

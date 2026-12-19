@@ -1,6 +1,6 @@
 # Board
 
-Updated 18 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. No calendar dates. `done` only after you confirm a merged PR and green CI. Coded-on-main stays `review`.
+Updated 19 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. 25 Dec is a stretch target, not live trading. `done` only after you confirm a merged PR and green CI. Coded-on-main stays `review`.
 
 | ID | Title | FR/AC | Agent | Model tier | Risk tier | Depends on | Branch | Status | Parallel group |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -52,11 +52,11 @@ Updated 18 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. No calendar dates. `done` 
 | T-058 | DXY from MT5 | ADR-0011 | data-dev | T2 | Medium | T-021 | main | review | — |
 | T-059 | DXY on hourly report | ADR-0011 | delivery-dev | T3 | Medium | T-058 | main | review | — |
 | T-060 | DXY feed status | ADR-0011 | data-dev | T2 | Medium | T-058 | main | review | — |
-| T-062 | Export requirements.md + plan.md | START_HERE | docs-dev | T3 | Medium | none | feat/T-062-export-specs | blocked | OWNER |
+| T-062 | Export requirements.md + plan.md | START_HERE | docs-dev | T3 | Medium | none | feat/T-062-export-specs | assigned | I |
 | T-063 | Backtest engine tests | AC-20 | test-dev | T2 | High | none | main | review | A |
 | T-064 | Backtest engine | AC-20 | signal-dev | T2 | High | T-063 | main | review | B |
 | T-065 | History Parquet MT5+BTC/ETH | ADR-0012 | data-dev | T2 | Medium | T-021 | main | review | A |
-| T-066 | CHOSEN rule C | AC-12 | signal-dev | T1 | High | T-064, #55 | feat/T-066-chosen-rule | assigned | E |
+| T-066 | CHOSEN rule C | AC-12 | signal-dev | T1 | High | T-064, #55 | main | review | E |
 | T-067 | Asset config / lot | FR-M16-01 | risk-dev | T1 | High | T-015 | feat/T-067-asset-config | blocked | OWNER |
 | T-068 | Silver MT5 XAGUSD | ADR-0012 | data-dev | T2 | Medium | T-021 | main | review | B |
 | T-069 | Crypto candles BTC/ETH | ADR-0012 | data-dev | T2 | Medium | T-065 | feat/T-069-crypto-candles | blocked | OWNER |
@@ -66,15 +66,16 @@ Updated 18 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. No calendar dates. `done` 
 | T-073 | News headlines, licence first | AC-03 | data-dev | T2 | High | T-062 | feat/T-073-news-licence | blocked | SPEC |
 | T-074 | Instant alert | AC-16 | delivery-dev | T3 | Medium | T-012, T-062 | feat/T-074-instant-alert | blocked | SPEC |
 | T-075 | Cancellation alert | AC-17 | delivery-dev | T3 | Medium | T-074, T-066 | feat/T-075-cancel-alert | blocked | SPEC |
-| T-076 | Live desk | AC-18 | delivery-dev | T3 | Medium | T-019, T-062 | feat/T-076-live-desk | blocked | SPEC |
+| T-076 | Live desk | AC-18 | delivery-dev | T3 | Medium | T-019, T-062 | main | review | SPEC |
 | T-077 | DST, API-down, restore tests | AC-22 | test-dev | T2 | Medium | T-018 | main | review | D |
 | T-078 | SMOKE TEST 7 days | AC-21 | test-dev | T2 | High | T-064 | main | review | D |
 | T-079 | 12-week paper plan | AC-21 | planner | T1 | High | T-066, T-064 | feat/T-079-paper-12w | blocked | Stage2 |
-| T-080 | Analyst runner (4 models) | ADR-0013 | ai-dev | T1 | High | T-040, T-053, T-055 | feat/T-080-analyst-runner | assigned | F |
-| T-081 | Chief Analyst | ADR-0013 | ai-dev | T1 | High | T-080 | feat/T-081-chief-analyst | todo | G |
-| T-082 | Model vs Rule C | ADR-0007 | signal-dev | T2 | High | T-066, T-080 | feat/T-082-model-vs-rule | todo | G |
-| T-083 | Scorecard tables | ADR-0013 | db-dev | T1 | High | T-051 | feat/T-083-scorecard | todo | F |
-| T-084 | Control Room page | AC-18 | delivery-dev | T3 | Medium | T-076, T-081 | feat/T-084-control-room | todo | H |
+| T-080 | Analyst runner (4 models) | ADR-0013 | ai-dev | T1 | High | T-040, T-053, T-055 | main | review | F |
+| T-081 | Chief Analyst | ADR-0013 | ai-dev | T1 | High | T-080 | main | review | G |
+| T-082 | Model vs Rule C | ADR-0007 | signal-dev | T2 | High | T-066, T-080 | main | review | G |
+| T-083 | Scorecard tables | ADR-0013 | db-dev | T1 | High | T-051 | main | review | F |
+| T-084 | Control Room page | AC-18 | delivery-dev | T3 | Medium | T-076, T-081 | main | review | H |
+| T-085 | Desk Plan tab | AC-18 | delivery-dev | T3 | Medium | T-084 | feat/T-085-plan-tab | assigned | I |
 
 ## Unused numbers
 
@@ -104,7 +105,8 @@ Updated 18 Dec 2026. Gate plan: `tasks/PLAN-FULL.md`. No calendar dates. `done` 
 | D-SCHEMA | Start the pasted database design? | Yes, tables only. Migration 0002 is the first slice. Text plus CHECK. No collectors, vote procedure, or backtest engine. | 2026-12-17 | Product owner paste |
 | D-DXY | What is the MT5 dollar-index symbol? | `DXY`. Feed only. Not a trade. Missing tick is DATA UNAVAILABLE. | 2026-12-18 | Product owner, ADR-0011 |
 | D-CHOSEN | Which entry rule? | Candidate C (trend pullback). `P:` frozen as in sections 4 and 1. ADX(14) H1 `P: 20`. Date 2026-12-19. Owner asifur-u. PR #55. | 2026-12-19 | Product owner, docs/strategy-v1.md §6 |
-| D-PANEL | Analyst panel? | First four: ChatGPT, Gemini, Claude, DeepSeek. Grok/Mistral/Qwen later. Isolated, hash+reveal, EXTERNAL UNVERIFIED research cannot gate. Chief veto/downgrade only. Model levels are opinion (DISAGREES WITH RULE). Vote weight only by a logged rule. ADR-0013. | 2026-12-19 | Product owner |
+| D-PANEL | Analyst panel? | First four: ChatGPT, Gemini, Claude, DeepSeek. Grok/Mistral/Qwen later. Isolated, hash+reveal, EXTERNAL UNVERIFIED research cannot gate. Chief veto/downgrade only. Model levels are opinion (DISAGREES WITH RULE). Vote weight only by a logged rule. ADR-0013. | 2026-12-19 | Product owner, ADR-0013 |
+| D-DEC25 | Finish the full spec by 25 Dec 2026? | No. Stretch only: T-062, T-085, then T-071/072/074/075 if specs exist. Owner still names ticks, exchange, GRAM, news licence, vote formula. No BUY/SELL. Paper stays 12 weeks after Stage 2. | 2026-12-19 | Product owner |
 
 ## Human gate
 
@@ -121,13 +123,16 @@ Every **High**-tier task: you review line by line before merge. A reviewer on a 
 | E | T-066 | CHOSEN C. High human gate. |
 | F | T-080, T-083 | Analyst runner + scorecard. Different packages. Both High. |
 | G | T-081, T-082 | After T-080 and T-066. |
-| H | T-084 | After T-076 and T-081. |
-| Wait | T-062, T-067, T-069, T-070, T-071–T-076, T-079 | OWNER, SPEC, or Stage 2. |
+| H | T-084 | Landed on main (#63). |
+| I | T-062, T-085 | 19 Dec. Owner paste is the spec source. Plan tab. |
+| J | T-071, T-072 | After T-062. |
+| K | T-074, T-075 | After T-062. |
+| Wait | T-067, T-069, T-070, T-073, T-079 | OWNER, licence, or Stage 2. |
 
 ## Dispatch
 
-`@signal-dev Do tasks/T-066-chosen-rule.md. Branch feat/T-066-chosen-rule from origin/main. Worktree ../wt-T-066. Model: T1. Read only that task file and docs/strategy-v1.md sections 1, 4, and 6. Implement candidate C only. Do not change P: values. No BUY/SELL. No order. Short report. Do not merge. Human gate: High.`
+`@docs-dev Do tasks/T-062-export-specs.md. Branch feat/T-062-export-specs from origin/main. Worktree ../wt-T-062. Copy the owner mission+plan paste into docs/requirements.md and docs/plan.md. Do not invent FR text. No secrets. Do not merge.`
 
-`@ai-dev Do tasks/T-080-analyst-runner.md. Branch feat/T-080-analyst-runner from origin/main. Worktree ../wt-T-080. Model: T1. Read only that task file and the files it names. First four models only. Fake HTTP in tests. No keys in files. No order. Short report. Do not merge. Human gate: High.`
+`@delivery-dev Do tasks/T-085-plan-tab.md. Branch feat/T-085-plan-tab from origin/main. Worktree ../wt-T-085. Plan tab + dashboard/plan.json from BOARD. No GitHub token. No order. Short report. Do not merge.`
 
-Max 2. T-083 waits until one of those lands. Reviewer is a different model. You review every High PR line by line. Do not merge.
+Max 2. T-030 and T-031 stay assigned, not in this pair. Reviewer is a different model. You review every High PR line by line. Do not merge.
