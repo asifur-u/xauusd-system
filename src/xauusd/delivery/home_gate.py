@@ -78,12 +78,7 @@ def private_home(session: Any, snapshot: Any) -> dict[str, Any]:
     revoked = bool(_field(session, "revoked", False))
     logged_out = bool(_field(session, "logged_out", False))
     mfa_ok = bool(_field(session, "mfa_ok", False))
-    if (
-        revoked
-        or logged_out
-        or not mfa_ok
-        or (sid is not None and str(sid) in _revoked_ids)
-    ):
+    if revoked or logged_out or not mfa_ok or (sid is not None and str(sid) in _revoked_ids):
         return _denied()
 
     now = datetime.now(UTC)
