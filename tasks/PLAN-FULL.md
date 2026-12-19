@@ -30,7 +30,7 @@ A 7-day forward run is a **SMOKE TEST** only. It never replaces the 12-week pape
 
 ## Stage 1 work (no BUY/SELL)
 
-Universe: ADR-0012. Live v1 = XAUUSD and XAGUSD. Watchlist is research-only. Spec-dependent tasks wait for `docs/requirements.md` and `docs/plan.md` (T-062). Analyst panel (ADR-0013): T-080 runner, T-081 Chief, T-082 model vs Rule C, T-083 scorecard, T-084 Control Room, T-102 lean Home. Desk Plan tab (T-085) ticks from `dashboard/plan.json`. Stance is opinion. Code keeps lot and levels. Vote formula still unnamed. Grok/Mistral/Qwen later.
+Universe: ADR-0012. Live v1 = XAUUSD and XAGUSD. Watchlist is research-only. [T-105](T-105-private-control-room.md) extends T-080–084 and T-102: private login, five isolated reports including Grok, aggregate-only Chief after verification, code verdict and one private hourly Telegram digest. The earlier ADR-0013 roster and D-VOTE threshold do not apply to the new panel. No new threshold, trade permission or deployment. Desk Plan tab (T-085) projects `dashboard/plan.json`.
 
 ## Stage 2 work (per asset)
 
@@ -42,10 +42,8 @@ Owner 19 Dec 2026: finish Sprint 0–6 **code** fail-closed. Not live BUY/SELL. 
 
 Already on `main` (review): Sprint 0–2 collectors, score, 11 checks, lot, Beat, CHOSEN C, four-model JSON, hourly A–J, instant/cancel, calendar/news/GRAM stubs, blank ticks.
 
-In flight: T-086 dollar/yield, T-087 cost cap (PRs). Next: T-088 COT%, T-090 surprise, then T-091–T-101 as `tasks/BOARD.md` batches M–R.
-
-Still owner: session UTC clocks (T-089), losing-streak percent (T-096), news licence fetch, GRAM address, ticks, 50–100 eval labels. T-030/T-031 stay assigned. T-050 skipped. T-079 Stage 2. Sprint 7–8 after this cut.
+Use the [T-104 progress ledger](T-104-multi-asset-plan.md#progress-ledger) for delivery evidence and BOARD for dispatch. T-089 clocks, T-096 defaults and demo metal specifications are supplied. T-030/T-031 stay assigned. T-050 skipped. T-079 follows Stage 2.
 
 ## Blocked until the owner acts
 
-Session clocks, streak %, ticks, GRAM address, news licence fetch, 50-headline labels, VPS migrate `0009`–`0012`, confirm CI green. Vote rule is D-VOTE (3 of 4) — High review, not invented. CME (T-050 skipped).
+Only dependent work waits for the exchange and pairs, HYPE identity, GRAM contract and pool, licensed sources, labels and real-broker costs. Database operations require a separate approved step. T-105 live activation requires owner approval of provider and delivery configuration; no unapproved weighting.
