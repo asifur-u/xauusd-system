@@ -34,6 +34,7 @@
     {"id": "T-083", "title": "Scorecard tables", "status": "review"},
     {"id": "T-084", "title": "Control Room page", "status": "review"},
     {"id": "T-102", "title": "Lean Home desk", "status": "assigned"},
+    {"id": "T-103", "title": "MT5 server time and MARKET CLOSED", "status": "review"},
     {"id": "T-085", "title": "Desk Plan tab", "status": "review"},
     {"id": "slice-s0s1", "title": "Sprint 0-1 kickoff + data foundation", "status": "review"},
     {"id": "slice-s4", "title": "Sprint 4 lot score Beat CHOSEN", "status": "review"},

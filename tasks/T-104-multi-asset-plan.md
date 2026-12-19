@@ -34,7 +34,7 @@ PM | local | wt-pm-panel + T-104 | Reconcile nine files and ticket IDs
 096 | review | wt-T-096-run 10 tests, ruff clean | High human line-by-line; then T-066
 066 | review | wt-T-066-run 21 tests, ruff clean | High human line-by-line; then T-067
 067 | review | wt-T-067-run 23 tests, ruff clean | High human line-by-line; then T-103
-103 | local | wt-T-102 server-time draft | Resolve offset and stale-tick ambiguity after 067
+103 | review | wt-T-103-run 40 tests, ruff clean | Human merge + CI; then DB
 DB | partial | Schema through 0012 | Check deployed revision and restore proof
 FEED | partial | MT5 and FX collectors | Verify two live metal samples and reconnect
 SNAP | partial | Snapshot schema | Prove point-in-time replay across consumers
